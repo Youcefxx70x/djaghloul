@@ -1,39 +1,45 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Stack } from "expo-router";
+import '~/global.css'
+import { StatusBar } from "expo-status-bar";
+import { PortalHost } from "@rn-primitives/portal";
+import { useFonts, Lalezar_400Regular } from '@expo-google-fonts/lalezar';
 import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/useColorScheme';
-
-// Prevent the splash screen from auto-hiding before asset loading is complete.
+import React, { useEffect } from 'react';
+// Prevent the splash screen from auto-hiding
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+
+  const [fontsLoaded] = useFonts({
+    Nunito: require('../assets/fonts/Nunito-VariableFont_wght.ttf'),
+    Lalezar_400Regular
   });
 
   useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
+    async function hideSplash() {
+      if (fontsLoaded) {
+        // Hide the splash screen once fonts are loaded
+        await SplashScreen.hideAsync();
+      }
     }
-  }, [loaded]);
+    hideSplash();
+  }, [fontsLoaded]);
 
-  if (!loaded) {
+  if (!fontsLoaded) {
+    // Render nothing until fonts are loaded
     return null;
   }
 
+
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+  <>
+  <Stack>
+      <Stack.Screen name="index" options={{headerShown:false}}/>
+      <Stack.Screen name="buttons" options={{headerShown:true}}/>
+      
+  </Stack>
+  <StatusBar translucent backgroundColor="transparent" style="light" />
+
+  </>);
 }
