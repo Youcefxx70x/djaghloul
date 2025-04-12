@@ -1,14 +1,18 @@
 import { useState, useEffect } from 'react'
-import { supabase } from '../lib/supabase'
+import { supabase } from '../../../lib/supabase'
 import { StyleSheet, View, Alert } from 'react-native'
-import { Button, Input } from '@rneui/themed'
+import {  Input } from '@rneui/themed'
 import { Session } from '@supabase/supabase-js'
+import { Button } from '../../ui/button'
+import { useRouter } from 'expo-router'
+import Avatar from './Avatar'
 
-export default function Account({ session }: { session: Session }) {
+export default function Account({ session ,setStep}: { session: Session,setStep:any }) {
   const [loading, setLoading] = useState(true)
   const [username, setUsername] = useState('')
   const [website, setWebsite] = useState('')
   const [avatarUrl, setAvatarUrl] = useState('')
+  const router=useRouter()
 
   useEffect(() => {
     if (session) getProfile()
@@ -78,43 +82,46 @@ export default function Account({ session }: { session: Session }) {
   }
 
   return (
-    <View style={styles.container}>
-      <View style={[styles.verticallySpaced, styles.mt20]}>
-        <Input label="Email" value={session?.user?.email} disabled />
+    
+    <View className="   flex-1  px-5" >
+      <Avatar
+        size={180}
+        url={avatarUrl}
+        onUpload={(url: string) => {
+          setAvatarUrl(url)
+          updateProfile({ username, website, avatar_url: url })
+        }}
+      />
+      <View>
+        <Input label="Email" value={session?.user?.email} disabled className="border rounded-xl border-slate-500 text-center  focus:border-green-400 focus:border-2 font-lalezar"/>
       </View>
-      <View style={styles.verticallySpaced}>
-        <Input label="Username" value={username || ''} onChangeText={(text) => setUsername(text)} />
+      <View >
+        <Input label="Username" value={username || ''} onChangeText={(text) => setUsername(text)} className="border rounded-xl border-slate-500 text-center  focus:border-green-400 focus:border-2 font-lalezar"/>
       </View>
-      <View style={styles.verticallySpaced}>
-        <Input label="Website" value={website || ''} onChangeText={(text) => setWebsite(text)} />
-      </View>
+      <View>
+      
+    </View>
 
-      <View style={[styles.verticallySpaced, styles.mt20]}>
+      <View className="mt-8 mb-4" >
         <Button
-          title={loading ? 'Loading ...' : 'Update'}
+          variant="primary"
           onPress={() => updateProfile({ username, website, avatar_url: avatarUrl })}
           disabled={loading}
-        />
+        >
+          {loading ? 'Loading ...' : 'Update'}
+
+        </Button>
       </View>
 
-      <View style={styles.verticallySpaced}>
-        <Button title="Sign Out" onPress={() => supabase.auth.signOut()} />
+      <View className="mb-4 flex-nowrap flex-row-reverse gap-4">
+        <Button className="flex-1" variant="secondary" onPress={()=>{/*router.replace('../')*/ setStep(3)}} >Continue</Button>
+        {/*<Button className="flex-1" variant="danger" onPress={() => {supabase.auth.signOut();router.replace('../') }} >Sign Out</Button>*/}
+      </View>
+
+      <View>
+        
       </View>
     </View>
   )
 }
 
-const styles = StyleSheet.create({
-  container: {
-    marginTop: 40,
-    padding: 12,
-  },
-  verticallySpaced: {
-    paddingTop: 4,
-    paddingBottom: 4,
-    alignSelf: 'stretch',
-  },
-  mt20: {
-    marginTop: 20,
-  },
-})

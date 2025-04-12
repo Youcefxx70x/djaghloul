@@ -1,15 +1,18 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import { Text, View ,Image, ScrollView} from "react-native";
+import { Text, View ,Image, ScrollView, Alert} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Header from "~/components/main/Header";
 import { Button } from "~/components/ui/button";
 import images from "~/constants/images";;
 import { supabase } from '~/lib/supabase'
 import { Session } from '@supabase/supabase-js'
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import Pop from "~/components/main/Pop";
 import DD from "~/components/main/DD";
+import { AuthContext } from "~/components/guard/SessionProvider";
+import Confetti from "~/components/anim/Confetti";
+import Loading from "~/components/anim/Loading";
 
 
 
@@ -17,27 +20,33 @@ import DD from "~/components/main/DD";
 
 export default function Index() {
   const router=useRouter();
-  const [session, setSession] = useState<Session | null>(null)
   
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session)
-    })
-    supabase.auth.onAuthStateChange((_event, session) => {
-        setSession(session)
-      })
-    }, [])
+  const {session,finalizedOnboarding,loading}=useContext(AuthContext)
+  const [disabled,setDisabled]=useState(false)
 
+  const MainBtns=()=>(
+    <View className="gap-y-4">
+      {session?finalizedOnboarding&&!loading?( <Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={()=>{router.push('./courses')}}><Text className="text-white text-2xl">Get Started</Text></Button>):(<Button variant="super" size="lg" className="w-[60%] h-16 mx-auto" onPress={()=>{router.push('./registration/signUp')}}><Text className="text-white text-2xl">Continue onboarding</Text></Button>)
+      :!loading&&(
+      <>
+      <Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={()=>{router.push('./registration/signUp')}} disabled={disabled}><Text className="text-white text-2xl">Get Started</Text></Button>
+      <Button size="lg" variant="primaryOutline" className="w-[60%] h-16 mx-auto"onPress={()=>{router.push('./registration/signIn')}}>I already have an account</Button>
+      </>)}
+    </View>)
+
+
+   
 
 
   return (
     <LinearGradient
         // You can tweak the colors and positions here
-        colors={['#ffffff' ,'#e3f2fd', '#B4e177']}
+        colors={['#F8F9FF', '#E3F9FF', '#C8FACD']}
         start={{ x: 0.0, y: 0.0 }}
         end={{ x: 0.0, y: 1.0 }}
         style={{ flex: 1 }}
       >
+        <Confetti/>
     <SafeAreaView className="flex-1 bg-gradient-to-b from-lime-100 from-0% via-green-50 via-50% to-green-300 to-100%">
       <ScrollView contentContainerStyle={{flexGrow: 1}}>
         <Header session={session}/>
@@ -58,13 +67,10 @@ export default function Index() {
           </View> 
           
           
-        <View className="gap-y-4">
-          {session?( <Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={()=>{router.push('./registration/signUp')}}><Text className="text-white text-2xl">Get Started</Text></Button>)
-          :(<>
-          <Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={()=>{router.push('./registration/signUp')}}><Text className="text-white text-2xl">Get Started</Text></Button>
-          <Button size="lg" variant="primaryOutline" className="w-[60%] h-16 mx-auto"onPress={()=>{router.push('./registration/signIn')}}>I already have an account</Button></>)
-          }
-          </View>
+
+
+          {loading?<Loading/>:<MainBtns/>}
+          
           
         </View>
         

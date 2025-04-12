@@ -1,51 +1,33 @@
 import { Alert, StyleSheet, View,Text } from 'react-native';
-import { useState, useEffect } from 'react'
-import { supabase } from '~/lib/supabase'
-import {  Input } from '@rneui/themed'
+import { useState, useEffect, useContext } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button } from '~/components/ui/button';
 import LottieView from 'lottie-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-
+import Step1 from '~/components/logic/sign_up/Step1';
+import Account from '~/components/logic/sign_up/Account';
+import { AuthContext } from '~/components/guard/SessionProvider';
+import Step3 from '~/components/logic/sign_up/Step3';
+import { getYears } from '~/db/queries';
+import useGet from '~/db/useGet';
+//3steps
+//1 is done
+//2 in progress user profile and images picker 
 const SignUp = () => {
-        const [email, setEmail] = useState('')
-        const [password, setPassword] = useState('')
-        const [passwordConf, setPasswordConf] = useState('')
-        const [loading, setLoading] = useState(false)
+        const [step,setStep]=useState(0)
         const router=useRouter()
-
-
-         async function signUpWithEmail() {
-            setLoading(true)
-            if(!email || !password || !passwordConf){
-                Alert.alert("please enter your infos")
-            }else if(password!==passwordConf){
-                Alert.alert("passwords dont match")
-
-            }else{
-
-                const {
-                    data: { session },
-                    error,
-                  } = await supabase.auth.signUp({
-                    email: email,
-                    password: password,
-                  })
-              
-                  if (error) {Alert.alert(error.message)}
-                    else if (!session) Alert.alert('Please check your inbox for email verification!')
-                    else{
-                        router.replace('../')
-                        }
+        const {session}=useContext(AuthContext)
+        const {data:years}=useGet(getYears)
         
-                  
+            useEffect(() => {
+                if(session){
+                    setStep(1)
+                }
+              
+            },[])
+        
 
-
-            }
-           
-            setLoading(false)
-          }
+         
 
 
     return (
@@ -56,7 +38,7 @@ const SignUp = () => {
         end={{ x: 0.0, y: 1.0 }}
         style={{ flex: 1 }}
       >
-    <SafeAreaView className="flex-1 justify-around ">
+    <SafeAreaView className="flex-1 ">
         <View className="flex-row items-center justify-center">
         <Text className="text-[40px] font-lalezar text-center text-muted-foreground z-10 ml-10">Sign Up</Text>
         <LottieView
@@ -65,42 +47,11 @@ const SignUp = () => {
             loop
             style={styles.lottie}/>
         </View>
-    <View className="px-4 justify-center flex-1">
-        <View >
-            <Input
-            label="Email"
-            onChangeText={(text) => setEmail(text)}
-            value={email}
-            placeholder="email@address.com"
-            autoCapitalize={'none'}
-            className="border rounded-xl border-slate-500 text-center focus:border-green-400 focus:border-2 font-lalezar"
-            />
-        </View>
-        <View>
-            <Input
-            label="Password"
-            onChangeText={(text) => setPassword(text)}
-            value={password}
-            secureTextEntry={true}
-            placeholder="Password"
-            autoCapitalize={'none'}
-            className="border rounded-xl border-slate-500 text-center focus:border-green-400 focus:border-2 font-lalezar "
-            />
-            <Input
-                            label="Password Confirmation"
-                            onChangeText={(text) => setPasswordConf(text)}
-                            value={passwordConf}
-                            secureTextEntry={true}
-                            placeholder="Confirm Password"
-                            autoCapitalize={'none'}
-                            className="border rounded-xl border-slate-500 text-center focus:border-green-400 focus:border-2 font-lalezar"
-                            />
-        </View>
-        <View>
-            <Button variant="primary" size="lg" className="mt-10" disabled={loading} onPress={()=>{signUpWithEmail()}}  > Sign up </Button>
-            
-        </View>
-    </View>
+
+         {step===0?<Step1 session={session} setStep={setStep}/>
+         :step===1?<Account session={session} setStep={setStep}/>
+            :<Step3 years={years}/>}
+ 
 
 </SafeAreaView>
 </LinearGradient>

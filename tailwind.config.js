@@ -177,6 +177,9 @@ module.exports = {
         
           lalezar: ['Lalezar_400Regular'],
           nunito:["Nunito"],
+          nunito_b:["nunito_b"],
+          nunito_md:[" nunito_m"],
+          nunito_xb:["nunito_xb"],
         
         heading: undefined,
         body: undefined,

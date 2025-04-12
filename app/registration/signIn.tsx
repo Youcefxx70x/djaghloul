@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { supabase } from '~/lib/supabase'
 import Auth from '~/components/Auth'
 import Auth2 from '~/components/Auth2'
-import Account from '~/components/Account'
+import Account from '~/components/logic/sign_up/Account'
 import { Session } from '@supabase/supabase-js'
 import {  Input } from '@rneui/themed'
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -28,7 +28,7 @@ const SignIn = () => {
           })
       
           if (error) Alert.alert(error.message)
-            router.replace('../')
+            
             
           setLoading(false)
           if(!error) router.replace('../')
@@ -52,6 +52,7 @@ const SignIn = () => {
                 style={styles.lottie}/>
             </View>
         <View className="flex-1 px-4 justify-center">
+            
             <View >
                 <Input
                 label="Email"
@@ -78,6 +79,7 @@ const SignIn = () => {
                 <Link href="./signUp" className="items-center text-lg text-center mt-4 font-lalezar text-orange-500">don't have an account?</Link>
             </View>
         </View>
+        
     
     </SafeAreaView>
     </LinearGradient>

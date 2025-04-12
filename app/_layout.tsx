@@ -5,10 +5,13 @@ import '~/global.css'
 import { StatusBar } from "expo-status-bar";
 import { PortalHost } from "@rn-primitives/portal";
 import { useFonts, Lalezar_400Regular } from '@expo-google-fonts/lalezar';
+import { Nunito_700Bold,Nunito_500Medium,Nunito_800ExtraBold} from '@expo-google-fonts/nunito';
+
 import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect } from 'react';
 
 import { OverlayProvider } from '@gluestack-ui/overlay';
+import SessionProvider from "~/components/guard/SessionProvider";
 // Prevent the splash screen from auto-hiding
 SplashScreen.preventAutoHideAsync();
 
@@ -16,7 +19,11 @@ export default function RootLayout() {
 
   const [fontsLoaded] = useFonts({
     Nunito: require('../assets/fonts/Nunito-VariableFont_wght.ttf'),
-    Lalezar_400Regular
+    Lalezar_400Regular,
+    nunito_b:Nunito_700Bold,
+    nunito_m:Nunito_500Medium,
+    nunito_xb:Nunito_800ExtraBold
+
   });
   
 
@@ -44,14 +51,18 @@ export default function RootLayout() {
   <>
     <GluestackUIProvider>
     <OverlayProvider>
-  <Stack>
-      <Stack.Screen name="index" options={{headerShown:false}}/>
-      <Stack.Screen name="test/page" options={{headerShown:false}}/>
-      <Stack.Screen name="registration/signIn" options={{headerShown:false}}/>
-      <Stack.Screen name="registration/signUp" options={{headerShown:false}}/>
-      <Stack.Screen name="(main)/courses" options={{headerShown:false}}/>
-      
-  </Stack>
+      <SessionProvider>
+              <Stack>
+                  <Stack.Screen name="index" options={{headerShown:false}}/>
+                  <Stack.Screen name="test/page" options={{headerShown:false}}/>
+                  <Stack.Screen name="registration/signIn" options={{headerShown:false}}/>
+                  <Stack.Screen name="registration/signUp" options={{headerShown:false}}/>
+                  <Stack.Screen name="(main)" options={{headerShown:false}}/>
+                  <Stack.Screen name="registration/index" options={{headerShown:false}}/>
+                  <Stack.Screen name="lesson/index" options={{headerShown:false}}/>
+                  
+              </Stack>
+      </SessionProvider>
   <PortalHost/>
   <StatusBar translucent backgroundColor="transparent" style="light" />
   </OverlayProvider>
@@ -59,3 +70,6 @@ export default function RootLayout() {
 
   </>);
 }
+
+
+//animations speed djaghloul 

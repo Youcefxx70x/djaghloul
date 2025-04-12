@@ -14,6 +14,7 @@ const MusicPlayer = () => {
         const { sound} = await Audio.Sound.createAsync(
             require('../../assets/music/happy.mp3') // Replace with your audio URL or local file
         );
+        
 
         setSound(sound);
 

@@ -14,7 +14,7 @@ const buttonVariants = cva(
         default:
           'bg-white text-black border-slate-200 border-2 border-b-4 active:border-b-2 hover:bg-slate-100 text-slate-500',
         primary:
-          'bg-sky-400 text-primary-foreground hover:bg-sky-400/90 border-sky-500 border-b-4 active:border-b-0',
+          'bg-sky-400 text-primary-foreground hover:bg-sky-400/90 border-sky-500 border-b-4  active:border-b-0',
         primaryOutline:
           'bg-transparent text-sky-500 border border-sky-500 active:bg-slate-300',
         secondary:

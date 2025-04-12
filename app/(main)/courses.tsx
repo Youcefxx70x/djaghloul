@@ -1,15 +1,53 @@
-import React from 'react';
-import { StyleSheet, View,Text } from 'react-native';
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { FlatList, Text, View } from 'react-native';
+import { upsertUserProgress } from '~/actions/user-progress';
+
+import List from '~/components/main/courses/List';
+import MainContainer from '~/components/main/MainContainer';
+import { getCourses, getUserProgress } from '~/db/queries';
+import useGet from '~/db/useGet';
 
 const Courses = () => {
-    return (
-        <View>
-                        <Text className="text-xl">courses</Text>
-                        <Text className="font-lalezar text-center">work in progress</Text>
-        </View>
-    );
-}
+  const [pending,setPending]=useState(false)
+const router=useRouter()
+  const { data,refetch }:{data:any,refetch:()=>void} = useGet([getCourses, getUserProgress]);
+  /* const [courses,userProgress]=await Promise.all([
+    await getCourses(),
+    await getUserProgress()
+])*/
+if (!data) return <View><Text>Loading...</Text></View>;
+const [courses, userProgress] = data;
+console.log(userProgress)
 
-const styles = StyleSheet.create({})
+
+
+  const onPress = async (id: number) => {
+    setPending(true)
+    await upsertUserProgress(id)
+    refetch()
+    setPending(false)
+    router.replace('./learn');
+
+  };
+
+  return (
+    <MainContainer>
+      <FlatList
+        data={courses}
+        keyExtractor={(item:any) => item.id}
+        renderItem={({ item }) => <List Press={onPress} item={item} activeCourseId={userProgress?.active_course_id} disabled={pending}/>}
+        ListEmptyComponent={
+          <View className="items-center mt-10">
+            <Text className="text-gray-500">Nothing was found</Text>
+          </View>
+        }
+        ItemSeparatorComponent={() => <View className="h-4" />}
+        contentContainerStyle={{ paddingBottom: 40 }}
+        showsVerticalScrollIndicator={false}
+      />
+    </MainContainer>
+  );
+};
 
 export default Courses;

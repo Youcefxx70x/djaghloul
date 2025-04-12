@@ -1,12 +1,13 @@
 import React from 'react';
 import { StyleSheet, View ,Text} from 'react-native';
+import MainContainer from '~/components/main/MainContainer';
 
 const Quests = () => {
     return (
-        <View>
+        <MainContainer>
                         <Text className="text-xl">Shop</Text>
                         <Text className="font-lalezar text-center">work in progress</Text>
-        </View>
+        </MainContainer>
     );
 }
 
