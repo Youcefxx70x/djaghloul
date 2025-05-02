@@ -5,21 +5,85 @@ import Quiz from '~/components/lesson/Quiz';
 import { getLesson, getUserProgress } from '~/db/queries';
 import useGet from '~/db/useGet';
 import Loading from '~/components/anim/Loading';
+import { StatusBar } from 'expo-status-bar';
 
 const temporaryChallenges = [
   // Existing Challenges
+
+  {
+    id:0,
+    type:'DRAG_DROP_MULTIPLE',
+    question:"3+_+4+_+5=20",
+    completed:false,
+    challengeData: {
+      dropZones: [{ position: 1 }, { position: 2}],
+      options:[{value:3},{value:5},{value:4}],
+      correct:[[{zone:1,value:3},{zone:2,value:5}],[{zone:1,value:5},{zone:2,value:3}]]
+
+    },
+  }
+  /*{
+    id: 0,
+    type: 'MATCH',
+    question: 'Match the numbers to their images',
+    completed: false,
+    challengeData: {
+      left: [
+        { value: '1', image: require('../../assets/images/one.jpg') },
+        { value: '2', image: require('../../assets/images/two.jpg') },
+        { value: '3', image: require('../../assets/images/three.jpg') },
+        { value: '4', image: require('../../assets/images/four.jpg') },
+        { value: '5', image: require('../../assets/images/five.jpg') },
+      ],
+      right: [
+        { value: '1', image: require('../../assets/images/1.png') },
+        { value: '2', image: require('../../assets/images/2.png') },
+        { value: '3', image: require('../../assets/images/3.png') },
+        { value: '4', image: require('../../assets/images/4.png') },
+        { value: '5', image: require('../../assets/images/5.png') },
+      ],
+      pairs: [
+        { left: '1', right: '1' },
+        { left: '2', right: '2' },
+        { left: '3', right: '3' },
+        { left: '4', right: '4' },
+        { left: '5', right: '5' },
+      ]
+    }
+  },
+  
   {
     id: 1,
+    type: 'MATCH',
+    question: 'Match the numbers to their words',
+    completed: false,
+    challengeData: {
+      left: [
+        { value: '1' },
+        { value: '2' }
+      ],
+      right: [
+        { value: 'One' },
+        { value: 'Two' }
+      ],
+      pairs: [
+        { left: '1', right: 'One' },
+        { left: '2', right: 'Two' }
+      ]
+    }
+  }
+  /*{
+    id: 1,
     type: 'SELECT',
-    question: 'Count the apples: 🍎🍎🍎',
-    imageUrl: 'https://example.com/apples_3.png',
+    question: 'Where is the red bag?',
+    imageUrl: require('../../assets/images/childe.png'),
     completed: false,
     challengeOptions: [
-      { id: 1, text: '2', correct: false },
-      { id: 2, text: '3', correct: true },
-      { id: 3, text: '4', correct: false },
+      { id: 1, text: 'in front', correct: true },
+      { id: 2, text: 'Behind', correct: false },
+    
     ],
-  },
+  }*/,
   {
     id: 2,
     type: 'SELECT_FILL',
@@ -37,24 +101,67 @@ const temporaryChallenges = [
     type: 'MATCH',
     question: 'Match the numbers to their words',
     completed: false,
-    challengeOptions: [
-      { id: 7, text: '1' },
-      { id: 8, text: 'One' },
-      { id: 9, text: '2' },
-      { id: 10, text: 'Two' },
-    ],
+    challengeData: {
+      left: [
+        { value: '1' },
+        { value: '2' }
+      ],
+      right: [
+        { value: 'One' },
+        { value: 'Two' }
+      ],
+      pairs: [
+        { left: '1', right: 'One' },
+        { left: '2', right: 'Two' }
+      ]
+    }
   },
   {
     id: 4,
+    type:"MATCH",
+    question: 'Match the words to their numbers',
+    completed: false,
+    challengeData: {
+      left: [
+        { value: 'one',   image: require('../../assets/images/one.jpg')   },
+        { value: 'two',   image: require('../../assets/images/two.jpg')   },
+        { value: 'three', image: require('../../assets/images/three.jpg') },
+        { value: 'four',  image: require('../../assets/images/four.jpg')  },
+        { value: 'five',  image: require('../../assets/images/five.jpg')  },
+      ],
+      right: [
+        { value: '1', image: require('../../assets/images/1.png') },
+        { value: '2', image: require('../../assets/images/2.png') },
+        { value: '3', image: require('../../assets/images/3.png') },
+        { value: '4', image: require('../../assets/images/4.png') },
+        { value: '5', image: require('../../assets/images/5.png') },
+      ],
+      pairs: [
+        { left: 'one',   right: '1' },
+        { left: 'two',   right: '2' },
+        { left: 'three', right: '3' },
+        { left: 'four',  right: '4' },
+        { left: 'five',  right: '5' },
+      ]
+    }
+  }
+  ,
+  
+  /*{
+    id: 4,
     type: 'DRAG_DROP',
-    question: 'Drag the numbers to the correct box',
-    challengeData: { dropZones: ['Box 1'] },
+    question: 'We need 150 Dzd',
+    challengeData: { dropZones: ['Box 1'],
+      type:'addition',
+      options:[{text:'20'},{text:'30'},{text:'100'},{text:'10'}],
+      correctAnswer:150
+     },
     completed: false,
     challengeOptions: [
       { id: 11, text: '1' },
       { id: 12, text: '2' },
     ],
-  },
+  },*/
   {
     id: 5,
     type: 'ORDER',
@@ -276,6 +383,7 @@ const Index = () => {
         initialPercentage={0}
         userProgress={temporaryUserProgress}
       />
+      
     </MainContainer>
   );
 };

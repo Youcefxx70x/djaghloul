@@ -15,7 +15,7 @@ import { useRouter } from 'expo-router';
 
 const Step3 = ({years}:any) => {
   const router=useRouter()
-    const [selectedYear, setSelectedYear] = useState<number>(1);
+    const [selectedYear, setSelectedYear] = useState<any>(1);
     const [loading ,setLoading]=useState(false)
     const {session,profile,setConf}=useContext(AuthContext)
     console.log(session)

@@ -14,7 +14,7 @@ import {
   
   export default function CourseCard({title,onPress}:{title:string, onPress:()=>void}) {
     return (
-        <Card className=' max-w-sm border-2 w-[300px] bg-green-600 border-white items-center fixed'>
+        <Card className=' max-w-sm border-2 w-[300px] bg-green-500 border-green-300 items-center fixed opacity-95'>
           <CardHeader>
             <CardTitle className="text-[#fff]">{title}</CardTitle>
           </CardHeader>

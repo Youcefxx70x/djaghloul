@@ -1,20 +1,23 @@
 import { Link, useRouter } from 'expo-router';
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, View ,Text, FlatList} from 'react-native';
 import Loading from '~/components/anim/Loading';
 
 import CourseHeader from '~/components/CourseHeader';
 import Unit from '~/components/main/learn/Unit';
 import MainContainer from '~/components/main/MainContainer';
+import CoursesDrawer from '~/components/modals/CoursesDrawer';
 import { Button } from '~/components/ui/button';
-import { getCourseProgress, getUnits, getUserProgress } from '~/db/queries';
+import { getCourseProgress, getCourses, getUnits, getUserProgress } from '~/db/queries';
 import useGet from '~/db/useGet';
 
 
 
 const Learn = () => {
   const router=useRouter()
-    const {data,isLoading}:{data:any,isLoading:boolean}=useGet([getUserProgress,getUnits,getCourseProgress])
+  const [showDrawer, setShowDrawer] = useState(false);
+    const {data,isLoading,refetch}:{data:any,isLoading:boolean,refetch:()=>void}=useGet([getUserProgress,getUnits,getCourseProgress,getCourses])
+    
     if(!data || isLoading){
       
       return(
@@ -25,19 +28,21 @@ const Learn = () => {
         </MainContainer>
       )
     }
+
    
-    const [userProgress, units,courseProgress] = data;
+    const [userProgress, units,courseProgress,courses] = data;
     
     if(!userProgress|| !courseProgress ){
-      router.replace('./courses')
+      router.replace("/courses")
     }
 
-  
+    
   
     return (
         <MainContainer>
-            <CourseHeader title={userProgress?.active_course.title}/>
-        
+            <CoursesDrawer showDrawer={showDrawer} setShowDrawer={setShowDrawer} courses={courses} refetch={refetch} userProgress={userProgress}/>
+            <CourseHeader title={userProgress?.active_course.title} setShowDrawer={setShowDrawer}/>
+        <View className="flex-1 px-8">
         <FlatList
         data={units}
         keyExtractor={(item:any) => item.id}
@@ -52,6 +57,7 @@ const Learn = () => {
         contentContainerStyle={{ paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       />
+      </View>
         </MainContainer>
     );
 }

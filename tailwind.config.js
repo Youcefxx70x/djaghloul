@@ -180,6 +180,7 @@ module.exports = {
           nunito_b:["nunito_b"],
           nunito_md:[" nunito_m"],
           nunito_xb:["nunito_xb"],
+          outfit_sb:['outfit_sb'],
         
         heading: undefined,
         body: undefined,

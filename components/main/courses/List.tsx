@@ -15,14 +15,15 @@ type Props = {
   Press: (id: number) => void;
   activeCourseId:typeof userProgress.$inferSelect.activeCourseId ;
   disabled:boolean;
+  hor:boolean
 };
 
-const List = ({ item, Press,activeCourseId,disabled }: Props) => {
+const List = ({ item, Press,activeCourseId,disabled ,hor}: Props) => {
   const active=item.id === activeCourseId
   console.log(item.id,activeCourseId)
   return (
     <TouchableOpacity
-      className={cn("w-full h-64 my-4 rounded-xl overflow-hidden",disabled&&"opacity-50")}
+      className={cn("rounded-xl overflow-hidden",disabled&&"opacity-50",!hor?"w-full h-64 my-4":"w-32 h-56 mr-4" )}
       onPress={() => Press(Number(item.id))}
     >
         {

@@ -13,6 +13,9 @@ import DD from "~/components/main/DD";
 import { AuthContext } from "~/components/guard/SessionProvider";
 import Confetti from "~/components/anim/Confetti";
 import Loading from "~/components/anim/Loading";
+import { getUserProgress } from "~/db/queries";
+import useGet from "~/db/useGet";
+import { useBackButton } from "~/store/useVars";
 
 
 
@@ -20,9 +23,32 @@ import Loading from "~/components/anim/Loading";
 
 export default function Index() {
   const router=useRouter();
+   const {data,isLoading}:{data:any,isLoading:boolean,refetch:()=>void}=useGet([getUserProgress])
   
   const {session,finalizedOnboarding,loading}=useContext(AuthContext)
   const [disabled,setDisabled]=useState(false)
+   const{isBack,change}=useBackButton()
+  
+
+  
+
+  useEffect(()=>{
+    console.log("ayy")
+    console.log(isLoading)
+    if(data && session && !isLoading){
+      const [userProgress] = data;
+      console.log("we here?")
+      if(finalizedOnboarding&&!loading&&userProgress?.active_course_id){
+        if(!isBack)
+          router.push("./learn")
+        else{
+          change()
+        }
+      }
+
+    }
+    
+  },[data])
 
   const MainBtns=()=>(
     <View className="gap-y-4">

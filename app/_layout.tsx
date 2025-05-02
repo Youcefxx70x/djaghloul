@@ -6,6 +6,7 @@ import { StatusBar } from "expo-status-bar";
 import { PortalHost } from "@rn-primitives/portal";
 import { useFonts, Lalezar_400Regular } from '@expo-google-fonts/lalezar';
 import { Nunito_700Bold,Nunito_500Medium,Nunito_800ExtraBold} from '@expo-google-fonts/nunito';
+import {Outfit_600SemiBold } from '@expo-google-fonts/outfit';
 
 import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect } from 'react';
@@ -22,7 +23,8 @@ export default function RootLayout() {
     Lalezar_400Regular,
     nunito_b:Nunito_700Bold,
     nunito_m:Nunito_500Medium,
-    nunito_xb:Nunito_800ExtraBold
+    nunito_xb:Nunito_800ExtraBold,
+    outfit_sb:Outfit_600SemiBold
 
   });
   
@@ -59,7 +61,8 @@ export default function RootLayout() {
                   <Stack.Screen name="registration/signUp" options={{headerShown:false}}/>
                   <Stack.Screen name="(main)" options={{headerShown:false}}/>
                   <Stack.Screen name="registration/index" options={{headerShown:false}}/>
-                  <Stack.Screen name="lesson/index" options={{headerShown:false}}/>
+                  <Stack.Screen name="lesson" options={{headerShown:false}}/>
+                  <Stack.Screen name="courses/index" options={{headerShown:false}}/>
                   
               </Stack>
       </SessionProvider>
