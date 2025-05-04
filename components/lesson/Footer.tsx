@@ -72,10 +72,10 @@ const Footer: React.FC<FooterProps> = ({ status, disabled, onCheck, lessonId }) 
           onPress={handlePress}
           disabled={ disabled}
           size="lg"
-          className="w-full"
+          className="w-full h-16 pt-4 items-center"
         
         >
-          <Text className="text-white font-semibold text-xl">{label}</Text>
+          <Text className="text-white font-semibold text-2xl">{label}</Text>
         </Button>
       </View>
     </View>

@@ -18,11 +18,12 @@ import BookSvg from '@/assets/svgs/tab/Books.svg';
 import TrophySvg from '@/assets/svgs/tab/Coup.svg';
 import TargetSvg from '@/assets/svgs/tab/Target.svg';
 import ChestSvg from '@/assets/svgs/tab/Treasure.svg';
+import { useSoundEffect } from '~/lib/useSoundEffects';
 
 const Tab = createBottomTabNavigator();
 
 // Animated SVG Tab Icon with enhanced scaling and color vibrancy
-const AnimatedTabIcon = ({ svgSource, focused }) => {
+const AnimatedTabIcon = ({ svgSource, focused }:any) => {
   const scale = useSharedValue(1);
   const translateY = useSharedValue(0);
   const opacity = useSharedValue(1);
@@ -67,7 +68,7 @@ const AnimatedTabIcon = ({ svgSource, focused }) => {
 };
 
 // Tab Background with a subtle glow effect
-const TabBackground = ({ focused }) => {
+const TabBackground = ({ focused }:{focused:boolean}) => {
   const opacity = useSharedValue(0);
   
   React.useEffect(() => {
@@ -89,12 +90,15 @@ const TabBackground = ({ focused }) => {
 };
 
 // Custom Tab Button with larger tap area
-const CustomTabBarButton = ({ children, onPress, accessibilityState }) => {
-  const focused = accessibilityState.selected;
+const CustomTabBarButton = ({ children, onPress, accessibilityState }:any) => {
+  const focused = accessibilityState?.selected ?? false;
+  const {play:playSound}=useSoundEffect(require("@/assets/sounds/button.wav"))
   
   return (
     <TouchableOpacity
-      onPress={onPress}
+      onPress={async ()=>{
+        playSound()
+        onPress()}}
       activeOpacity={0.8}
       style={styles.tabButton}
     >
@@ -182,7 +186,7 @@ const styles = StyleSheet.create({
     height: hp(6), // Retained as requested
     borderRadius: wp(4), // More rounded for a softer look
     marginHorizontal: wp(6),
-    borderWidth: 2,
+    //borderWidth: 2,
     borderColor:"#e6e6e6"
   },
   iconContainer: {

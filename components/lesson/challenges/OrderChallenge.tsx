@@ -60,9 +60,9 @@ const OrderChallenge = ({ challenge, onAnswer }: Props) => {
       <Animated.View
         {...panResponder.panHandlers}
         style={{ transform: pan.getTranslateTransform() }}
-        className="h-16 bg-white my-2 p-3 border-2 border-blue-200 rounded-lg shadow-md justify-center"
+        className="h-16 w-[50%] bg-white my-2 p-3 border-2 border-blue-200 rounded-lg shadow-md justify-center"
       >
-        <Text className="text-xl font-semibold text-blue-800">{item.text}</Text>
+        <Text className="text-3xl font-outfit_sb text-blue-800 text-center">{item.text}</Text>
       </Animated.View>
     );
   };
@@ -74,11 +74,11 @@ const OrderChallenge = ({ challenge, onAnswer }: Props) => {
   };
 
   return (
-    <View className="flex-1 p-6 bg-blue-50 rounded-xl">
-      <Text className="text-3xl font-bold text-blue-800 mb-8 text-center">
+    <View className="flex-1 p-6 bg-white  ">
+      <View><Text className="text-3xl font-lalezar text-[#626262]  mb-8 text-center">
         {challenge.question}
-      </Text>
-      <View className="flex-1">
+      </Text></View>
+      <View className=" flex-1 items-center  ">
         {items.map((item, index) => (
           <DraggableItem key={item.id} item={item} index={index} />
         ))}

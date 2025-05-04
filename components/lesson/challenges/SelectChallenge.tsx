@@ -36,24 +36,25 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay }: Props) => {
   }
   
   return (
-  <View className="flex-1 px-6 bg-white rounded-xl ">
+  <View className="flex-1 px-6 bg-white ">
     <View className="self-start items-center w-full">
       <Text className="text-3xl font-lalezar text-[#626262] text-center">Select the correct answer!</Text>
     </View>
 
-    <View className="flex-1 items-center justify-center">
+    <View className="flex-1 items-center justify-start mt-10 gap-2">
       <View>
-    <Text className="text-2xl font-lalezar text-[#626262] text-center">
-        {challenge.question}
-      </Text>
+    
       {challenge.imageUrl ? (
         
         <Image
           source={challenge.imageUrl}
-          className="w-[250px] h-[240px] mb-8 rounded-lg shadow-2xl"
+          className="w-[250px] h-[240px] mb-8 rounded-lg shadow-2xl mx-auto mt-4"
           resizeMode="contain"
         />
       ) : null}
+      <Text className="text-3xl font-lalezar text-[#626262] text-center mb-8 ">
+        {challenge.question}
+      </Text>
       </View>
     
       <Grid className="gap-5" _extra={{ className: "grid-cols-8" }}>
@@ -74,7 +75,7 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay }: Props) => {
         ))}
       </Grid>
     </View>
-    {checkBtnDisplay&&<Button variant="secondary" className="py-2" disabled={!!!selected} onPress={()=>{
+    {checkBtnDisplay&&<Button variant="secondary" className="mt-6 w-full h-16 pt-4 items-center" disabled={!!!selected} onPress={()=>{
       const option=challenge.challengeOptions.find((item,index)=>item.id===selected)
       onAnswer(option?.correct||false,challenge.id)}} ><Text className=" py-4 text-2xl w-full h-full font-lalezar text-white">check</Text></Button>}
   </View>

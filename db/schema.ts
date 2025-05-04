@@ -88,11 +88,11 @@ export const lessonRelations = relations(lessons, ({ many, one }) => ({
 // Challenges Table with Extended Types
 export const challengesEnum = pgEnum("type", [
   "SELECT",
-  "ASSIST",
-  "FILL",    // For fill in the blanks //to be removed
+  //"ASSIST",
+  //"FILL",    // For fill in the blanks //to be removed
   "MATCH",   // For matching challenges
-  "DRAW",    // For drawing & comparing challenges //to be removed
-  "COUNT",   // For counting challenges
+  "DRAG_DROP_MULTIPLE",   // For fill in the blanks 
+  //"COUNT",   // For counting challenges
 ]);
 
 export const challenges = pgTable("challenges", {

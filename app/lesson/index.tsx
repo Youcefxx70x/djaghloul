@@ -6,8 +6,35 @@ import { getLesson, getUserProgress } from '~/db/queries';
 import useGet from '~/db/useGet';
 import Loading from '~/components/anim/Loading';
 import { StatusBar } from 'expo-status-bar';
+import LoadingLottie from '~/components/anim/LoadingLottie';
 
 const temporaryChallenges = [
+  {
+    id: 1,
+    type: 'SELECT',
+    question: 'Where is the red bag?',
+    imageUrl: require('../../assets/images/childe.png'),
+    completed: false,
+    challengeOptions: [
+      { id: 1, text: 'in front', correct: true },
+      { id: 2, text: 'Behind', correct: false },
+    
+    ],
+  },
+  {
+    id: 6,
+    type: 'SELECT',
+    question: 'What color is the sky on a clear day?',
+    imageUrl: require('../../assets/images/childe.png'),
+    completed: false,
+    challengeOptions: [
+      { id: 16, text: 'Red', correct: false },
+      { id: 17, text: 'Blue', correct: true },
+      { id: 18, text: 'Green', correct: false },
+      { id: 18, text: 'Green', correct: false },
+      
+    ],
+  },
   // Existing Challenges
 
   {
@@ -84,6 +111,19 @@ const temporaryChallenges = [
     
     ],
   }*/,
+
+  {
+    id:1,
+    type:'DRAG_DROP_MULTIPLE',
+    question: '2 + _ = 5',
+    completed:false,
+    challengeData: {
+      dropZones: [{ position: 1 }],
+      options:[{value:2},{value:3},{value:4},{value:"france"}],
+      correct:[{zone:1,value:"france"}]
+
+    },
+  },
   {
     id: 2,
     type: 'SELECT_FILL',
@@ -165,7 +205,7 @@ const temporaryChallenges = [
   {
     id: 5,
     type: 'ORDER',
-    question: 'Arrange these numbers in ascending order: 3, 1, 2',
+    question: 'Arrange these numbers in ascending order:',
     completed: false,
     challengeOptions: [
       { id: 13, text: '3', order: 2 },
@@ -366,11 +406,7 @@ const Index = () => {
 
   if (!data || isLoading) {
     return (
-      <MainContainer>
-        <View className="flex-1 items-center justify-center">
-          <Loading />
-        </View>
-      </MainContainer>
+     <LoadingLottie/>
     );
   }
 

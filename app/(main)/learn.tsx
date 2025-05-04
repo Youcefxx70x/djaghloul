@@ -2,6 +2,7 @@ import { Link, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { StyleSheet, View ,Text, FlatList} from 'react-native';
 import Loading from '~/components/anim/Loading';
+import LoadingLottie from '~/components/anim/LoadingLottie';
 
 import CourseHeader from '~/components/CourseHeader';
 import Unit from '~/components/main/learn/Unit';
@@ -21,11 +22,9 @@ const Learn = () => {
     if(!data || isLoading){
       
       return(
-        <MainContainer>
-          <View className="flex-1 items-center justify-center">
-              <Loading />
-          </View>
-        </MainContainer>
+       
+          <LoadingLottie />
+         
       )
     }
 
