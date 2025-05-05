@@ -23,12 +23,21 @@ import { useBackButton } from "~/store/useVars";
 
 export default function Index() {
   const router=useRouter();
-   const {data,isLoading}:{data:any,isLoading:boolean,refetch:()=>void}=useGet([getUserProgress])
-  
-  const {session,finalizedOnboarding,loading}=useContext(AuthContext)
+  const {data,isLoading}:{data:any,isLoading:boolean,refetch:()=>void}=useGet([getUserProgress])
+  const {session,finalizedOnboarding,loading,setSession}=useContext(AuthContext)
   const [disabled,setDisabled]=useState(false)
    const{isBack,change}=useBackButton()
   
+   useEffect(() => {
+    const logoutIfBroken = async () => {
+      const { data, error } = await supabase.auth.getUser();
+      if (error || !data?.user) {
+        await supabase.auth.signOut(); // clear token from storage
+        setSession(null); // this will also reset your context
+      }
+    };
+    logoutIfBroken();
+  }, []);
 
   
 
@@ -53,7 +62,7 @@ export default function Index() {
   const MainBtns=()=>(
     <View className="gap-y-4">
       {session?finalizedOnboarding&&!loading?( <Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={()=>{router.push('./courses')}}><Text className="text-white text-2xl">Get Started</Text></Button>):(<Button variant="super" size="lg" className="w-[60%] h-16 mx-auto" onPress={()=>{router.push('./registration/signUp')}}><Text className="text-white text-2xl">Continue onboarding</Text></Button>)
-      :!loading&&(
+      :(
       <>
       <Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={()=>{router.push('./registration/signUp')}} disabled={disabled}><Text className="text-white text-2xl">Get Started</Text></Button>
       <Button size="lg" variant="primaryOutline" className="w-[60%] h-16 mx-auto"onPress={()=>{router.push('./registration/signIn')}}>I already have an account</Button>
@@ -95,7 +104,8 @@ export default function Index() {
           
 
 
-          {loading?<Loading/>:<MainBtns/>}
+         {loading?<Loading/>:<MainBtns/>}
+         
           
           
         </View>

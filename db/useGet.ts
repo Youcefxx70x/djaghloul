@@ -20,7 +20,7 @@ const useGet = (fetchFns:any) => {
 
       setData(result);
     } catch (e) {
-      console.error('useGet error:', e);
+    
       throw new Error('Error fetching data');
     } finally {
       setIsLoading(false);

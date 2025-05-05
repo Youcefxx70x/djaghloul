@@ -11,3 +11,10 @@ export const useBackButton=create<backMenuState>((set)=>({
     change:()=>set((state)=>({isBack:!state.isBack})),
 
 }))
+
+
+export const useGlobalRetrieveFail=create((set)=>({
+    no_result:false,
+    report:()=>set({no_result:true})
+
+}))

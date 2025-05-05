@@ -46,7 +46,7 @@ export const getUserProgress=async()=>{
 
 
     if (error) {
-        console.error('getUserProgress error:', error);
+       
         return null;
       }
     
