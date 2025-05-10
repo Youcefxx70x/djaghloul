@@ -29,7 +29,7 @@ const AnimatedTabIcon = ({ svgSource, focused }:any) => {
   const opacity = useSharedValue(1);
   
   React.useEffect(() => {
-    scale.value = withTiming(focused ? 1.2 : 1, {
+    scale.value = withTiming(focused ? 1.4 : 1.2, {
       duration: 250,
       easing: Easing.out(Easing.ease)
     });
@@ -180,13 +180,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     position: 'absolute',
-    bottom: hp(2.5),
-    backgroundColor: "#32CD32", // Bright lime green for vibrancy
+    //bottom: hp(2.5),
+    //backgroundColor: "#32CD32", // Bright lime green for vibrancy
+    backgroundColor: "#fff",
     paddingHorizontal: wp(2),
-    height: hp(6), // Retained as requested
+    height: hp(8), // Retained as requested
     borderRadius: wp(4), // More rounded for a softer look
-    marginHorizontal: wp(6),
-    //borderWidth: 2,
+    //marginHorizontal: wp(6),
+    borderWidth: 2,
     borderColor:"#e6e6e6"
   },
   iconContainer: {

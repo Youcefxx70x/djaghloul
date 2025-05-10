@@ -6,6 +6,8 @@ import React from 'react'
 import { supabase } from '~/lib/supabase'
 
 
+
+
 const userId=async()=>{
     const { data:{session}} = await supabase.auth.getSession()
     const uId=session?.user.id
@@ -116,7 +118,7 @@ export const getUnits = async () => {
   
         return {
           ...challenge,
-          completed: userProgress.every((p: any) => p.completed) // 3. Use "some" instead of "every"
+          completed: userProgress.some((p: any) => p.completed) // 3. Use "some" instead of "every"
         };
       });
   
@@ -176,14 +178,14 @@ export const getCourseProgress=async()=>{
 
     const firstUncompletedLesson = allLessons.find(lesson => {
       const challenges = lesson.challenges || [];
-      return challenges.every((challenge:any) => {
+      return challenges.some((challenge:any) => {
         const progress = challenge.challenge_progress?.[0];
         return !progress?.completed;
       });
     });
   
     return {
-      activeLesson: firstUncompletedLesson || null,
+      activeLesson: firstUncompletedLesson  || null,
       activeLessonId: firstUncompletedLesson?.id || null
     };
   
@@ -204,6 +206,7 @@ export const getLesson=async(lessonId?:number)=>{
   if (!targetLessonId) {
     const progress:any = await getCourseProgress();
     targetLessonId = progress.activeLessonId;
+    console.log("target",targetLessonId)
   }
 
   if (!targetLessonId) return null;
@@ -215,6 +218,7 @@ export const getLesson=async(lessonId?:number)=>{
           challenge_progress:challenge_progress!challenge_id (*)
           )
           `).eq('id', targetLessonId).single();
+          console.log("lesson",lesson.challenges)
 
   
   if (error || !lesson) {
@@ -224,10 +228,30 @@ export const getLesson=async(lessonId?:number)=>{
 
   const normalizedChallenges = (lesson.challenges || []).map((challenge:any) => ({
             ...challenge,
-            completed: challenge.challenge_progress?.every((p:any) => p.completed) || false
+            completed: challenge.challenge_progress && challenge.challenge_progress.length>0 && challenge.challenge_progress?.every((p:any) => p.completed) || false
           }));
-
+          console.warn(normalizedChallenges)
   return{...lesson,challenges:normalizedChallenges}
         
 
+}
+
+
+
+export const getLessonPercentage=async()=>{
+  const activeLesson :any=await getCourseProgress()
+   const lessonId=activeLesson?.activeLessonId 
+    if(!lessonId){
+        return null
+    }
+    const lesson=await getLesson(lessonId)
+    if(!lesson){
+        return null
+    }
+    const challengeTotal=lesson.challenges.length
+     const completed=lesson.challenges.filter((challenge:any)=>{
+        return(challenge.completed)
+    }).length
+    const percentage=Math.round((completed*100)/challengeTotal)
+    return percentage
 }

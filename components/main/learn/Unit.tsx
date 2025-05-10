@@ -9,9 +9,10 @@ type props={
     description:string;
     title:string;
     lessons:(typeof lessons.$inferSelect&{completed:boolean, id:number,title:string}[]) ;
-    activeLesson:typeof lessons.$inferSelect
+    activeLesson:typeof lessons.$inferSelect,
+    activeLessonPercentage:number
 }
-const Unit = ({ id,order,description,title,lessons,activeLesson}:props) => {
+const Unit = ({ id,order,description,title,lessons,activeLesson,activeLessonPercentage}:props) => {
     return (
         <View>
             <UnitBanner title={title} description={description}/>
@@ -22,7 +23,7 @@ const Unit = ({ id,order,description,title,lessons,activeLesson}:props) => {
                         renderItem={({ item,index }) =>{
                             const isCurrent:boolean=item.id===activeLesson?.id
                             const isLocked:boolean=!item.completed && !isCurrent
-                            return(<LessonButton  id={item.id} index={index} totalCount={lessons.length-1} current={isCurrent} locked={isLocked} percentage={0} title={item.title} />)}}
+                            return(<LessonButton  id={item.id} index={index} totalCount={lessons.length-1} current={isCurrent} locked={isLocked} percentage={activeLessonPercentage||0} title={item.title} />)}}
                         ListEmptyComponent={
                           <View className="items-center mt-10">
                             <Text className="text-gray-500">Nothing was found</Text>

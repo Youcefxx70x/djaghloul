@@ -101,6 +101,7 @@ export const challenges = pgTable("challenges", {
   type: challengesEnum("type").notNull(),
   question: text("question").notNull(),
   order: integer("order").notNull(),
+
   // Add to challenges:
    explanation: text("explanation"), // For post-answer feedback
 // Change challenge_data to JSONB:

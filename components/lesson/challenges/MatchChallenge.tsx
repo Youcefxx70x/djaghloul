@@ -23,7 +23,7 @@ type Props = {
     id: number;
     question: string;
     completed: boolean;
-    challengeData: {
+    challenge_data: {
       left: RawMatchItem[];
       right: RawMatchItem[];
       pairs: MatchPair[];
@@ -33,6 +33,7 @@ type Props = {
 };
 
 const MatchChallenge: React.FC<Props> = ({ challenge, onAnswer }) => {
+  console.log(challenge.challenge_data)
   const normalizeItems = (items: RawMatchItem[]): MatchItem[] => {
     return items.map(item => ({
       value: item.value ?? item.id ?? '',
@@ -40,14 +41,15 @@ const MatchChallenge: React.FC<Props> = ({ challenge, onAnswer }) => {
     }));
   };
 
-  const normalizedLeft = normalizeItems(challenge.challengeData.left);
-  const normalizedRight = normalizeItems(challenge.challengeData.right);
-  const { pairs } = challenge.challengeData;
+  const normalizedLeft = normalizeItems(challenge.challenge_data.left);
+  const normalizedRight = normalizeItems(challenge.challenge_data.right);
+  const { pairs } = challenge.challenge_data;
 
   const [shuffledRight, setShuffledRight] = useState<MatchItem[]>([]);
   const [selectedItem, setSelectedItem] = useState<{ value: string; side: 'left' | 'right' } | null>(null);
   const [matchedPairs, setMatchedPairs] = useState<MatchPair[]>([]);
   const [wrongShake, setWrongShake] = useState<boolean>(false);
+  console.log("left",normalizedLeft)
 
   useEffect(() => {
     setShuffledRight([...normalizedRight].sort(() => Math.random() - 0.5));
@@ -60,6 +62,8 @@ const MatchChallenge: React.FC<Props> = ({ challenge, onAnswer }) => {
       onAnswer(true, challenge.id);
     }
   }, [matchedPairs]);
+
+
 
   const totalItems = Math.max(normalizedLeft.length, normalizedRight.length);
   const itemSize = totalItems <= 3 ? 120 : totalItems <= 5 ? 85 : 80;

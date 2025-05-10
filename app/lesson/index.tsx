@@ -1,4 +1,4 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import MainContainer from '~/components/main/MainContainer';
 import Quiz from '~/components/lesson/Quiz';
@@ -402,22 +402,30 @@ const temporaryUserProgress = {
 };
 
 const Index = () => {
-  const { data, refetch, isLoading } = useGet([getLesson, getUserProgress]);
+  const { data, refetch, isLoading }:any = useGet([getLesson, getUserProgress]);
+
 
   if (!data || isLoading) {
     return (
      <LoadingLottie/>
     );
   }
+  const [lesson,userProgress]=data
+  const initialPercentage=((lesson.challenges.filter((challenge:any)=>challenge.completed).length)*100)/lesson.challenges.length
+  console.warn(lesson.challenges)
+
+  
+
 
   return (
     <MainContainer>
       <Quiz
-        initialLessonId={temporaryLesson.id}
-        initialLessonChallenges={temporaryLesson.challenges}
-        initialHearts={temporaryUserProgress.hearts}
-        initialPercentage={0}
+        initialLessonId={lesson.id}
+        initialLessonChallenges={lesson.challenges}
+        initialHearts={userProgress.hearts}
+        initialPercentage={initialPercentage}
         userProgress={temporaryUserProgress}
+        refetch={refetch}
       />
       
     </MainContainer>
@@ -425,3 +433,8 @@ const Index = () => {
 };
 
 export default Index;
+
+/*
+const [lesson,userProgress,userSubscription]=await Promise.all([lessonData,userProgressData,userSubscriptionData])
+ <Quiz initialLessonId={lesson.id} initialLessonChallenges={lesson.challenges} initialHearts={userProgress.hearts} initialPercentage={initialPercentage} userSubcription={userSubscription}/>
+ */

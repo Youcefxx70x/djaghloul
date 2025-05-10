@@ -13,7 +13,7 @@ interface Challenge {
   type: string;
   question: string;
   completed: boolean;
-  challengeData: ChallengeData;
+  challenge_data: ChallengeData;
 }
 
 interface DragAndDropMultipleProps {
@@ -29,11 +29,11 @@ type Draggable = {
 };
 
 const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) => {
-  const zones = [...challenge.challengeData.dropZones];
+  const zones = [...challenge.challenge_data.dropZones];
   const quest_arr = challenge.question.split('_');
 
   const [dropValues, setDropValues] = useState<{ [key: number]: number | null }>({});
-  const originalOptions = [...challenge.challengeData.options];
+  const originalOptions = [...challenge.challenge_data.options];
   const [options, setOptions] = useState<{ value: number }[]>(originalOptions);
   const [isReady, setIsReady] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -42,8 +42,10 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
   const viewRefs = useRef<{ [key: number]: View | null }>({});
 
   useEffect(() => {
-    setOptions([...challenge.challengeData.options]);
+    setOptions([...challenge.challenge_data.options]);
   }, [challenge]);
+
+  console.log(options)
 
   const createDraggables = (): Draggable[] => {
     return options.map((opt, index) => {
@@ -119,6 +121,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
       setDraggables(createDraggables());
     }
   }, [options, isReady]);
+  console.log("draggables",draggables)
 
   useEffect(() => {
     const initial: { [key: number]: null } = {};
@@ -136,7 +139,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
   };
 
   const checkAnswer = () => {
-    const correct = challenge.challengeData.correct;
+    const correct = challenge.challenge_data.correct;
     const isCorrect = Array.isArray(correct[0])
       ? correct.some((corr: any[]) =>
           corr.every(entry => dropValues[entry.zone] === entry.value)
@@ -158,7 +161,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
   };
 
   const display_arr: (string | { position: number })[] = [];
-  const zoneCopy = [...challenge.challengeData.dropZones];
+  const zoneCopy = [...challenge.challenge_data.dropZones];
   quest_arr.forEach((part, index) => {
     display_arr.push(part);
     if (index < quest_arr.length - 1) {

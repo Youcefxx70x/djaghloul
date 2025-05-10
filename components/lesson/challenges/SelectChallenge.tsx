@@ -10,7 +10,7 @@ type Props = {
     id: number;
     question: string;
     imageUrl?: any;
-    challengeOptions: { id: number; text: string; correct: boolean }[];
+    challenge_options: { id: number; text: string; correct: boolean }[];
   };
   onAnswer: (isCorrect: boolean, challengeId: number) => void;
   checkBtnDisplay:boolean
@@ -20,7 +20,7 @@ type Props = {
 
 
 const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay }: Props) => {
-  const gridClass:string=challenge.challengeOptions.length===2?"col-span-8":"col-span-4"
+  const gridClass:string=challenge.challenge_options.length===2?"col-span-8":"col-span-4"
   const [selected,setSelected]=useState<number|null>(null)
   
   const textStyle=(bol:boolean)=>{
@@ -34,14 +34,14 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay }: Props) => {
   const pressStyle=(bol:boolean)=>{
     return bol?"bg-yellow-300":"bg-white "
   }
-  
+
   return (
   <View className="flex-1 px-6 bg-white ">
     <View className="self-start items-center w-full">
       <Text className="text-3xl font-lalezar text-[#626262] text-center">Select the correct answer!</Text>
     </View>
 
-    <View className="flex-1 items-center justify-start mt-10 gap-2">
+    <View className="flex-1 items-center justify-center gap-2">
       <View>
     
       {challenge.imageUrl ? (
@@ -52,13 +52,13 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay }: Props) => {
           resizeMode="contain"
         />
       ) : null}
-      <Text className="text-3xl font-lalezar text-[#626262] text-center mb-8 ">
+      <Text className="text-2xl font-lalezar text-[#626262] text-center mb-8 ">
         {challenge.question}
       </Text>
       </View>
     
       <Grid className="gap-5" _extra={{ className: "grid-cols-8" }}>
-        {challenge.challengeOptions.map(option => (
+        {challenge.challenge_options.map(option => (
           <GridItem
             key={option.id}
             className={cn(`rounded-xl shadow-black shadow-xl h-[60px]`,gridStyle(option.id===selected))}
@@ -76,7 +76,7 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay }: Props) => {
       </Grid>
     </View>
     {checkBtnDisplay&&<Button variant="secondary" className="mt-6 w-full h-16 pt-4 items-center" disabled={!!!selected} onPress={()=>{
-      const option=challenge.challengeOptions.find((item,index)=>item.id===selected)
+      const option=challenge.challenge_options.find((item,index)=>item.id===selected)
       onAnswer(option?.correct||false,challenge.id)}} ><Text className=" py-4 text-2xl w-full h-full font-lalezar text-white">check</Text></Button>}
   </View>
 )};

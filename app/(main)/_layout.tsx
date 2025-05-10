@@ -3,6 +3,7 @@ import Tabs from "@/components/navigation/Tabs"
 import React, { useContext, useEffect } from "react"
 import { supabase } from "~/lib/supabase";
 import { AuthContext } from "~/components/guard/SessionProvider";
+import  CourseModal  from '~/components/modals/CourseModal';
 const TabsNavigation = () => {
  const {setSession}=useContext(AuthContext)
      useEffect(() => {
@@ -15,8 +16,10 @@ const TabsNavigation = () => {
       };
       logoutIfBroken();
     }, []);
-  return (
+  return (<>
+      <CourseModal/>
       <Tabs/>
+      </>
   )
 
 }

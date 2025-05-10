@@ -2,9 +2,10 @@ import { View, Text } from "react-native";
 import { useRouter } from "expo-router";
 import { Check, Crown, Star } from "lucide-react-native";
 import { AnimatedCircularProgress } from "react-native-circular-progress";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "~/components/ui/button";
 import CourseCard from "./CourseCard";
+import { useCourseModal } from "~/store/useStore";
 
 type Props = {
   id: number;
@@ -25,9 +26,9 @@ export default function LessonButton({
   percentage,
   title,
 }: Props) {
-  const [visible, setVisible] = useState(false);
+   const {isOpen,open,setParams,setTitle,close}=useCourseModal()
+  const [visible, setVisible] = useState<boolean>(false);
   const router = useRouter();
-
   const cycleLength = 8;
   const cycleIndex = index % cycleLength;
 
@@ -46,10 +47,29 @@ export default function LessonButton({
   const href:any=isCompleted?`/lesson/${id}`:"/lesson"
 
   const onPress = () => {
+    console.log("hello")
+    
     if (!locked) {
-      router.push(href);
+      router.replace(href);
     }
   };
+
+  useEffect(()=>{
+    if(visible){
+        close()
+        open();
+        setParams(locked,href)
+        console.warn(locked)
+       setTitle(title)
+
+    }else{
+      close()
+
+    }
+   
+  },[visible])
+
+  useEffect(()=>{if (!isOpen)setVisible(isOpen)},[isOpen])
 
   return (
     <View

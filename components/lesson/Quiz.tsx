@@ -11,6 +11,7 @@ import DragAndDropMultiple from './challenges/DragAnd DropMultiple';
 import Header from './Header';
 import Footer from './Footer';
 import { useSoundEffect } from '~/lib/useSoundEffects';
+import { upsertChallengeProgress } from '~/actions/upsertChallengeProgress';
 
 
 
@@ -20,19 +21,33 @@ type Props = {
   initialHearts: number;
   initialPercentage?: number;
   userProgress:any;
+  refetch:()=>void
 };
 
 const Quiz: React.FC<Props> = ({
   initialLessonId,
   initialLessonChallenges,
   initialHearts,
-  initialPercentage = 0,
+  initialPercentage =0,
+  refetch
 }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  //const [currentIndex, setCurrentIndex] = useState(0); step 0
   const [hearts, setHearts] = useState(initialHearts);
   const [percentage, setPercentage] = useState(initialPercentage);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [challenges, setChallenges] = useState([...initialLessonChallenges]);
+ 
+  /*
+    to be done ...no set challenges
+    find initial challenge index by its completion
+    assign the first challenge 
+
+  */ 
+  const [currentIndex,setCurrentIndex]=useState(()=>{
+    const activeIndex=challenges.findIndex((challenge)=>!challenge.completed)
+    return activeIndex===-1?0:activeIndex
+  })
+  const challenge=challenges[currentIndex]
 
   // Animation
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -76,14 +91,16 @@ const Quiz: React.FC<Props> = ({
 
     // update state
     if (isCorrect) {
-      setChallenges(prev => prev.map(c => c.id === id ? { ...c, completed: true } : c));
+      //setChallenges(prev => prev.map(c => c.id === id ? { ...c, completed: true } : c));
+      upsertChallengeProgress(challenge.id,refetch)
+      setPercentage((prev)=>prev+100/challenges.length)
     } else {
       setHearts(h => Math.max(0, h - 1));
     }
   };
 
   const renderCurrent = () => {
-    const curr = challenges[currentIndex];
+    const curr = challenge
     if (!curr) return null;
     const props = { challenge: curr, onAnswer: handleAnswer ,checkBtnDisplay:!!!feedback };
     switch (curr.type) {
@@ -116,6 +133,7 @@ const Quiz: React.FC<Props> = ({
   return (
     <>
       <Header percentage={percentage} hearts={hearts} hasActiveSubscription={false} />
+      
       <View className="flex-1 bg-white">
         <View className="flex-1 p-4">{renderCurrent()}</View>
 

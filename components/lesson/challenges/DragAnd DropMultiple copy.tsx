@@ -2,8 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { View, Text, Pressable, Animated, PanResponder } from 'react-native';
 import { Button } from '~/components/ui/button';
 
-const DragAndDropMultiple = ({ challenge, onAnswer }) => {
-  const zones = [...challenge.challengeData.dropZones];
+const DragAndDropMultiple = ({ challenge, onAnswer }:any) => {
+  const zones = [...challenge.challenge_data.dropZones];
   const quest_arr = challenge.question.split('_');
 
   const [dropValues, setDropValues] = useState({});

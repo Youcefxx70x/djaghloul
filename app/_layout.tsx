@@ -13,7 +13,9 @@ import React, { useEffect } from 'react';
 
 import { OverlayProvider } from '@gluestack-ui/overlay';
 import SessionProvider from "~/components/guard/SessionProvider";
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 // Prevent the splash screen from auto-hiding
+const queryClient = new QueryClient();
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -51,6 +53,7 @@ export default function RootLayout() {
 
   return (
   <>
+    <QueryClientProvider client={queryClient}>
     <GluestackUIProvider>
     <OverlayProvider>
       <SessionProvider>
@@ -70,6 +73,7 @@ export default function RootLayout() {
   <StatusBar translucent backgroundColor="transparent" style="light" />
   </OverlayProvider>
   </GluestackUIProvider>
+  </QueryClientProvider>
 
   </>);
 }

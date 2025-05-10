@@ -1,5 +1,5 @@
 import { Play } from 'lucide-react-native';
-import { Button } from '~/components/ui/button';
+import { Button } from '~/components/ui/buttton';
 import {
     Card,
     CardContent,
@@ -19,7 +19,7 @@ import {
             <CardTitle className="text-[#fff]">{title}</CardTitle>
           </CardHeader>
           <CardContent>
-            <Button onPress={onPress} variant={"super"} size="lg"><Play size={20} fill={'white'}/></Button>
+            <Button onPress={()=>{console.log("hey")}}  size="lg"><Play size={20} fill={'white'}/><Text>heyy</Text></Button>
           </CardContent>
         </Card>
     );
