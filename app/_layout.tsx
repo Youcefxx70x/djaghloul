@@ -1,4 +1,4 @@
-import { Stack,  } from "expo-router";
+import { Stack  } from "expo-router";
 
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
 import '~/global.css'
@@ -14,7 +14,6 @@ import React, { useEffect } from 'react';
 import { OverlayProvider } from '@gluestack-ui/overlay';
 import SessionProvider from "~/components/guard/SessionProvider";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-// Prevent the splash screen from auto-hiding
 const queryClient = new QueryClient();
 SplashScreen.preventAutoHideAsync();
 
@@ -65,6 +64,9 @@ export default function RootLayout() {
                   <Stack.Screen name="(main)" options={{headerShown:false}}/>
                   <Stack.Screen name="registration/index" options={{headerShown:false}}/>
                   <Stack.Screen name="lesson" options={{headerShown:false}}/>
+                  <Stack.Screen name="profile/profile" options={{headerShown:false}}/>
+                  <Stack.Screen name="profile/editprofile" options={{headerShown:false}}/>
+
                   <Stack.Screen name="courses/index" options={{headerShown:false}}/>
                   
               </Stack>

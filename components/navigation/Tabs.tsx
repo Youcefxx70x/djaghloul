@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     borderRadius: wp(4), // More rounded for a softer look
     //marginHorizontal: wp(6),
     borderWidth: 2,
-    borderColor:"#e6e6e6"
+    borderColor:"grey"
   },
   iconContainer: {
     justifyContent: 'center',

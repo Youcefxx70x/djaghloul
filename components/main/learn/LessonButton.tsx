@@ -82,29 +82,29 @@ export default function LessonButton({
     >
       {current ? (
         <View className="relative items-center">
-          <View className="absolute -top-8 left-0 bg-white px-8 py-2 border-2 border-green-500 rounded-xl z-10 animate-bounce">
-            <Text className="text-green-500 font-bold uppercase">Start</Text>
+          <View className="absolute -top-8 left-0 bg-white px-8 py-2 border-2 border-[#E2BA1D] rounded-xl z-10 animate-bounce">
+            <Text className="text-[#E2BA1D] font-bold uppercase">ابدأ</Text>
           </View>
 
           <AnimatedCircularProgress
             size={102}
             width={8}
             fill={isNaN(percentage) ? 0 : percentage}
-            tintColor="#4CAF50"
+            tintColor="#A68C28"
             backgroundColor="#e5e7eb"
             rotation={0}
           >
             {() => (
               <Button
                 className={`h-[70px] w-[70px] rounded-full border-b-[8px] ${
-                  locked ? "bg-gray-200" : "bg-green-600"
+                  locked ? "bg-[#E2BA1D]" : "bg-[#E2BA1D]"
                 }`}
                 onPress={() => setVisible((prev) => !prev)}
                 disabled={locked}
                 variant="ghost"
               >
                 <Icon
-                  color={locked ? "#9ca3af" : isCompleted ? "#4CAF50" : "#fff"}
+                  color={locked ? "#E2BA1D" : isCompleted ? "#E2BA1D" : "#fff"}
                   size={32}
                 />
               </Button>
@@ -124,11 +124,11 @@ export default function LessonButton({
           disabled={locked}
           variant="ghost"
           className={`h-[70px] w-[70px] items-center justify-center rounded-full border-b-[8px] ${
-            locked ? "bg-gray-300" : "bg-green-600"
+            locked ? "bg-[#E2BA1D]" : "bg-[#E2BA1D]"
           }`}
         >
           <Icon
-            color={locked ? "#9ca3af" : isCompleted ? "#4CAF50" : "#fff"}
+            color={locked ? "#E2BA1D" : isCompleted ? "white" : "#fff"}
             size={32}
           />
         </Button>

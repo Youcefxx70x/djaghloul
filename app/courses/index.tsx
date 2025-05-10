@@ -36,7 +36,7 @@ console.log(userProgress)
       <FlatList
         data={courses}
         keyExtractor={(item:any) => item.id}
-        renderItem={({ item }) => <List Press={onPress} item={item} activeCourseId={userProgress?.active_course_id} disabled={pending}/>}
+        renderItem={({ item }) => <List Press={onPress} item={item} activeCourseId={userProgress?.active_course_id} disabled={pending} hor={false}/>}
         ListEmptyComponent={
           <View className="items-center mt-10">
             <Text className="text-gray-500">Nothing was found</Text>

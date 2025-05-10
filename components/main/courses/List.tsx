@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react-native';
 import React from 'react';
-import { TouchableOpacity, ImageBackground, Text, View } from 'react-native';
+import { TouchableOpacity, ImageBackground, Text, View,StyleSheet } from 'react-native';
 import { userProgress } from '~/db/schema';
 import { cn } from '~/lib/utils';
 
@@ -23,8 +23,11 @@ const List = ({ item, Press,activeCourseId,disabled ,hor}: Props) => {
   console.log(item.id,activeCourseId)
   return (
     <TouchableOpacity
-      className={cn("rounded-xl overflow-hidden",disabled&&"opacity-50",!hor?"w-full h-64 my-4":"w-32 h-56 mr-4" )}
-      onPress={() => Press(Number(item.id))}
+    style={[
+      styles.base,
+      disabled && styles.disabled,
+      hor ? styles.horizontal : styles.vertical
+    ]}      onPress={() => Press(Number(item.id))}
     >
         {
                 active&&(<View className="rounded-md bg-green-600 flex items-center justify-center p-1.5">
@@ -59,3 +62,31 @@ const getImage = (iconName: string) => {
       return require('~/assets/imgs/books/math.jpg'); // Fallback
   }
 };
+const styles = StyleSheet.create({
+  base: {
+    borderRadius: 16, // rounded-xl ≈ 1rem = 16px
+    overflow: 'hidden',
+    shadowColor: 'black',  
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
+  disabled: {
+    opacity: 0.5,
+    backgroundColor: 'gray',
+  },
+  vertical: {
+    width: '100%',
+    height: 259, // h-64 ≈ 64 * 4
+    marginVertical: 16, // my-4 ≈ 1rem = 16px
+  },
+  horizontal: {
+    width: 128,  // w-32 = 32 * 4
+    height: 224, // h-56 = 56 * 4
+  },
+});
+

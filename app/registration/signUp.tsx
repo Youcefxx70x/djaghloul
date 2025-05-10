@@ -31,41 +31,21 @@ const SignUp = () => {
 
 
     return (
-        <LinearGradient
-        // You can tweak the colors and positions here
-        colors={['#B4e177' ,'#e3f2fd', '#ffffff']}
-        start={{ x: 0.0, y: 0.0 }}
-        end={{ x: 0.0, y: 1.0 }}
-        style={{ flex: 1 }}
-      >
-    <SafeAreaView className="flex-1 ">
-        <View className="flex-row items-center justify-center">
-        <Text className="text-[40px] font-lalezar text-center text-muted-foreground z-10 ml-10">Sign Up</Text>
-        <LottieView
-            source={require('../../assets/lotties/book.json')}
-            autoPlay
-            loop
-            style={styles.lottie}/>
-        </View>
+        
+    <View style={{backgroundColor:'white'}}>
+        
 
          {step===0?<Step1 session={session} setStep={setStep}/>
          :step===1?<Account session={session} setStep={setStep}/>
             :<Step3 years={years}/>}
  
 
-</SafeAreaView>
-</LinearGradient>
+</View>
     );
 }
 
 const styles = StyleSheet.create({
-    lottie:{
-        width: 100,
-        height: 200,
-        alignSelf: 'center',
-        marginLeft: -50,
-        zIndex:0
-    }
+
 })
 
 export default SignUp;

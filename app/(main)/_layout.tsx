@@ -1,4 +1,3 @@
-import { NavigationContainer } from "@react-navigation/native"
 import Tabs from "@/components/navigation/Tabs"
 import React, { useContext, useEffect } from "react"
 import { supabase } from "~/lib/supabase";

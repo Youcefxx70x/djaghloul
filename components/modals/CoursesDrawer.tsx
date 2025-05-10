@@ -37,11 +37,11 @@ export default function CoursesDrawer({showDrawer, setShowDrawer,courses,refetch
                         </DrawerHeader>
                         <DrawerBody>
                             <View className="w-full">
-                        <FlatList
+                        <FlatList 
                                     horizontal={true}
                                     data={courses}
                                     keyExtractor={(item:any) => item.id}
-                                    renderItem={({ item }) => <List Press={onPress} item={item} activeCourseId={userProgress?.active_course_id} disabled={pending} hor={true}/>}
+                                    renderItem={({ item }) => <List Press={onPress} item={item} activeCourseId={userProgress?.active_course_id} disabled={pending} hor={true} />}
                                     ListEmptyComponent={
                                     <View className="items-center mt-10">
                                         <Text className="text-gray-500">Nothing was found</Text>
