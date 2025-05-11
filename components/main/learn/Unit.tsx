@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { StyleSheet, View, Text, FlatList, ImageBackground } from 'react-native';
 import { lessons } from '~/db/schema';
 import UnitBanner from './UnitBanner';
@@ -27,13 +27,10 @@ const Unit = ({ id, order, description, title, lessons, activeLesson, activeLess
           renderItem={({ item, index }) => {
             const isCurrent: boolean = item.id === activeLesson?.id
             const isLocked: boolean = !item.completed && !isCurrent
-            return (
-              <>(                                  <LessonButton id={item.id} index={index} totalCount={lessons.length - 1} current={isCurrent} locked={isLocked} percentage={activeLessonPercentage || 0} title={item.title} />
-                <LessonButton id={item.id} index={index} totalCount={lessons.length - 1} current={isCurrent} locked={isLocked} percentage={activeLessonPercentage || 0} title={item.title} />
-                )</>
+            return <LessonButton id={item.id} index={index} totalCount={lessons.length - 1} current={isCurrent} locked={isLocked} percentage={activeLessonPercentage || 0} title={item.title} />
 
 
-            )
+            
           }}
           ListEmptyComponent={
             <View className="items-center mt-10">

@@ -1,257 +1,296 @@
-
-import db from './drizzle'
-import { eq } from 'drizzle-orm'
-import { userProgress ,courses, units, challengeProgress,lessons,challenges,userSubscription, years} from './schema'
-import React from 'react'
 import { supabase } from '~/lib/supabase'
+import { ChallengeProgress, Course, Lesson, Unit, UserProgress, Year } from './types'
+import { challenges } from './schema'
 
-
-
-
-const userId=async()=>{
-    const { data:{session}} = await supabase.auth.getSession()
-    const uId=session?.user.id
-    if(!uId) throw new Error("unauthorized")
-    return uId
+/**
+ * Gets the current authenticated user ID or throws an error
+ */
+const getUserId = async (): Promise<string> => {
+  const { data: { session } } = await supabase.auth.getSession()
+  const userId = session?.user.id
+  if (!userId) throw new Error("Unauthorized")
+  return userId
 }
 
-export const getYears = async () => {
-    const { data, error } = await supabase.from('years').select('*');
-    if (error) throw new Error(error.message);
-    return data;
-  };
-
-export const getCourses=async ()=>{
-    const uId=await userId()
-
-    const { data: profile, error: profileError } = await supabase.from('profiles').select('selected_year').eq('id', uId).single();
-    if (profileError || !profile) throw new Error("Profile not found");
-    const {data:year,error:yearError} = await supabase.from('years').select('* ,courses(*)').eq('id', String(profile.selected_year)).single()
-    
-    if(!year) throw new Error("not found")
-    return year.courses
-
+/**
+ * Get all available years (grade levels)
+ */
+export const getYears = async (): Promise<Year[]> => {
+  const { data, error } = await supabase.from('years').select('*')
+  if (error) throw new Error(error.message)
+  return data
 }
 
+/**
+ * Get courses for the user's selected year
+ */
+export const getCourses = async (): Promise<Course[]> => {
+  const userId = await getUserId()
 
-export const getUserProgress=async()=>{
-    const uId=await userId()
-    if(!userId){return null}
-    const { data, error } = await supabase
+  // Get user's selected year from profile
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles')
+    .select('selected_year')
+    .eq('id', userId)
+    .single()
+  
+  if (profileError || !profile) throw new Error("Profile not found")
+  
+  // Get courses for the selected year
+  const { data: year, error: yearError } = await supabase
+    .from('years')
+    .select('*, courses(*)')
+    .eq('id', profile.selected_year)
+    .single()
+  
+  if (yearError || !year) throw new Error("Year not found")
+  return year.courses
+}
+
+/**
+ * Get current user's progress
+ */
+export const getUserProgress = async (): Promise<UserProgress | null> => {
+  const userId = await getUserId()
+  
+  const { data, error } = await supabase
     .from('user_progress')
     .select(`
       *,
-      active_course: courses ( * )
+      active_course: courses(*)
     `)
-    .eq('user_id', uId)
-    .single();
+    .eq('user_id', userId)
+    .single()
 
-
-    if (error) {
-       
-        return null;
-      }
-    
-    return data;
-
+  if (error) {
+    console.error('Error fetching user progress:', error)
+    return null
+  }
+  
+  return data
 }
 
-
-
-
-export const getUnits = async () => {
-
-    // 1. Get the current user
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
-    if (authError || !user) {
-      console.error('User not found or not authenticated');
-      return [];
-    }
-
-
-  const userId = user.id;// Your existing user ID fetch logic
-
-  const userProgress = await getUserProgress();
-  if (!userProgress?.active_course_id) return [];
-
+/**
+ * Get units with lessons and challenges for the active course
+ */
+export const getUnits = async (): Promise<Unit[]> => {
+  const userId = await getUserId()
+  const userProgress = await getUserProgress()
   
+  if (!userProgress?.active_course_id) return []
 
-  // Corrected query with explicit foreign key relationships
+  // Fetch units with related lessons and challenges
   const { data, error } = await supabase
     .from('units')
     .select(`
       *,
-      lessons:lessons!unit_id (
+      lessons(
         *,
-        challenges:challenges!lesson_id (
+        challenges(
           *,
-          challenge_progress:challenge_progress!challenge_id (
-            *
-          )
+          challenge_progress(*)
         )
       )
     `)
     .eq('course_id', userProgress.active_course_id)
     .order('order', { ascending: true })
-    .order('order', { ascending: true, foreignTable: 'lessons' })
-    .order('order', { ascending: true, foreignTable: 'lessons.challenges' });
 
   if (error) {
-    console.log("here")
-    console.error('getUnits error:', error);
-    return [];
+    console.error('Error fetching units:', error)
+    return []
   }
-  
 
-  // 4. Normalize data: calculate a "completed" flag for each lesson
-  const normalizedData = data.map((unit) => {
-    const lessonsWithCompletedStatus = unit.lessons.map((lesson: any) => {
-      const challenges = lesson.challenges.map((challenge: any) => {
-        // 1. Use correct relation name "challenge_progress"
-        // 2. Use snake_case "user_id"
-        const userProgress = challenge.challenge_progress?.filter(
-          (progress: any) => progress.user_id === userId
-        ) || [];
-  
+  // Process and normalize the data
+  const normalizedData = data.map(unit => {
+    const lessonsWithCompletedStatus = unit.lessons.map(lesson => {
+      // Filter challenge progress for current user
+      const challengesWithProgress = lesson.challenges.map(challenge => {
+        const userChallengeProgress = challenge.challenge_progress?.filter(
+          progress => progress.user_id === userId
+        ) || []
+        
         return {
           ...challenge,
-          completed: userProgress.some((p: any) => p.completed) // 3. Use "some" instead of "every"
-        };
-      });
-  
-      // Lesson completion requires ALL challenges to be completed
-      const lessonCompleted = challenges.length > 0 && 
-        challenges.every((c: any) => c.completed);
-  
-      return { ...lesson, challenges, completed: lessonCompleted };
-    });
-  
-    return { ...unit, lessons: lessonsWithCompletedStatus };
-  });
+          completed: userChallengeProgress.some(p => p.completed)
+        }
+      })
 
-  console.log("________________________________________________________________")
-  console.log("cool?",normalizedData)
-  return normalizedData;
-};
+      // A lesson is completed when all its challenges are completed
+      const lessonCompleted = challengesWithProgress.length > 0 && 
+        challengesWithProgress.every(c => c.completed)
 
+      return { 
+        ...lesson, 
+        challenges: challengesWithProgress, 
+        completed: lessonCompleted 
+      }
+    })
 
+    return { ...unit, lessons: lessonsWithCompletedStatus }
+  })
 
-export const getCourseProgress=async()=>{
+  return normalizedData
+}
 
-  const {data: { user },error: authError,} = await supabase.auth.getUser();
-  if (authError || !user) {
-    console.error('User not found or not authenticated');
-    return [];
+/**
+ * Get the user's course progress - identifies the first uncompleted lesson
+ */
+export const getCourseProgress = async () => {
+  const userId = await getUserId()
+  const userProgress = await getUserProgress()
+
+  if (!userProgress?.active_course_id) {
+    return { activeLesson: null, activeLessonId: null }
   }
-  const userId = user.id;// Your existing user ID fetch logic
 
-  const userProgress=await getUserProgress()
-
-  if(!userId || !userProgress || !userProgress.active_course_id){
-    return null}
-
-    const { data: units, error }=await supabase.from('units').select(`
+  // Fetch all units with lessons and challenges for active course
+  const { data: units, error } = await supabase
+    .from('units')
+    .select(`
       *,
-      lessons:lessons!unit_id (
+      lessons(
         *,
-        challenges:challenges!lesson_id (
+        challenges(
           *,
-          challenge_progress:challenge_progress!challenge_id (
-            *
-          )
+          challenge_progress(*)
         )
       )
-    `).eq('course_id', userProgress.active_course_id)
+    `)
+    .eq('course_id', userProgress.active_course_id)
     .order('order', { ascending: true })
-    .order('order', { ascending: true, foreignTable: 'lessons' })
-    .order('order', { ascending: true, foreignTable: 'lessons.challenges' });
 
-    if (error || !units) {
-      console.error('Error fetching units:', error);
-      return { activeLesson: null, activeLessonId: null };
+  if (error || !units) {
+    console.error('Error fetching units:', error)
+    return { activeLesson: null, activeLessonId: null }
+  }
+
+  // Process units to find first uncompleted lesson
+  const allLessons = units.flatMap(unit => {
+    // Sort lessons by order
+    const sortedLessons = [...(unit.lessons || [])].sort((a, b) => a.order - b.order)
+    return sortedLessons
+  })
+
+  for (const lesson of allLessons) {
+    // Look for any uncompleted challenge
+    const hasUncompletedChallenge = lesson.challenges.some(challenge => {
+      // Filter to get only this user's progress records
+      const userProgress = challenge.challenge_progress?.filter(
+        progress => progress.user_id === userId
+      ) || []
+      
+      // Challenge is uncompleted if user has no progress or progress is not completed
+      return userProgress.length === 0 || !userProgress.some(p => p.completed)
+    })
+
+    if (hasUncompletedChallenge) {
+      return {
+        activeLesson: lesson,
+        activeLessonId: lesson.id
+      }
     }
+  }
 
-    const allLessons = units.flatMap(unit => unit.lessons || []);
-
-    const firstUncompletedLesson = allLessons.find(lesson => {
-      const challenges = lesson.challenges || [];
-      return challenges.some((challenge:any) => {
-        const progress = challenge.challenge_progress?.[0];
-        return !progress?.completed;
-      });
-    });
-  
-    return {
-      activeLesson: firstUncompletedLesson  || null,
-      activeLessonId: firstUncompletedLesson?.id || null
-    };
-  
-
+  // If all lessons are completed, return the last one
+  const lastLesson = allLessons[allLessons.length - 1]
+  return {
+    activeLesson: lastLesson || null,
+    activeLessonId: lastLesson?.id || null
+  }
 }
 
+/**
+ * Get a specific lesson with its challenges
+ */
+export const getLesson = async (lessonId?: number): Promise<Lesson | null> => {
+  const userId = await getUserId()
 
-export const getLesson=async(lessonId?:number)=>{
-  const {data: { user },error: authError,} = await supabase.auth.getUser();
-  if (authError || !user) {
-    console.error('User not found or not authenticated');
-    return [];
-  }
-  const userId = user.id;
-
-
-  let targetLessonId = lessonId;
+  // If no lessonId provided, get the active lesson from course progress
+  let targetLessonId = lessonId
   if (!targetLessonId) {
-    const progress:any = await getCourseProgress();
-    targetLessonId = progress.activeLessonId;
-    console.log("target",targetLessonId)
+    const progress = await getCourseProgress()
+    targetLessonId = progress.activeLessonId
   }
 
-  if (!targetLessonId) return null;
+  if (!targetLessonId) return null
 
+  // Fetch the lesson with its challenges, options and progress
+  const { data: lesson, error } = await supabase
+    .from('lessons')
+    .select(`
+      *,
+      challenges(
+        *,
+        challenge_options(*),
+        challenge_progress(*)
+      )
+    `)
+    .eq('id', targetLessonId)
+    .single()
 
-  const {data:lesson,error}=await supabase.from('lessons').select(`*,challenges:challenges!lesson_id (
-          *,
-          challenge_options:challenge_options!challenge_id (*),
-          challenge_progress:challenge_progress!challenge_id (*)
-          )
-          `).eq('id', targetLessonId).single();
-          console.log("lesson",lesson.challenges)
-
-  
   if (error || !lesson) {
-            console.error('Error fetching lesson:', error);
-            return null;
-          }
+    console.error('Error fetching lesson:', error)
+    return null
+  }
 
-  const normalizedChallenges = (lesson.challenges || []).map((challenge:any) => ({
-            ...challenge,
-            completed: challenge.challenge_progress && challenge.challenge_progress.length>0 && challenge.challenge_progress?.every((p:any) => p.completed) || false
-          }));
-          console.warn(normalizedChallenges)
-  return{...lesson,challenges:normalizedChallenges}
-        
+  // Process challenges to add completion status
+  const normalizedChallenges = lesson.challenges.map(challenge => {
+    // Filter to get only this user's progress
+    const userChallengeProgress = challenge.challenge_progress?.filter(
+      progress => progress.user_id === userId
+    ) || []
+    
+    return {
+      ...challenge,
+      completed: userChallengeProgress.some(p => p.completed)
+    }
+  })
 
+  return { ...lesson, challenges: normalizedChallenges }
 }
 
+/**
+ * Calculate the percentage of completed challenges in the active lesson
+ */
+export const getLessonPercentage = async (): Promise<number | null> => {
+  const courseProgress = await getCourseProgress()
+  const lessonId = courseProgress.activeLessonId
+  
+  if (!lessonId) {
+    return null
+  }
 
+  const lesson = await getLesson(lessonId)
+  if (!lesson) {
+    return null
+  }
 
-export const getLessonPercentage=async()=>{
-  const activeLesson :any=await getCourseProgress()
-   const lessonId=activeLesson?.activeLessonId 
-    if(!lessonId){
-        return null
-    }
-    const lesson=await getLesson(lessonId)
-    if(!lesson){
-        return null
-    }
-    const challengeTotal=lesson.challenges.length
-     const completed=lesson.challenges.filter((challenge:any)=>{
-        return(challenge.completed)
-    }).length
-    const percentage=Math.round((completed*100)/challengeTotal)
-    return percentage
+  const challengeTotal = lesson.challenges.length
+  const completedCount = lesson.challenges.filter((challenge:any) => challenge.completed).length
+  
+  if (challengeTotal === 0) {
+    return 0
+  }
+  
+  return Math.round((completedCount * 100) / challengeTotal)
+}
+
+/**
+ * Get the top users by points
+ */
+export const getTopTenUsers = async () => {
+  const userId = await getUserId()
+  
+  const { data, error } = await supabase
+    .from('user_progress')
+    .select('user_id, points, user_name, user_image_src')
+    .order('points', { ascending: false })
+    .limit(10)
+  
+  if (error) {
+    console.error('Error fetching top users:', error)
+    return []
+  }
+  
+  return data
 }

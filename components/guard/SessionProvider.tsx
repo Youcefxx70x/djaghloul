@@ -12,6 +12,15 @@ const SessionProvider = ({children}:{children:React.ReactNode}) => {
     const [conf,setConf] = useState<boolean>(false)
     const [finalizedOnboarding,setFinalizedOnboarding]=useState(false)
     const [loading,setLoading]=useState (true)
+    const logoutIfBroken = async () => {
+      const { data, error } = await supabase.auth.getUser();
+      if (error || !data?.user) {
+        await supabase.auth.signOut(); // clear token from storage
+        setSession(null); // this will also reset your context
+      }
+    };
+
+ 
 
     const getUserPfp=async (url:string)=>{
       const { data, error } = await supabase.storage.from('avatars').download(url)
@@ -39,7 +48,7 @@ const SessionProvider = ({children}:{children:React.ReactNode}) => {
             });
 
           
-
+            logoutIfBroken();
     // Cleanup subscription on unmount
     return () => {
       subscription.unsubscribe();

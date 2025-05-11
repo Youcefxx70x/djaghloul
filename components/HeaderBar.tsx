@@ -1,8 +1,8 @@
-import React from 'react';
+
 import { View, StyleSheet } from 'react-native';
 import { hp } from '~/helpers/common';
 
-const HeaderBar = ({ first, middle, last }) => {
+const HeaderBar = ({ first, middle, last }:any) => {
   return (
     <View style={styles.topBar}>
       {first ? <View style={styles.first}>{first}</View> : <View style={styles.placeholder} />}
@@ -11,11 +11,11 @@ const HeaderBar = ({ first, middle, last }) => {
     </View>
   );
 };
+export default HeaderBar;
 
 const styles = StyleSheet.create({
   topBar: {
     backgroundColor: 'white',
-
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: hp(0.5),
@@ -39,4 +39,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default HeaderBar;
+

@@ -1,9 +1,9 @@
 import { Link, useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View, Text, FlatList, Image, TouchableOpacity } from 'react-native';
 import Loading from '~/components/anim/Loading';
 import LoadingLottie from '~/components/anim/LoadingLottie';
-import Headerbar from "../../components/HeaderBar"
+import Headerbar from "@/components/HeaderBar"
 import CourseHeader from '~/components/CourseHeader';
 import Unit from '~/components/main/learn/Unit';
 import MainContainer from '~/components/main/MainContainer';
@@ -45,8 +45,8 @@ const Learn = () => {
     <MainContainer>
       <Headerbar 
       first={<View style={styles.iconRow}>
-         <Image source={require("../../assets/images/heart.png")} style={styles.icon}/>
-      <Text style={[styles.iconText, { color: "red" }]}>2</Text>
+         <Image source={require("../../assets/icons/heart.png")} style={styles.icon}/>
+      <Text style={[styles.iconText, { color: "red" }]}>{userProgress.hearts}</Text>
       </View>
     }
       middle={

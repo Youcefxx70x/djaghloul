@@ -1,8 +1,8 @@
-import React from 'react';
+
 import { ScrollView, View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
 import { router } from "expo-router";
 import { AntDesign, Feather } from "@expo/vector-icons";
-import HeaderBar from '~/components/HeaderBar';
+import HeaderBar from '@/components/HeaderBar';
 import {
     Table,
     TableHeader,
@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/table";
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { hp, wp } from '../../helpers/common';
+import { hp, wp } from '@/helpers/common';
 import MainContainer from '~/components/main/MainContainer';
 import { cn } from '~/lib/utils';
 import { ImageBackground } from 'react-native';

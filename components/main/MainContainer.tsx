@@ -1,8 +1,8 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import React from 'react';
+
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { wp, hp } from "../../helpers/common"; 
+import { wp, hp } from "@/helpers/common"; 
 
 const MainContainer = ({children}:{children?:React.ReactNode}) => {
     return (
@@ -21,8 +21,8 @@ const MainContainer = ({children}:{children?:React.ReactNode}) => {
 const styles = StyleSheet.create({
     container: {
       paddingTop: hp(2),
-      paddingHorizontal: wp(5),
-      paddingBottom: hp(5),
+      paddingHorizontal: wp(2),
+      //paddingBottom: hp(2),
     },});
 
 export default MainContainer;

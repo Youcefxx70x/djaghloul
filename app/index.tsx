@@ -4,7 +4,7 @@ import { Text, View, Image, ScrollView, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Header from "~/components/main/Header";
 import { Button } from "~/components/ui/button";
-import images from "~/constants/images";;
+import images  from "@/constants/images";;
 import { supabase } from '~/lib/supabase'
 import { useContext, useEffect, useState } from "react";
 import Pop from "~/components/main/Pop";
@@ -27,16 +27,7 @@ export default function Index() {
   const [disabled, setDisabled] = useState(false)
   const { isBack, change } = useBackButton()
 
-  useEffect(() => {
-    const logoutIfBroken = async () => {
-      const { data, error } = await supabase.auth.getUser();
-      if (error || !data?.user) {
-        await supabase.auth.signOut(); // clear token from storage
-        setSession(null); // this will also reset your context
-      }
-    };
-    logoutIfBroken();
-  }, []);
+
 
 
 
