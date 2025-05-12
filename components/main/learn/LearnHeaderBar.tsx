@@ -2,15 +2,20 @@ import { Image, TouchableOpacity, View, Text } from 'react-native';
 import HeaderBar from '~/components/HeaderBar';
 import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-
+import * as Speech from 'expo-speech';
 const LearnHeaderBar = ({ userProgress, setShowDrawer }: any) => {
   const router = useRouter();
+
+const speak =  (say:string) => {
+      Speech.stop()
+      Speech.speak(say,{ language:"ar",pitch: 1.4, rate: 0.9,});
+    }
 
   return (
     <HeaderBar
       first={
         <View className="border-2 border-slate-400 bg-green-50 rounded-xl p-2">
-          <TouchableOpacity onPress={() => router.push("/profile/profile")}>
+          <TouchableOpacity onPress={() =>{speak("الحساب"); router.push("/profile/profile")}}>
             <Image
               source={require("@/assets/images/garcon.png")}
               className="w-[30px] h-[45px]"
@@ -41,7 +46,7 @@ const LearnHeaderBar = ({ userProgress, setShowDrawer }: any) => {
         </View>
       }
       last={
-        <TouchableOpacity onPress={() => setShowDrawer(true)}>
+        <TouchableOpacity onPress={() =>{speak("الدروس"); setShowDrawer(true)}}>
           <View className="bg-slate-600 rounded-lg px-1 py-2">
             <Feather name="book" size={38} color="white" />
           </View>

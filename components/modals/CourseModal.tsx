@@ -10,11 +10,14 @@ import {
 
   import { Text } from "@/components/ui/text"
     import { useRouter } from "expo-router"
-  import React from "react"
-import { View ,Image} from "react-native"
+  import React, { useEffect } from "react"
+
 import { useCourseModal } from "~/store/useStore"
-import { Heading } from "../ui/heading"
+
 import { Play } from 'lucide-react-native';
+
+
+ 
 
   const CourseModal=()=> {
     const router=useRouter()
@@ -22,6 +25,7 @@ import { Play } from 'lucide-react-native';
     const{isOpen,close,title,locked,href,setVis}=useCourseModal()
     const handlePress = () => {
     console.log("CourseModal: Button pressed for title:", title);
+
    
     try {
         console.log(locked)

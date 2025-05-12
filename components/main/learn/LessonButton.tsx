@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "~/components/ui/button";
 import CourseCard from "./CourseCard";
 import { useCourseModal } from "~/store/useStore";
-
+import * as Speech from 'expo-speech';
 type Props = {
   id: number;
   index: number;
@@ -45,6 +45,11 @@ export default function LessonButton({
   const isLast = index === totalCount;
   const Icon = isCompleted ? Check : isLast ? Crown : Star;
   const href:any=isCompleted?`/lesson/${id}`:"/lesson"
+
+  const speak =  (say:string) => {
+        Speech.stop()
+        Speech.speak(say,{ language:"ar",pitch: 1.4, rate: 0.9,});
+      }
 
   const onPress = () => {
     console.log("hello")
@@ -99,7 +104,7 @@ export default function LessonButton({
                 className={`h-[70px] w-[70px] rounded-full border-b-[8px] ${
                   locked ? "bg-[#E2BA1D]" : "bg-[#E2BA1D]"
                 }`}
-                onPress={() => setVisible((prev) => !prev)}
+                onPress={() => { setVisible((prev) => !prev);speak(title);}}
                 disabled={locked}
                 variant="ghost"
               >

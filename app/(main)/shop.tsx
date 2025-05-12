@@ -1,16 +1,13 @@
 // ShopScreen.js
 import React from 'react';
-import { View, Text, StyleSheet, Image, ScrollView, FlatList, ImageBackground } from 'react-native';
-import { router } from 'expo-router';
-import { AntDesign, Feather } from '@expo/vector-icons';
-import HeaderBar from '~/components/HeaderBar';
-import MainContainer from '~/components/main/MainContainer';
+import { View, Text, StyleSheet, Image, FlatList } from 'react-native';
+
 import { hp, wp } from '~/helpers/common';
 import { Button } from '~/components/ui/button';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Progress from 'react-native-progress';
-import { ButtonGroup } from '~/components/ui/buttton';
 
+import * as Speech from 'expo-speech';
 const shopItems = [
   { id: '1', title: 'صندوق محبي الصباح', subtitle: 'خذ درساً بين 6:00 ص والظهيرة لفتح هذا الصندوق.', icon: require('../../assets/images/chest_nav.png') },
   { id: '2', title: 'صندوق الكائن الليلي', subtitle: 'خذ درساً بين 6:00 ص ومنتصف الليل لفتح هذا الصندوق.', icon: require('../../assets/images/star.jpg') },
@@ -18,6 +15,13 @@ const shopItems = [
 ];
 
 export default function ShopScreen() {
+   const speak = async () => {
+    const thingToSay = '1';
+    Speech.stop()
+    Speech.speak("مرحبا أيها الطفل...  مرحبا بكم في جغلول",{  voice: "ar-xa-x-arz-local",language:"us",pitch: 1.4, rate: 0.87,});
+     const voices = await Speech.getAvailableVoicesAsync();
+     console.log("________________________________________________")
+     console.log(voices)}
   return (
     
     <LinearGradient
@@ -87,7 +91,7 @@ export default function ShopScreen() {
                   <Text style={styles.cardSubtitle}>{item.subtitle}</Text>
                 </View>
               </View>
-              <Button variant={"primary"} style={{ marginTop: hp(2), borderRadius: 20, borderWidth: 1, }}  >
+              <Button onPress={speak} variant={"primary"} style={{ marginTop: hp(2), borderRadius: 20, borderWidth: 1, }}  >
                 <Text style={{ fontFamily: 'Lalezar_400Regular', fontSize: 18, color: '#333' }}>فتح</Text>
               </Button>
             </View>

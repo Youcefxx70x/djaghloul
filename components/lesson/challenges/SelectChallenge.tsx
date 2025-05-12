@@ -4,6 +4,7 @@ import { Grid, GridItem } from '~/components/ui/grid';
 import SnailComponent from './SnailComponent'
 import { cn } from '~/lib/utils';
 import { Button } from '~/components/ui/button';
+import * as Speech from 'expo-speech';
 
 type Props = {
   challenge: {
@@ -34,6 +35,12 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay }: Props) => {
   const pressStyle=(bol:boolean)=>{
     return bol?"bg-yellow-300":"bg-white "
   }
+
+   const speak = (opt:string) => {
+      const thingToSay = '1';
+      Speech.speak( opt,{language:"ar",pitch: 1.2, rate: 0.9,});
+      
+    };
 
   return (
   <View className="flex-1 px-6 bg-white ">
@@ -66,6 +73,7 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay }: Props) => {
           >
             <Pressable className={cn("w-full h-full items-center justify-center rounded-xl ",pressStyle(option.id===selected))} onPress={()=>{
               setSelected(option.id)
+              speak(option.text)
               //onAnswer(option.correct, challenge.id)}}>
               
             }}>
