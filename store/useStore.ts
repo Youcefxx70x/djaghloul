@@ -48,3 +48,10 @@ export const useCourseModal=create<CourseModalState>((set)=>({
     open:()=>set({isOpen:true}),
     close:()=>set({isOpen:false})
 }))
+
+
+export const useHeartsModal=create<ExitModalState>((set)=>({
+    isOpen:false,
+    open:()=>set({isOpen:true}),
+    close:()=>set({isOpen:false})
+}))

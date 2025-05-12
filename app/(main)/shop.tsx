@@ -69,8 +69,8 @@ export default function ShopScreen() {
           </LinearGradient>
         </LinearGradient>
       </View>
-      <ScrollView >
-      <View style={{paddingBottom:hp(10)}}>
+
+      <View className="flex-1 mb-10">
 
 
 
@@ -95,7 +95,7 @@ export default function ShopScreen() {
           )}
         />
       </View>
-      </ScrollView>
+ 
     </LinearGradient>
     
 

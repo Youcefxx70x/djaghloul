@@ -12,6 +12,8 @@ import Header from './Header';
 import Footer from './Footer';
 import { useSoundEffect } from '~/lib/useSoundEffects';
 import { upsertChallengeProgress } from '~/actions/upsertChallengeProgress';
+import { useHeartsModal } from '~/store/useStore';
+import { reduceHearts } from '~/actions/user-progress';
 
 
 
@@ -36,6 +38,8 @@ const Quiz: React.FC<Props> = ({
   const [percentage, setPercentage] = useState(initialPercentage);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [challenges, setChallenges] = useState([...initialLessonChallenges]);
+  const [status,setStatus]=useState("none")
+  const {open:openHeartsModal}=useHeartsModal()
  
   /*
     to be done ...no set challenges
@@ -59,7 +63,7 @@ const Quiz: React.FC<Props> = ({
   const { play: playCompleteSound } = useSoundEffect(require('~/assets/sounds/correct.wav'));
 
   // Update progress bar
-  useEffect(() => {
+  /*useEffect(() => {
     const done = challenges.filter(c => c.completed).length;
     const newPct = (done / challenges.length) * 100;
     Animated.timing(progressAnim, {
@@ -68,18 +72,23 @@ const Quiz: React.FC<Props> = ({
       useNativeDriver: false,
     }).start();
     setPercentage(newPct);
-  }, [challenges]);
+  }, [challenges]);*/
 
   // Handle answer and feedback + sounds
-  const handleAnswer = (isCorrect: boolean, id: number) => {
+  const handleAnswer = async (isCorrect: boolean, id: number) => {
+    if(hearts<=0){
+      openHeartsModal()
+      return
+    }
+
     // show overlay
     setFeedback(isCorrect ? 'Correct!' : 'Try again!');
-
+    
     // play sound
     if (isCorrect) {
-      playCorrectSound();
+      await playCorrectSound();
     } else {
-      playIncorrectSound();
+      await playIncorrectSound();
     }
 
     // animate overlay
@@ -93,11 +102,39 @@ const Quiz: React.FC<Props> = ({
     if (isCorrect) {
       //setChallenges(prev => prev.map(c => c.id === id ? { ...c, completed: true } : c));
       upsertChallengeProgress(challenge.id,refetch)
-      setPercentage((prev)=>prev+100/challenges.length)
-    } else {
-      setHearts(h => Math.max(0, h - 1));
-    }
-  };
+          .then((response) => {
+              if (response?.error === "hearts") {
+                console.error("missing hearts");
+                openHeartsModal();
+                return undefined; // Explicitly return undefined
+              }
+              setPercentage((prev) => prev + 100 / challenges.length);
+              return undefined; // Ensure the callback always returns a value
+            })
+          .catch((error) => {
+                  console.error("Error updating challenge progress:", error);
+            });
+          
+      }else{
+         reduceHearts(challenge.id).then((response)=>{
+          console.log("we here?");
+          console.warn(response)
+           if(response?.error==="hearts"){
+                console.error("missing hearts")
+                openHeartsModal()
+                return undefined
+         }
+          if(!response || !response?.error || response?.error!=="practice"){
+                setHearts((prev)=>Math.max(prev-1,0))
+              }
+        
+        }
+        
+        )
+      }
+          
+          
+          }
 
   const renderCurrent = () => {
     const curr = challenge
@@ -116,14 +153,14 @@ const Quiz: React.FC<Props> = ({
 
   // Footer logic triggers on overlay press
   const footerStatus = feedback === 'Correct!' ? 'correct' : 'wrong';
-  const onFooterPress = () => {
+  const onFooterPress = async () => {
     if (feedback === 'Correct!') {
       // advance or finish
       if (currentIndex < challenges.length - 1) {
         setCurrentIndex(i => i + 1);
       } else if (currentIndex === challenges.length - 1) {
-        playCompleteSound();
-        setTimeout(() => router.push('/learn'), 500);
+        await playCompleteSound();
+        router.replace('/learn')
       }
     }
     // hide overlay for both
@@ -163,6 +200,7 @@ const Quiz: React.FC<Props> = ({
             disabled={false}
             onCheck={onFooterPress}
             lessonId={initialLessonId}
+            hearts={hearts}
           />
         )}
       </View>

@@ -1,6 +1,5 @@
 {
   "expo": {
-    
     "name": "djaghloul",
     "slug": "djaghloul",
     "version": "1.0.0",
@@ -24,7 +23,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/imgs/first_screen/iconn.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "package": "com.ucef70.djaghloul"
     },
     "web": {
       "bundler": "metro",
@@ -38,6 +38,15 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "85eef0a4-2638-4a2d-9246-4e9844aa2fa4"
+      }
+    },
+    "owner": "ucef70"
   }
 }

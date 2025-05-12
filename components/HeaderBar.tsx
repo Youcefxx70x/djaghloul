@@ -1,42 +1,19 @@
-
-import { View, StyleSheet } from 'react-native';
-import { hp } from '~/helpers/common';
+// HeaderBar.tsx
+import { View } from 'react-native';
 
 const HeaderBar = ({ first, middle, last }:any) => {
   return (
-    <View style={styles.topBar}>
-      {first ? <View style={styles.first}>{first}</View> : <View style={styles.placeholder} />}
-      {middle ? <View style={styles.middle}>{middle}</View> : <View style={styles.placeholder} />}
-      {last ? <View style={styles.last}>{last}</View> : <View style={styles.placeholder} />}
+    <View className="flex-row items-center justify-between bg-white px-4 py-2 mt-1  border-slate-200">
+      {/* First Section */}
+      <View className="flex-1 items-start">{first || <View className="flex-1" />}</View>
+      
+      {/* Middle Section */}
+      <View className="flex-2 items-center max-w-[60%]">{middle || <View className="flex-1" />}</View>
+      
+      {/* Last Section */}
+      <View className="flex-1 items-end">{last || <View className="flex-1" />}</View>
     </View>
   );
 };
+
 export default HeaderBar;
-
-const styles = StyleSheet.create({
-  topBar: {
-    backgroundColor: 'white',
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: hp(0.5),
-    justifyContent: 'space-between',
-    paddingVertical:5,
-  },
-  first: {
-    flex: 1,
-    alignItems: 'flex-start',
-  },
-  middle: {
-    flex: 2,
-    alignItems: 'center',
-  },
-  last: {
-    flex: 1,
-    alignItems: 'flex-end',
-  },
-  placeholder: {
-    flex: 1, // Ensures layout remains consistent
-  },
-});
-
-

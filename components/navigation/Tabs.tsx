@@ -19,6 +19,7 @@ import TrophySvg from '@/assets/svgs/tab/Coup.svg';
 import TargetSvg from '@/assets/svgs/tab/Target.svg';
 import ChestSvg from '@/assets/svgs/tab/Treasure.svg';
 import { useSoundEffect } from '~/lib/useSoundEffects';
+import { useSoundStore } from '~/store/useSound';
 
 const Tab = createBottomTabNavigator();
 
@@ -90,17 +91,18 @@ const TabBackground = ({ focused }:{focused:boolean}) => {
 };
 
 // Custom Tab Button with larger tap area
-const CustomTabBarButton = ({ children, onPress, accessibilityState }:any) => {
+const CustomTabBarButton = ({ children, onPress, accessibilityState }: any) => {
   const focused = accessibilityState?.selected ?? false;
-  const {play:playSound}=useSoundEffect(require("@/assets/sounds/button.wav"))
-  
+  const { playButtonSound } = useSoundStore();
+
   return (
     <TouchableOpacity
-      onPress={async ()=>{
-        playSound()
-        onPress()}}
+      onPress={() => {
+        onPress();
+        playButtonSound(); // Play preloaded sound
+      }}
       activeOpacity={0.8}
-      style={styles.tabButton}
+      className="flex-1 items-center justify-center"
     >
       <TabBackground focused={focused} />
       {children}

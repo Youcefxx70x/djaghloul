@@ -10,9 +10,10 @@ type FooterProps = {
   disabled: boolean;
   onCheck: () => void;
   lessonId?: number;
+  hearts:number
 };
 
-const Footer: React.FC<FooterProps> = ({ status, disabled, onCheck, lessonId }) => {
+const Footer: React.FC<FooterProps> = ({ status, disabled, onCheck, lessonId ,hearts}) => {
   const router = useRouter();
 
   // background color by status
@@ -61,7 +62,7 @@ const Footer: React.FC<FooterProps> = ({ status, disabled, onCheck, lessonId }) 
           </View>
         )}
         {status === 'completed' && (
-          <TouchableOpacity onPress={handlePress} className="mr-auto">
+          <TouchableOpacity disabled={ disabled || hearts===0} onPress={handlePress} className="mr-auto">
             <Text className="text-blue-600 font-bold text-2xl">Practice Again</Text>
           </TouchableOpacity>
         )}
@@ -70,7 +71,7 @@ const Footer: React.FC<FooterProps> = ({ status, disabled, onCheck, lessonId }) 
         <Button
             variant={variant}
           onPress={handlePress}
-          disabled={ disabled}
+          disabled={ disabled || hearts===0}
           size="lg"
           className="w-full h-16 pt-4 items-center"
         

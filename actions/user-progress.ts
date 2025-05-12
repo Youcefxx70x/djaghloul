@@ -1,6 +1,10 @@
 import { useRouter } from "expo-router";
 import { Alert } from "react-native";
+import { getUserProgress } from "~/db/queries";
 import { supabase } from "~/lib/supabase"
+
+
+
 
 export const upsertUserProgress=async (courseId:number)=>{
     
@@ -13,9 +17,7 @@ export const upsertUserProgress=async (courseId:number)=>{
       }
 
       const userId = user.id;
-    
 
-    
     //get Course Details
     const { data:course, error:courseError}=await supabase.from('courses').select('id,units(id,lessons(id))').eq('id',courseId).single()
     if (courseError || !course) {
@@ -46,5 +48,41 @@ export const upsertUserProgress=async (courseId:number)=>{
       }
       console.log("no errors found")
    
+
+}
+
+
+export const reduceHearts=async(challengeId:number)=>{
+
+  const {data:{user},error}=await supabase.auth.getUser()
+  if (error || !user) {
+      throw new Error("Unauthorized")
+      
+  }
+  const userId = user.id;
+  const currentUserProgress=await getUserProgress()
+  const currentChallenge:any=await supabase.from("challenges").select('*').eq('id',challengeId).single()
+  const lessonId=currentChallenge?.lesson_id
+
+  const {data:currentChallengeProgress}=await supabase.from("challenge_progress").select('*').eq("challenge_id",currentChallenge.id).eq("user_id",userId)
+  console.warn(currentChallengeProgress)
+  const isPractice = !!currentChallengeProgress
+  if(isPractice){
+        return {error:"practice"}
+    }
+
+   if(!currentUserProgress){
+        throw new Error("no progress was found")
+    }
+
+     if(currentUserProgress.hearts===0){
+        return {error:"hearts"}
+    }
+
+    if(currentUserProgress.hearts>=0){
+      let hearts=currentUserProgress.hearts
+      hearts=Math.max(hearts-1,0)
+      const {data,error}=await supabase.from('user_progress').update({hearts}).eq("user_id",userId)
+    }
 
 }

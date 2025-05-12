@@ -29,8 +29,6 @@ const Unit = ({ id, order, description, title, lessons, activeLesson, activeLess
             const isLocked: boolean = !item.completed && !isCurrent
             return <LessonButton id={item.id} index={index} totalCount={lessons.length - 1} current={isCurrent} locked={isLocked} percentage={activeLessonPercentage || 0} title={item.title} />
 
-
-            
           }}
           ListEmptyComponent={
             <View className="items-center mt-10">

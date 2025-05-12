@@ -111,12 +111,7 @@ export default function LessonButton({
             )}
           </AnimatedCircularProgress>
 
-          {/* Wrap CourseCard inside an absolute container */}
-          {visible && (
-            <View className="absolute top-[120px] z-20">
-              <CourseCard title={title} onPress={onPress} />
-            </View>
-          )}
+        
         </View>
       ) : (
         <Button
