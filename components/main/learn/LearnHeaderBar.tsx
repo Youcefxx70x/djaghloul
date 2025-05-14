@@ -15,7 +15,7 @@ const speak =  (say:string) => {
     <HeaderBar
       first={
         <View className="border-2 border-slate-400 bg-green-50 rounded-xl p-2">
-          <TouchableOpacity onPress={() =>{speak("الحساب"); router.push("/profile/profile")}}>
+          <TouchableOpacity onPress={() =>{router.push("/profile/profile")}}>
             <Image
               source={require("@/assets/images/garcon.png")}
               className="w-[30px] h-[45px]"
@@ -46,7 +46,7 @@ const speak =  (say:string) => {
         </View>
       }
       last={
-        <TouchableOpacity onPress={() =>{speak("الدروس"); setShowDrawer(true)}}>
+        <TouchableOpacity onPress={() =>{setShowDrawer(true)}}>
           <View className="bg-slate-600 rounded-lg px-1 py-2">
             <Feather name="book" size={38} color="white" />
           </View>

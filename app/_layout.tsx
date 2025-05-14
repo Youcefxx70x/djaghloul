@@ -14,7 +14,7 @@ import React, { useEffect } from 'react';
 import { OverlayProvider } from '@gluestack-ui/overlay';
 import SessionProvider from "~/components/guard/SessionProvider";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useSoundStore } from "~/store/useSound";
+import { useSoundStore } from "~/store/sound";
 const queryClient = new QueryClient();
 SplashScreen.preventAutoHideAsync();
 
@@ -84,5 +84,3 @@ export default function RootLayout() {
   </>);
 }
 
-
-//animations speed djaghloul 

@@ -12,7 +12,7 @@ import {
     import { useRouter } from "expo-router"
   import React from "react"
 import { View ,Image} from "react-native"
-import { useHeartsModal } from "~/store/useStore"
+import { useHeartsModal } from "~/store/store"
 
   const HeartsModal=()=> {
 

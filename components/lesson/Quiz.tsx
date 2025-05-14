@@ -12,7 +12,7 @@ import Header from './Header';
 import Footer from './Footer';
 import { useSoundEffect } from '~/lib/useSoundEffects';
 import { upsertChallengeProgress } from '~/actions/upsertChallengeProgress';
-import { useHeartsModal } from '~/store/useStore';
+import { useHeartsModal } from '~/store/store';
 import { reduceHearts } from '~/actions/user-progress';
 
 

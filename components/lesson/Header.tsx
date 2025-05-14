@@ -3,7 +3,7 @@ import { X, InfinityIcon } from 'lucide-react-native'
 import { Progress, ProgressFilledTrack } from "@/components/ui/progresss"; // optional, you can use another lib or make custom
 import { cn } from '@/lib/utils' // assuming you're using `cn()` utility for class merging
 import { useEffect } from 'react';
-import { useExitModal } from '~/store/useStore';
+import { useExitModal } from '~/store/store';
 
 
 

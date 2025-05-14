@@ -14,7 +14,7 @@ import Confetti from "~/components/anim/Confetti";
 import Loading from "~/components/anim/Loading";
 import { getUserProgress } from "~/db/queries";
 import useGet from "~/db/useGet";
-import { useBackButton } from "~/store/useVars";
+import { useBackButton } from "~/store/vars";
 import LoadingLottie from "~/components/anim/LoadingLottie";
 import MainContainer from "~/components/main/MainContainer";
 import Animated, {

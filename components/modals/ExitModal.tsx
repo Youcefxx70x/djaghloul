@@ -12,7 +12,7 @@ import {
     import { useRouter } from "expo-router"
   import React from "react"
 import { View ,Image} from "react-native"
-import { useExitModal } from "~/store/useStore"
+import { useExitModal } from "~/store/store"
 
   const ExitModal=()=> {
 

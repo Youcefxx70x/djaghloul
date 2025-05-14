@@ -19,7 +19,7 @@ import TrophySvg from '@/assets/svgs/tab/Coup.svg';
 import TargetSvg from '@/assets/svgs/tab/Target.svg';
 import ChestSvg from '@/assets/svgs/tab/Treasure.svg';
 import { useSoundEffect } from '~/lib/useSoundEffects';
-import { useSoundStore } from '~/store/useSound';
+import { useSoundStore } from '~/store/sound';
 
 const Tab = createBottomTabNavigator();
 

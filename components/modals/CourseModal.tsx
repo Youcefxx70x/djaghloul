@@ -12,7 +12,7 @@ import {
     import { useRouter } from "expo-router"
   import React, { useEffect, useState } from "react"
 
-import { useCourseModal } from "~/store/useStore"
+import { useCourseModal } from "~/store/store"
 
 import { Play } from 'lucide-react-native';
 import { cn } from "~/lib/utils"

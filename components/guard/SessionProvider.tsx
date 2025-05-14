@@ -57,8 +57,7 @@ const SessionProvider = ({children}:{children:React.ReactNode}) => {
   }, []);
 
   useEffect(() => {
-    console.log("running1...")
-    
+
     const profile_getter=async()=>{
       setLoading(true)
       if(session && session.user){

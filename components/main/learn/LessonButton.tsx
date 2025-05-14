@@ -5,7 +5,7 @@ import { AnimatedCircularProgress } from "react-native-circular-progress";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "~/components/ui/button";
 import CourseCard from "./CourseCard";
-import { useCourseModal } from "~/store/useStore";
+import { useCourseModal } from "~/store/store";
 import * as Speech from 'expo-speech';
 type Props = {
   id: number;

@@ -9,26 +9,25 @@ import * as Progress from 'react-native-progress';
 
 import * as Speech from 'expo-speech';
 const shopItems = [
-  { id: '1', title: 'صندوق محبي الصباح', subtitle: 'خذ درساً بين 6:00 ص والظهيرة لفتح هذا الصندوق.', icon: require('../../assets/images/chest_nav.png') },
-  { id: '2', title: 'صندوق الكائن الليلي', subtitle: 'خذ درساً بين 6:00 ص ومنتصف الليل لفتح هذا الصندوق.', icon: require('../../assets/images/star.jpg') },
-  { id: '3', title: 'الصندوق المجاني', subtitle: 'صندوق مجاني كل يوم!', icon: require('../../assets/images/diamond 2.png') },
+  { id: '1', title: 'املئ خزلن قلوبك', subtitle: 'املئ خزان قلوبك واحصل على فرصة لعب ممتعة', icon: require('../../assets/images/heart.png') },
+  { id: '2', title: 'احصل على المزيد من النقاط', subtitle: 'احصل على المزيد من النقاط وذلك بلعب المزيد', icon: require('../../assets/icons/flash.png') },
 ];
 
 export default function ShopScreen() {
    const speak = async () => {
     const thingToSay = '1';
     Speech.stop()
-    //Speech.speak("مرحبا أيها الطفل...  مرحبا بكم في جغلول",{  voice: "ar-xa-x-arz-local",language:"ar",pitch: 1.4, rate: 0.85,});
+    Speech.speak("مرحبا أيها الطفل...  مرحبا بكم في جغلول",{  voice: "ar-xa-x-arz-local",language:"us",pitch: 1.4, rate: 0.87,});
      const voices = await Speech.getAvailableVoicesAsync();
      console.log("________________________________________________")
      console.log(voices)}
   return (
     
     <LinearGradient
-      colors={['grey', 'purple',"gold", 'gold']} // from orange to light orange
+      colors={['grey', 'purple',"gold", 'purple']} 
       start={{ x: 1, y: 0 }}
       end={{ x: 0, y: 1 }}
-      style={{ flex: 1, marginBottom: hp(2), }}  
+      style={{ flex: 1, marginBottom: hp(2)}}
     >
       <View>
         <LinearGradient
@@ -54,8 +53,8 @@ export default function ShopScreen() {
           >
             <View style={{ height: hp(14), borderRadius: 19, justifyContent: "space-around", flexDirection: "column", }}>
               <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: wp(4) }}>
-                <Text style={{ textAlign: "right", fontFamily: 'Lalezar_400Regular', fontSize: 19, color: 'orange' }}>20/7</Text>
-                <Text style={{ textAlign: "left", fontFamily: 'Lalezar_400Regular', fontSize: 22, color: 'white' }}>احصل على 20 نقطة </Text>
+                <Text style={{ textAlign: "right", fontFamily: 'Lalezar_400Regular', fontSize: 19, color: 'orange' }}>200/75</Text>
+                <Text style={{ textAlign: "left", fontFamily: 'Lalezar_400Regular', fontSize: 22, color: 'white' }}>احصل على 200 نقطة </Text>
               </View>
               <View style={{ alignItems: "center" }}>
                 <Progress.Bar
@@ -91,9 +90,15 @@ export default function ShopScreen() {
                   <Text style={styles.cardSubtitle}>{item.subtitle}</Text>
                 </View>
               </View>
-              <Button onPress={speak} variant={"primary"} style={{ marginTop: hp(2), borderRadius: 20, borderWidth: 1, }}  >
-                <Text style={{ fontFamily: 'Lalezar_400Regular', fontSize: 18, color: '#333' }}>فتح</Text>
-              </Button>
+                <Button 
+                onPress={speak} 
+                variant={item.id === '1' ? "danger" : "primary"} 
+                style={{ marginTop: hp(2), borderRadius: 10, borderWidth: 1 }}
+                >
+                <Text style={{ fontFamily: 'Lalezar_400Regular', fontSize: 18, color: '#fff' }}>
+                  {item.id === '1' ? 'ملئ' : 'لعب'}
+                </Text>
+                </Button>
             </View>
 
           )}
