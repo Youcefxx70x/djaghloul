@@ -56,12 +56,13 @@ export default function Index() {
         if (!isBack)
           router.replace("/learn")
         else {
-          change()
-          setReplace(false)
+          change() 
         }
+
       }
 
     }
+     setReplace(false)
 
   }, [data,isLoading,loading])
 
