@@ -10,17 +10,29 @@ import {
 
   import { Text } from "@/components/ui/text"
     import { useRouter } from "expo-router"
-  import React, { useEffect } from "react"
+  import React, { useEffect, useState } from "react"
 
 import { useCourseModal } from "~/store/useStore"
 
 import { Play } from 'lucide-react-native';
+import { cn } from "~/lib/utils"
 
 
  
 
   const CourseModal=()=> {
     const router=useRouter()
+    const [bgColor,setColor]=useState("bg-green-500")
+    useEffect(()=>{
+      const intervalId = setInterval(() => {
+          setColor((prev)=>prev==="bg-green-500"?"bg-yellow-500":"bg-green-500")
+      }, 5000);
+
+      return ()=>{
+        clearInterval(intervalId)
+      }
+    
+    },[])
 
     const{isOpen,close,title,locked,href,setVis}=useCourseModal()
     const handlePress = () => {
@@ -47,7 +59,7 @@ import { Play } from 'lucide-react-native';
       <>
         <AlertDialog isOpen={isOpen} onClose={()=>{setVis();close()}} size="lg">
           <AlertDialogBackdrop />
-          <AlertDialogContent className="bg-green-500 border-green-300 opacity-95 border-2 rounded-xl items-center animate-pulse">
+          <AlertDialogContent className={cn(" border-green-300 border-2 rounded-xl items-center animate-pulse",bgColor)}>
             <AlertDialogHeader>
                 <Text className="text-white font-lalezar text-3xl">{title}</Text>
             </AlertDialogHeader>

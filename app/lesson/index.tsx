@@ -424,7 +424,7 @@ const Index = () => {
         initialLessonChallenges={lesson.challenges}
         initialHearts={userProgress.hearts}
         initialPercentage={initialPercentage}
-        userProgress={temporaryUserProgress}
+        userProgress={userProgress}
         refetch={refetch}
       />
       

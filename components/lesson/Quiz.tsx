@@ -40,13 +40,6 @@ const Quiz: React.FC<Props> = ({
   const [challenges, setChallenges] = useState([...initialLessonChallenges]);
   const [status,setStatus]=useState("none")
   const {open:openHeartsModal}=useHeartsModal()
- 
-  /*
-    to be done ...no set challenges
-    find initial challenge index by its completion
-    assign the first challenge 
-
-  */ 
   const [currentIndex,setCurrentIndex]=useState(()=>{
     const activeIndex=challenges.findIndex((challenge)=>!challenge.completed)
     return activeIndex===-1?0:activeIndex
@@ -97,11 +90,13 @@ const Quiz: React.FC<Props> = ({
       Animated.delay(600),
       Animated.timing(fadeAnim, { toValue: 0, duration: 300, useNativeDriver: true }),
     ]).start();
-
+    console.warn(isCorrect)
     // update state
     if (isCorrect) {
+      console.warn("hello user")
       //setChallenges(prev => prev.map(c => c.id === id ? { ...c, completed: true } : c));
-      upsertChallengeProgress(challenge.id,refetch)
+      const isLast=currentIndex===challenges.length-1
+      upsertChallengeProgress(challenge.id,refetch,isLast)
           .then((response) => {
               if (response?.error === "hearts") {
                 console.error("missing hearts");
@@ -117,8 +112,7 @@ const Quiz: React.FC<Props> = ({
           
       }else{
          reduceHearts(challenge.id).then((response)=>{
-          console.log("we here?");
-          console.warn(response)
+          
            if(response?.error==="hearts"){
                 console.error("missing hearts")
                 openHeartsModal()
@@ -160,6 +154,7 @@ const Quiz: React.FC<Props> = ({
         setCurrentIndex(i => i + 1);
       } else if (currentIndex === challenges.length - 1) {
         await playCompleteSound();
+        await refetch()
         router.replace('/learn')
       }
     }
@@ -169,7 +164,7 @@ const Quiz: React.FC<Props> = ({
 
   return (
     <>
-      <Header percentage={percentage} hearts={hearts} hasActiveSubscription={false} />
+      <Header percentage={percentage} hearts={hearts} hasActiveSubscription={false} refetch={refetch} />
       
       <View className="flex-1 bg-white">
         <View className="flex-1 p-4">{renderCurrent()}</View>

@@ -46,7 +46,7 @@ export const upsertUserProgress=async (courseId:number)=>{
         if(createError){ Alert.alert('Error', 'Failed to create progress');return}
         
       }
-      console.log("no errors found")
+
    
 
 }
@@ -61,12 +61,13 @@ export const reduceHearts=async(challengeId:number)=>{
   }
   const userId = user.id;
   const currentUserProgress=await getUserProgress()
-  const currentChallenge:any=await supabase.from("challenges").select('*').eq('id',challengeId).single()
+  const {data:currentChallenge,error:cerror}:any=await supabase.from("challenges").select('*').eq('id',challengeId).single()
   const lessonId=currentChallenge?.lesson_id
 
-  const {data:currentChallengeProgress}=await supabase.from("challenge_progress").select('*').eq("challenge_id",currentChallenge.id).eq("user_id",userId)
-  console.warn(currentChallengeProgress)
+  const {data:currentChallengeProgress}=await supabase.from("challenge_progress").select('*').eq("challenge_id",currentChallenge.id).eq("user_id",userId).single()
+  console.warn("currentChallengeProgress",currentChallengeProgress)
   const isPractice = !!currentChallengeProgress
+  console.warn("practice? ",isPractice)
   if(isPractice){
         return {error:"practice"}
     }

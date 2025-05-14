@@ -15,7 +15,15 @@ import Loading from "~/components/anim/Loading";
 import { getUserProgress } from "~/db/queries";
 import useGet from "~/db/useGet";
 import { useBackButton } from "~/store/useVars";
-
+import LoadingLottie from "~/components/anim/LoadingLottie";
+import MainContainer from "~/components/main/MainContainer";
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+  withDelay,
+  runOnJS,
+} from 'react-native-reanimated';
 
 
 
@@ -26,6 +34,13 @@ export default function Index() {
   const { session, finalizedOnboarding, loading, setSession } = useContext(AuthContext)
   const [disabled, setDisabled] = useState(false)
   const { isBack, change } = useBackButton()
+  const [replace,setReplace]=useState(true)
+    const opacity = useSharedValue(0);
+
+      const animatedStyle = useAnimatedStyle(() => ({
+    opacity: opacity.value,
+  }));
+
 
 
 
@@ -37,17 +52,27 @@ export default function Index() {
     if (data && session && !isLoading) {
       const [userProgress] = data;
       console.log("we here?")
-      if (finalizedOnboarding && !loading && userProgress?.active_course_id) {
+      if (finalizedOnboarding  && userProgress?.active_course_id) {
         if (!isBack)
-          router.push("./learn")
+          router.replace("/learn")
         else {
           change()
+          setReplace(false)
         }
       }
 
     }
 
-  }, [data])
+  }, [data,isLoading,loading])
+
+
+  useEffect(() => {
+    // Fade in over 500ms
+    opacity.value = withTiming(1, { duration: 1000 }, () => {
+      // Stay visible for 2s, then fade out
+      opacity.value = withDelay(1000, withTiming(0, { duration: 700 }));
+    });
+  }, []);
 
   const MainBtns = () => (
     <View className="gap-y-4">
@@ -61,7 +86,35 @@ export default function Index() {
 
 
 
+  if(isLoading || loading || replace){
+    return (
+      <MainContainer>
+            
+          <View className="flex-1 items-center justify-center">
+                <View className="">
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                   <Animated.View style={animatedStyle} className="items-center justify-center">
+                  
+                  <Text className="font-lalezar text-slate-700 text-[62px]   text-center">جغلول</Text>
+                  <Image source={images.path} resizeMode='contain' className="absolute w-[160px] h-[20px]  -bottom-2   " />
+                  </Animated.View>
+                  </View>
 
+                  
+                
+          </View>
+           
+      </MainContainer>
+    )
+  }
 
   return (
 
@@ -102,11 +155,3 @@ export default function Index() {
   );
 }
 
-/*secondary
-secondaryOutline
-danger
-dangerOutline
-super
-superOutline
-bg
-ghost*/

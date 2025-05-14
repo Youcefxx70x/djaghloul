@@ -18,7 +18,7 @@ export default function ShopScreen() {
    const speak = async () => {
     const thingToSay = '1';
     Speech.stop()
-    Speech.speak("مرحبا أيها الطفل...  مرحبا بكم في جغلول",{  voice: "ar-xa-x-arz-local",language:"us",pitch: 1.4, rate: 0.87,});
+    //Speech.speak("مرحبا أيها الطفل...  مرحبا بكم في جغلول",{  voice: "ar-xa-x-arz-local",language:"ar",pitch: 1.4, rate: 0.85,});
      const voices = await Speech.getAvailableVoicesAsync();
      console.log("________________________________________________")
      console.log(voices)}

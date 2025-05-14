@@ -11,15 +11,10 @@ type Props = {
     hearts: number
     percentage: number
     hasActiveSubscription: boolean
+    refetch:any
   }
-const Header = ({ hearts, percentage, hasActiveSubscription }: Props) => {
+const Header = ({ hearts, percentage, hasActiveSubscription,refetch }: Props) => {
     const {open}=useExitModal()
-    useEffect(()=>{
-        console.log('useEffect called')
-        console.log(percentage)
-    },[percentage])
-
-
     return (
         <View className="pt-[20px] lg:pt-[50px] px-[20px] w-full flex-row items-center justify-around max-w-[1140px] mx-auto gap-4 bg-[#fff]">
                     <View className="flex-1 flex-row justify-center items-center mr-1 gap-2 px-4">

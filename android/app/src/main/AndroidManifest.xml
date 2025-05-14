@@ -26,9 +26,8 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="com.djaghloul"/>
-        <data android:scheme="com.ucef70.djaghloul"/>
         <data android:scheme="com.supabase"/>
+        <data android:scheme="com.ucef70.djaghloul"/>
         <data android:scheme="exp+djaghloul"/>
       </intent-filter>
     </activity>

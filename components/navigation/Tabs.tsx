@@ -93,13 +93,13 @@ const TabBackground = ({ focused }:{focused:boolean}) => {
 // Custom Tab Button with larger tap area
 const CustomTabBarButton = ({ children, onPress, accessibilityState }: any) => {
   const focused = accessibilityState?.selected ?? false;
-  const { playButtonSound } = useSoundStore();
+  
 
   return (
     <TouchableOpacity
       onPress={() => {
         onPress();
-        playButtonSound(); // Play preloaded sound
+        //playButtonSound(); // Play preloaded sound
       }}
       activeOpacity={0.8}
       className="flex-1 items-center justify-center"
@@ -187,9 +187,10 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     paddingHorizontal: wp(2),
     height: hp(8), // Retained as requested
-    borderRadius: wp(4), // More rounded for a softer look
+     // More rounded for a softer look
     //marginHorizontal: wp(6),
-    borderWidth: 2,
+    
+    borderTopWidth:2,
     borderColor:"grey"
   },
   iconContainer: {

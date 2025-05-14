@@ -14,6 +14,7 @@ import React, { useEffect } from 'react';
 import { OverlayProvider } from '@gluestack-ui/overlay';
 import SessionProvider from "~/components/guard/SessionProvider";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useSoundStore } from "~/store/useSound";
 const queryClient = new QueryClient();
 SplashScreen.preventAutoHideAsync();
 
@@ -28,6 +29,7 @@ export default function RootLayout() {
     outfit_sb:Outfit_600SemiBold
 
   });
+  //const { initializeSound, isLoaded } = useSoundStore();
   
 
   useEffect(() => {
@@ -37,6 +39,7 @@ export default function RootLayout() {
         await SplashScreen.hideAsync();
       }
     }
+  
     hideSplash();
     
   }, [fontsLoaded]);
@@ -46,6 +49,7 @@ export default function RootLayout() {
     return null;
   }
 
+  
   
 
 
