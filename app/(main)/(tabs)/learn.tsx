@@ -40,7 +40,7 @@ const Learn = () => {
 
   const [userProgress, units, courseProgress, courses, lessonPercentage] = data;
 
-  if (!userProgress || !courseProgress) {
+  if (!userProgress || !courseProgress || !courses) {
     router.replace("/courses")
   }
 

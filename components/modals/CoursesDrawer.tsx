@@ -14,7 +14,7 @@ export default function CoursesDrawer({showDrawer, setShowDrawer,courses,refetch
             const onPress = async (id: number) => {
               setPending(true)
               await upsertUserProgress(id)
-              refetch()
+              await refetch()
               setPending(false)
           
             };
@@ -22,7 +22,7 @@ export default function CoursesDrawer({showDrawer, setShowDrawer,courses,refetch
             <>
             
               <Drawer
-                isOpen={showDrawer}
+                isOpen={showDrawer || pending}
                 onClose={() => {
                   setShowDrawer(false);
                 }}
@@ -54,6 +54,7 @@ export default function CoursesDrawer({showDrawer, setShowDrawer,courses,refetch
                         </DrawerBody>
                         <DrawerFooter >
                             <Button
+                            disabled={pending}
                             onPress={() => {
                                 setShowDrawer(false);
                             }}

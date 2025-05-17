@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
-import { View, Alert, TouchableOpacity, Image, Text, StyleSheet } from 'react-native'
+import { View, Alert, TouchableOpacity, Image, Text, StyleSheet, TextInput } from 'react-native'
 import { supabase } from '../../../lib/supabase'
 import { Input } from '@rneui/themed'
 import { Session } from '@supabase/supabase-js'
 import { Button } from '../../ui/button'
+import { hp, wp } from '~/helpers/common'
+import Fontisto from '@expo/vector-icons/Fontisto';
 
 export default function Account({ session, setStep }: { session: Session; setStep: any }) {
   const [loading, setLoading] = useState(true)
@@ -12,6 +14,7 @@ export default function Account({ session, setStep }: { session: Session; setSte
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
   const [avatarList, setAvatarList] = useState<string[]>([])
   const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null)
+  const [usernameFocused, setUserNameFocused] = useState(false);
 
   useEffect(() => {
     if (session) {
@@ -98,12 +101,8 @@ export default function Account({ session, setStep }: { session: Session; setSte
   }
 
   return (
-    <View className="pt-20 flex-1 px-5">
-      {avatarUrl && (
-        <View style={{ alignItems: 'center', marginBottom: 20 }}>
-          <Image source={{ uri: avatarUrl }} style={{ width: 100, height: 100, borderRadius: 50 }} />
-        </View>
-      )}
+    <View className="pt-10 flex-1 px-5 justify-around">
+
 
       <Text style={styles.title}>Select Your Avatar</Text>
 
@@ -125,31 +124,40 @@ export default function Account({ session, setStep }: { session: Session; setSte
         )}
       </View>
 
-      <View className="mb-4 mt-4">
-        <Button
-          variant="primary"
-          onPress={() => updateProfile(selectedAvatar ?? avatarUrl ?? '')}
-          disabled={loading}
+      <View>
+        <Text style={styles.usernametitle}>Set your username</Text>
+
+        <View
+          style={[
+            styles.inputContainer,
+            {
+              borderColor: usernameFocused ? 'green' : '#ccc',
+              borderWidth: usernameFocused ? 3 : 1,
+            },
+          ]}
         >
-          {loading ? 'Saving…' : 'Save Avatar'}
-        </Button>
+          <Fontisto name="person" size={24} style={{ paddingRight: wp(2), color: usernameFocused ? "green" : "black" }} />
+          <TextInput
+            style={styles.input}
+            placeholder="Username"
+            value={username}
+            onChangeText={setUsername}
+            onFocus={() => setUserNameFocused(true)}
+            onBlur={() => setUserNameFocused(false)}
+            keyboardType="email-address"
+            textContentType="emailAddress"
+            returnKeyType="next"
+          />
+        </View>
+
       </View>
 
-      <Input label="Email" value={session.user.email} disabled />
-      <Input label="Username" value={username} onChangeText={setUsername} />
 
-      <View className="mt-8 mb-4">
-        <Button
-          variant="primary"
-          onPress={() => updateProfile()}
-          disabled={loading}
-        >
-          {loading ? 'Saving…' : 'Update Profile'}
-        </Button>
-      </View>
-
-      <View className="mb-4 flex-row-reverse gap-4">
-        <Button className="flex-1" variant="secondary" onPress={() => setStep(3)}>
+      <View className="mb-4 flex-row-reverse gap-4 justify-center">
+        <Button style={{ height: hp(6), width: wp(90) }} variant="secondary" onPress={async () => {
+          await updateProfile(selectedAvatar ?? avatarUrl ?? '')
+          setStep(3)
+        }}>
           Continue
         </Button>
       </View>
@@ -159,10 +167,17 @@ export default function Account({ session, setStep }: { session: Session; setSte
 
 const styles = StyleSheet.create({
   title: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: 24,
     textAlign: 'center',
     marginBottom: 20,
+    fontFamily: "Lalezar_400Regular",
+  },
+  usernametitle: {
+    fontSize: 18,
+    textAlign: 'left',
+    marginTop: hp(3),
+    fontFamily: "Lalezar_400Regular",
+
   },
   grid: {
     flexDirection: 'row',
@@ -170,8 +185,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   cell: {
-    width: 80,
-    height: 80,
+    width: wp(30),
+    height: hp(16),
     margin: 10,
     padding: 5,
     borderRadius: 10,
@@ -185,8 +200,26 @@ const styles = StyleSheet.create({
     backgroundColor: '#E0F7FA',
   },
   image: {
-    width: 70,
-    height: 70,
+    width: wp(24),
+    height: hp(12),
     borderRadius: 8,
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    width: '100%',
+    borderRadius: 8,
+    paddingHorizontal: wp(3),
+    paddingVertical: wp(2),
+    alignItems: 'center',
+    marginVertical: 10,
+
+  },
+  input: {
+    flex: 1,
+    height: hp(7),
+    borderRadius: 8,
+    paddingHorizontal: wp(3),
+    backgroundColor: 'white',
+    color: '#333',
   },
 })

@@ -1,3 +1,4 @@
+
 import {
   KeyboardAvoidingView,
   ScrollView,
@@ -42,7 +43,7 @@ const Step1 = ({
     if (session) setStep(1);
   }, [session]);
 
-  async function signUpWithEmail() {
+   async function signUpWithEmail() {
         setLoading(true)
         if (!email || !password || !passwordConf) {
             Alert.alert("please enter your infos")
@@ -68,7 +69,6 @@ const Step1 = ({
         setLoading(false)
     }
 
-
   return (
     <>
       <StatusBar barStyle="dark-content" translucent={false} />
@@ -87,7 +87,7 @@ const Step1 = ({
           style={styles.flex}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           // bump this up if your HeaderBar is taller
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : hp(4.5)}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : hp(8)}
         >
           <ScrollView
             contentContainerStyle={styles.scrollContent}
@@ -123,7 +123,6 @@ const Step1 = ({
                 onFocus={() => setEmailFocused(true)}
                 onBlur={() => setEmailFocused(false)}
                 keyboardType="email-address"
-                autoCapitalize="none"
                 textContentType="emailAddress"
                 returnKeyType="next"
               />

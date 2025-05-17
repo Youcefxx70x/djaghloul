@@ -9,6 +9,7 @@ import HeaderBar from '~/components/HeaderBar';
 import { supabase } from '~/lib/supabase'; // Update this path if needed
 import { AuthContext } from '~/components/guard/SessionProvider';
 import { MainContext } from '~/components/context/Context';
+import Loading from '~/components/anim/Loading';
 
 export default function EditProfileScreen() {
   //
@@ -153,6 +154,7 @@ export default function EditProfileScreen() {
           </View>
         </Modal>
       </View>
+      {pending&&<Loading/>}
     </MainContainer>
   );
 }

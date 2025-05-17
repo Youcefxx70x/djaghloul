@@ -1,7 +1,9 @@
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 import { upsertUserProgress } from '~/actions/user-progress';
+import LoadingLottie from '~/components/anim/LoadingLottie';
+import { MainContext } from '~/components/context/Context';
 
 import List from '~/components/main/courses/List';
 import MainContainer from '~/components/main/MainContainer';
@@ -10,14 +12,15 @@ import useGet from '~/db/useGet';
 
 const Courses = () => {
   const [pending,setPending]=useState(false)
-const router=useRouter()
-  const { data,refetch }:{data:any,refetch:()=>void} = useGet([getCourses, getUserProgress]);
-  /* const [courses,userProgress]=await Promise.all([
-    await getCourses(),
-    await getUserProgress()
-])*/
-if (!data) return <View><Text>Loading...</Text></View>;
-const [courses, userProgress] = data;
+  const router=useRouter()
+  const {data,isLoading,refetch}=useContext(MainContext)
+
+  //const { data,refetch }:{data:any,refetch:()=>void} = useGet([getCourses, getUserProgress]);
+
+if (!data || isLoading) return <LoadingLottie/>;
+//const [courses, userProgress] = data;
+const courses=data[3]
+const userProgress=data[0]
 console.log(userProgress)
 
 
@@ -25,9 +28,9 @@ console.log(userProgress)
   const onPress = async (id: number) => {
     setPending(true)
     await upsertUserProgress(id)
-    refetch()
+    await refetch()
     setPending(false)
-    router.replace('./learn');
+    router.replace('/learn');
 
   };
 
