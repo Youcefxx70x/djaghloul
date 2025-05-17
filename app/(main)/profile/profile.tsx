@@ -21,18 +21,15 @@ import { MainContext } from "~/components/context/Context";
 
 const ProfileScreen: React.FC = () => {
   const router = useRouter();
+  const {  loading,profile } = useContext(AuthContext)
+  const {data,isLoading,refetch}=useContext(MainContext)
   const [showDrawer, setShowDrawer] = useState(false);
-  //const [username, setUsername] = useState('');
-  //const [stats, setStats] = useState<any>(null);
-  //const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+
   const [year, setYear] = useState<string | null>(null);
-  //const [selectedYear, setSelectedYear] = useState<number | null>(null);
- //const { data, isLoading: loadingProgress } = useGet([getUserProgress]);
-  //const userProgress = data?.[0];
+ 
 
   // Fetch profile, year, and stats in one function
-  const { session, finalizedOnboarding, loading, setSession,profile } = useContext(AuthContext)
-  const {data,isLoading,refetch}=useContext(MainContext)
+
 
 
   if(loading || isLoading){
@@ -45,13 +42,10 @@ const ProfileScreen: React.FC = () => {
   const avatarUrl=profile.avatar_url
 
 
-  console.warn(userProgress)
+  
 
   
-  //setAvatarUrl(profile.avatar_url);
-  //setUsername(profile.username);
-  //setSelectedYear(profile.selected_year);
-  //setStats(userStats);
+
    useEffect(()=>{
       const fetch=async()=>{
         if (profile.selected_year) {

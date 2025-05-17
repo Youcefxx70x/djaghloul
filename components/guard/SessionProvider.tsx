@@ -13,6 +13,29 @@ const SessionProvider = ({children}:{children:React.ReactNode}) => {
     const [finalizedOnboarding,setFinalizedOnboarding]=useState(false)
     const [loading,setLoading]=useState (true)
 
+      const profile_getter=async()=>{
+      setLoading(true)
+      if(session && session.user){
+      
+        const {data, error, status} = await supabase.from('profiles').select(`id, username, avatar_url,onboarding_status,selected_year`).eq('id', session.user.id).single()
+        if (error && status !== 406) {
+          throw error
+        }
+        if (data) {
+          setProfile(data)
+          setFinalizedOnboarding(data.onboarding_status && data.selected_year)
+          if(data.avatar_url){
+            getUserPfp(data.avatar_url)
+          }
+        }
+  
+  
+      }
+      else{setProfile(null)}
+
+      setLoading(false)
+    }
+
     
     const logoutIfBroken = async () => {
       const { data, error } = await supabase.auth.getUser();
@@ -60,39 +83,22 @@ const SessionProvider = ({children}:{children:React.ReactNode}) => {
 
   useEffect(() => {
 
-    const profile_getter=async()=>{
-      setLoading(true)
-      if(session && session.user){
-      
-        const {data, error, status} = await supabase.from('profiles').select(`id, username, avatar_url,onboarding_status,selected_year`).eq('id', session.user.id).single()
-        if (error && status !== 406) {
-          throw error
-        }
-        if (data) {
-          setProfile(data)
-          setFinalizedOnboarding(data.onboarding_status && data.selected_year)
-          if(data.avatar_url){
-            getUserPfp(data.avatar_url)
-          }
-        }
   
-  
-      }
-      else{setProfile(null)}
-
-      setLoading(false)
-    }
     profile_getter()
     
     
   },[session,conf])
+
+  const refetch=async ()=>{
+    await profile_getter()
+  }
             
         
               
 
     
     return (
-         <AuthContext.Provider value={{ session, setSession,profile,userPfp,conf,setConf,finalizedOnboarding,loading }}>
+         <AuthContext.Provider value={{ session, setSession,profile,userPfp,conf,setConf,finalizedOnboarding,loading,refetch }}>
             {children}
         </AuthContext.Provider>
     );

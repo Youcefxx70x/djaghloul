@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Image, ScrollView, Modal, StyleSheet, ActivityIndicator } from 'react-native';
 import { AntDesign } from "@expo/vector-icons";
 import { router } from 'expo-router';
@@ -7,42 +7,29 @@ import { hp } from '~/helpers/common';
 import { Button } from '~/components/ui/button';
 import HeaderBar from '~/components/HeaderBar';
 import { supabase } from '~/lib/supabase'; // Update this path if needed
+import { AuthContext } from '~/components/guard/SessionProvider';
+import { MainContext } from '~/components/context/Context';
 
 export default function EditProfileScreen() {
-  const [username, setUsername] = useState('')
-  const [selectedAvatar, setSelectedAvatar] = useState('');
-  const [userId, setUserId] = useState<string | null>(null);
+  //
+  
+  //const [userId, setUserId] = useState<string | null>(null);
+  
+
+  const {  loading:contextLoading,profile,refetch:refetchProfile } = useContext(AuthContext)
+  const {refetch}=useContext(MainContext)
+  const [selectedAvatar, setSelectedAvatar] = useState(profile.avatar_url || '');
+  const [username, setUsername] = useState(profile.username)
+  const userId=profile.id
   const [isAvatarModalVisible, setIsAvatarModalVisible] = useState(false);
   const [avatarUrls, setAvatarUrls] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [pending,setPending]=useState(false)
+
 
   // Fetch user and their current profile data
   useEffect(() => {
-    const fetchUserData = async () => {
-      const { data, error } = await supabase.auth.getUser();
-      if (error || !data?.user) {
-        console.error("Error fetching user:", error?.message);
-        return;
-      }
-
-      const id = data.user.id;
-      setUserId(id);
-
-      const { data: profile, error: profileError } = await supabase
-        .from("profiles")
-        .select("username, avatar_url")
-        .eq("id", id)
-        .single();
-
-      if (profileError) {
-        console.error("Error fetching profile:", profileError.message);
-      } else {
-        setUsername(profile.username || '');
-        setSelectedAvatar(profile.avatar_url || '');
-      }
-    };
-
-    fetchUserData();
+    
     fetchAvatars();
   }, []);
 
@@ -79,6 +66,7 @@ export default function EditProfileScreen() {
   };
 
   const handleSave = async () => {
+    setPending(true)
     if (!userId || !selectedAvatar) return;
 
     const { error } = await supabase
@@ -90,8 +78,12 @@ export default function EditProfileScreen() {
       console.error('Error saving profile:', error.message);
     } else {
       console.log('Profile updated!');
+      await refetchProfile()
+      await refetch()
+      setPending(false)
       router.back(); // Go back after save
     }
+
   };
 
   return (
@@ -100,7 +92,7 @@ export default function EditProfileScreen() {
         {/* Header */}
         <HeaderBar 
           first={
-            <TouchableOpacity onPress={() => router.back()}>
+            <TouchableOpacity onPress={() => router.back()} disabled={pending}>
               <AntDesign name="arrowleft" size={24} color="black" />
             </TouchableOpacity>
           }
@@ -109,7 +101,7 @@ export default function EditProfileScreen() {
         />
 
         {/* Avatar Section */}
-        <TouchableOpacity onPress={openAvatarModal} style={styles.avatarContainer}>
+        <TouchableOpacity onPress={openAvatarModal} style={styles.avatarContainer} disabled={pending}>
           {selectedAvatar ? (
             <Image source={{ uri: selectedAvatar }} style={styles.avatarImage} />
           ) : (
@@ -131,7 +123,7 @@ export default function EditProfileScreen() {
 
         {/* Save Button */}
         <View style={{ alignItems: 'center', marginTop: hp(2) }}>
-          <Button className='w-36' variant={"primary"} size={"lg"} onPress={handleSave}>
+          <Button className='w-36' variant={"primary"} size={"lg"} onPress={handleSave} disabled={pending}>
             Save
           </Button>
         </View>
@@ -246,3 +238,29 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
 });
+
+/*const fetchUserData = async () => {
+      const { data, error } = await supabase.auth.getUser();
+      if (error || !data?.user) {
+        console.error("Error fetching user:", error?.message);
+        return;
+      }
+
+      const id = data.user.id;
+      setUserId(id);
+
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("username, avatar_url")
+        .eq("id", id)
+        .single();
+
+      if (profileError) {
+        console.error("Error fetching profile:", profileError.message);
+      } else {
+        setUsername(profile.username || '');
+        setSelectedAvatar(profile.avatar_url || '');
+      }
+    };
+
+    fetchUserData();*/
