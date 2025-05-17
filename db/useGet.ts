@@ -4,7 +4,7 @@ const useGet = (fetchFns:any) => {
   const [data, setData] = useState(null); // can be object, array, whatever
   const [isLoading, setIsLoading] = useState(false);
 
-  const fetchData = async (flag=true) => {
+  const fetchData = async (flag:boolean) => {
     setIsLoading(flag);
     try {
       let result;
@@ -28,10 +28,10 @@ const useGet = (fetchFns:any) => {
   };
 
   useEffect(() => {
-    fetchData();
+    fetchData(true);
   }, []);
 
-  const refetch = () => fetchData(false);
+  const refetch = (def=true) => fetchData(def);
 
   return { data, isLoading, refetch };
 };

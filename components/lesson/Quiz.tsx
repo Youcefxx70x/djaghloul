@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useContext } from 'react';
 import { View, Text, Animated } from 'react-native';
 import { router } from 'expo-router';
 
@@ -17,13 +17,17 @@ import { reduceHearts } from '~/actions/user-progress';
 
 
 
+
+
 type Props = {
   initialLessonId: number;
   initialLessonChallenges: any[];
   initialHearts: number;
   initialPercentage?: number;
   userProgress:any;
-  refetch:()=>void
+  refetch:()=>void;
+  setRefresh:(b:boolean)=>void
+
 };
 
 const Quiz: React.FC<Props> = ({
@@ -31,7 +35,8 @@ const Quiz: React.FC<Props> = ({
   initialLessonChallenges,
   initialHearts,
   initialPercentage =0,
-  refetch
+  refetch,
+  setRefresh
 }) => {
   //const [currentIndex, setCurrentIndex] = useState(0); step 0
   const [hearts, setHearts] = useState(initialHearts);
@@ -55,6 +60,8 @@ const Quiz: React.FC<Props> = ({
   const { play: playIncorrectSound } = useSoundEffect(require('~/assets/sounds/incorrect.wav'));
   const { play: playCompleteSound } = useSoundEffect(require('~/assets/sounds/correct.wav'));
 
+  
+
   // Update progress bar
   /*useEffect(() => {
     const done = challenges.filter(c => c.completed).length;
@@ -66,6 +73,13 @@ const Quiz: React.FC<Props> = ({
     }).start();
     setPercentage(newPct);
   }, [challenges]);*/
+
+  useEffect(()=>{
+    return ()=>{
+      console.log("____________________________________________________________________refetch")
+      setRefresh(true)
+    }
+  },[])
 
   // Handle answer and feedback + sounds
   const handleAnswer = async (isCorrect: boolean, id: number) => {

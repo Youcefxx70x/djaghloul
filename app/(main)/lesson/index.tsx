@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import MainContainer from '~/components/main/MainContainer';
 import Quiz from '~/components/lesson/Quiz';
@@ -7,8 +7,50 @@ import useGet from '~/db/useGet';
 import Loading from '~/components/anim/Loading';
 import { StatusBar } from 'expo-status-bar';
 import LoadingLottie from '~/components/anim/LoadingLottie';
+import { MainContext } from '~/components/context/Context';
 
-const temporaryChallenges = [
+
+const Index = () => {
+  const { data, refetch, isLoading }:any = useGet([getLesson, getUserProgress]);
+
+
+  if (!data || isLoading) {
+    return (
+     <LoadingLottie/>
+    );
+  }
+  const [lesson,userProgress]=data
+  const initialPercentage=((lesson.challenges.filter((challenge:any)=>challenge.completed).length)*100)/lesson.challenges.length
+  console.warn(lesson.challenges)
+  const {setRefresh}=useContext(MainContext)
+  
+
+
+  return (
+    <MainContainer>
+      <Quiz
+        initialLessonId={lesson.id}
+        initialLessonChallenges={lesson.challenges}
+        initialHearts={userProgress.hearts}
+        initialPercentage={initialPercentage}
+        userProgress={userProgress}
+        refetch={refetch}
+        setRefresh={setRefresh}
+      />
+      
+    </MainContainer>
+  );
+};
+
+export default Index;
+
+/*
+const [lesson,userProgress,userSubscription]=await Promise.all([lessonData,userProgressData,userSubscriptionData])
+ <Quiz initialLessonId={lesson.id} initialLessonChallenges={lesson.challenges} initialHearts={userProgress.hearts} initialPercentage={initialPercentage} userSubcription={userSubscription}/>
+ */
+
+
+ /*const temporaryChallenges = [
   {
     id: 1,
     type: 'SELECT',
@@ -110,7 +152,7 @@ const temporaryChallenges = [
       { id: 2, text: 'Behind', correct: false },
     
     ],
-  }*/,
+  },
 
   {
     id:1,
@@ -187,7 +229,7 @@ const temporaryChallenges = [
   }
   ,
   
-  /*{
+  {
     id: 4,
     type: 'DRAG_DROP',
     question: 'We need 150 Dzd',
@@ -201,7 +243,7 @@ const temporaryChallenges = [
       { id: 11, text: '1' },
       { id: 12, text: '2' },
     ],
-  },*/
+  },
   {
     id: 5,
     type: 'ORDER',
@@ -400,41 +442,4 @@ const temporaryUserProgress = {
   points: 0,
   userId: 'test-user',
 };
-
-const Index = () => {
-  const { data, refetch, isLoading }:any = useGet([getLesson, getUserProgress]);
-
-
-  if (!data || isLoading) {
-    return (
-     <LoadingLottie/>
-    );
-  }
-  const [lesson,userProgress]=data
-  const initialPercentage=((lesson.challenges.filter((challenge:any)=>challenge.completed).length)*100)/lesson.challenges.length
-  console.warn(lesson.challenges)
-
-  
-
-
-  return (
-    <MainContainer>
-      <Quiz
-        initialLessonId={lesson.id}
-        initialLessonChallenges={lesson.challenges}
-        initialHearts={userProgress.hearts}
-        initialPercentage={initialPercentage}
-        userProgress={userProgress}
-        refetch={refetch}
-      />
-      
-    </MainContainer>
-  );
-};
-
-export default Index;
-
-/*
-const [lesson,userProgress,userSubscription]=await Promise.all([lessonData,userProgressData,userSubscriptionData])
- <Quiz initialLessonId={lesson.id} initialLessonChallenges={lesson.challenges} initialHearts={userProgress.hearts} initialPercentage={initialPercentage} userSubcription={userSubscription}/>
- */
+*/

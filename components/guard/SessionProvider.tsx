@@ -12,6 +12,8 @@ const SessionProvider = ({children}:{children:React.ReactNode}) => {
     const [conf,setConf] = useState<boolean>(false)
     const [finalizedOnboarding,setFinalizedOnboarding]=useState(false)
     const [loading,setLoading]=useState (true)
+
+    
     const logoutIfBroken = async () => {
       const { data, error } = await supabase.auth.getUser();
       if (error || !data?.user) {

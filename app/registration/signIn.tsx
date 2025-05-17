@@ -74,9 +74,11 @@ const SignIn = () => {
                     }
                     onChangeText={(text: string) => setEmail(text)}
                 />
-
+                
                 <Text style={styles.label}>Enter your Password</Text>
+                
                 <Input
+
                     placeholder="Password"
                     icon={<AntDesign name="lock" size={24} color="black" style={{ paddingRight: wp(2) }} />}
                     onChangeText={(text: string) => setPassword(text)}
@@ -85,11 +87,12 @@ const SignIn = () => {
 
 
                 />
+
                 <TouchableOpacity style={styles.forgetpassword}>
                     <Text style={styles.forgetpassword}>Forget Password ?</Text>
 
                 </TouchableOpacity>
-                <SocialLoginButtons />
+                
 
 
                 {/* Register Button */}

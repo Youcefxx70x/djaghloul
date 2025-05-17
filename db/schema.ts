@@ -1,5 +1,5 @@
 import { relations } from "drizzle-orm";
-import { boolean, integer, jsonb, pgEnum, pgSchema, pgTable, PgTableExtraConfig, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, integer, jsonb, pgEnum, pgSchema, pgTable, PgTableExtraConfig, serial, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 /////////////////////////////////
 // Years Table (for grade levels)
@@ -35,7 +35,7 @@ export const coursesRelations = relations(courses, ({ one, many }) => ({
 /////////////////////////////////
 // User Progress Table
 export const userProgress = pgTable("user_progress", {
-  userId: text("user_id").primaryKey(),
+  userId: uuid("user_id").primaryKey(),
   userName: text("user_name").notNull().default("user"),
   activeCourseId: integer("active_course_id").references(() => courses.id, { onDelete: 'cascade' }),
   hearts: integer("hearts").notNull().default(5),

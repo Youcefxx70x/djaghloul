@@ -1,6 +1,6 @@
 // ShopScreen.js
 import React from 'react';
-import { View, Text, StyleSheet, Image, FlatList } from 'react-native';
+import { View, Text, StyleSheet, Image, FlatList,ScrollView } from 'react-native';
 
 import { hp, wp } from '~/helpers/common';
 import { Button } from '~/components/ui/button';
@@ -8,19 +8,23 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Progress from 'react-native-progress';
 
 import * as Speech from 'expo-speech';
+import Items from '~/components/main/shop/Items';
+import useGet from '~/db/useGet';
+import { getUserProgress } from '~/db/queries';
+import LoadingLottie from '~/components/anim/LoadingLottie';
 const shopItems = [
   { id: '1', title: 'املئ خزلن قلوبك', subtitle: 'املئ خزان قلوبك واحصل على فرصة لعب ممتعة', icon: require('../../assets/images/heart.png') },
   { id: '2', title: 'احصل على المزيد من النقاط', subtitle: 'احصل على المزيد من النقاط وذلك بلعب المزيد', icon: require('../../assets/icons/flash.png') },
 ];
 
 export default function ShopScreen() {
-   const speak = async () => {
-    const thingToSay = '1';
-    Speech.stop()
-    Speech.speak("مرحبا أيها الطفل...  مرحبا بكم في جغلول",{  voice: "ar-xa-x-arz-local",language:"us",pitch: 1.4, rate: 0.87,});
-     const voices = await Speech.getAvailableVoicesAsync();
-     console.log("________________________________________________")
-     console.log(voices)}
+  
+     const { data:userProgress, isLoading, refetch }: { data: any, isLoading: boolean, refetch: () => void } = useGet(getUserProgress)
+    if(!userProgress){
+      return(<LoadingLottie/>)
+    }
+
+
   return (
     
     <LinearGradient
@@ -73,36 +77,8 @@ export default function ShopScreen() {
         </LinearGradient>
       </View>
 
-      <View className="flex-1 mb-10">
-
-
-
-        <FlatList
-          data={shopItems}
-          keyExtractor={item => item.id}
-          contentContainerStyle={styles.list}
-          renderItem={({ item }) => (
-            <View style={styles.card}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Image source={item.icon} style={styles.cardIcon} />
-                <View style={styles.cardText}>
-                  <Text style={styles.cardTitle}>{item.title}</Text>
-                  <Text style={styles.cardSubtitle}>{item.subtitle}</Text>
-                </View>
-              </View>
-                <Button 
-                onPress={speak} 
-                variant={item.id === '1' ? "danger" : "primary"} 
-                style={{ marginTop: hp(2), borderRadius: 10, borderWidth: 1 }}
-                >
-                <Text style={{ fontFamily: 'Lalezar_400Regular', fontSize: 18, color: '#fff' }}>
-                  {item.id === '1' ? 'ملئ' : 'لعب'}
-                </Text>
-                </Button>
-            </View>
-
-          )}
-        />
+      <View className="flex-1 mb-10 w-full px-10">
+        {userProgress&&<Items hearts={userProgress.hearts} points={userProgress.points}/>}
       </View>
  
     </LinearGradient>

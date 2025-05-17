@@ -280,17 +280,98 @@ export const getLessonPercentage = async (): Promise<number | null> => {
  */
 export const getTopTenUsers = async () => {
   const userId = await getUserId()
-  
-  const { data, error } = await supabase
+
+  // Fetch top 5 users
+  const { data: topUsers, error: topError } = await supabase
     .from('user_progress')
-    .select('user_id, points, user_name, user_image_src')
+    .select('user_id, points, user_name, profiles(username, avatar_url)')
     .order('points', { ascending: false })
-    .limit(10)
-  
-  if (error) {
-    console.error('Error fetching top users:', error)
+    .limit(5)
+
+  if (topError) {
+    console.error('Error fetching top users:', topError)
     return []
   }
+
+  // Check if current user is in the top 5
   
-  return data
+  let currentUser = topUsers.find((user) => user.user_id === userId)
+  let user=null
+  // If not, get current user’s full data
+  if (!currentUser) {
+    const { data: userData, error: userError } = await supabase
+      .from('user_progress')
+      .select('user_id, points, user_name, profiles(username, avatar_url)')
+      .eq('user_id', userId)
+      .single()
+
+    if (userError) {
+      console.error('Error fetching current user:', userError)
+    } else {
+      user = userData
+    }
+  }
+
+  // Now get the current user's rank
+  let userRank = null
+
+  if (user) {
+    const { count, error: countError } = await supabase
+      .from('user_progress')
+      .select('*', { count: 'exact', head: true })
+      .gt('points', user.points)
+
+    if (countError) {
+      console.error('Error getting user rank:', countError)
+    } else if(count) {
+      userRank = count + 1 // all users with more points + current user = rank
+    }
+  }
+
+  console.log("Top 5 leaderboard:", topUsers)
+  console.log("Current user:", user)
+  console.log("User rank:", userRank)
+
+  return { topUsers, currentUser, userRank }
+}
+
+
+
+export const getProfileStats = async () => {
+  const userId = await getUserId()
+  const units = await getUnits()
+
+  let totalLessons = 0
+  let completedLessons = 0
+  let totalChallenges = 0
+  let completedChallenges = 0
+
+  for (const unit of units) {
+      console.log('UNIT:', unit);
+
+    for (const lesson of unit.lessons) {
+      totalLessons++
+          console.log('LESSON:', lesson);
+
+      if (lesson.completed) completedLessons++
+
+      for (const challenge of lesson.challenges) {
+              console.log('CHALLENGE:', challenge);
+
+        totalChallenges++
+        if (challenge.completed) completedChallenges++
+      }
+    }
+  }
+
+  return {
+    completedLessons,
+    totalLessons,
+    completedChallenges,
+    totalChallenges,
+    lessonCompletionPercentage:
+      totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0,
+    challengeCompletionPercentage:
+      totalChallenges > 0 ? Math.round((completedChallenges / totalChallenges) * 100) : 0
+  }
 }

@@ -66,11 +66,9 @@ export default function RootLayout() {
                   <Stack.Screen name="registration/signIn" options={{headerShown:false}}/>
                   <Stack.Screen name="registration/signUp" options={{headerShown:false}}/>
                   <Stack.Screen name="(main)" options={{headerShown:false}}/>
-                  <Stack.Screen name="registration/index" options={{headerShown:false}}/>
                   <Stack.Screen name="lesson" options={{headerShown:false}}/>
                   <Stack.Screen name="profile/profile" options={{headerShown:false}}/>
                   <Stack.Screen name="profile/editprofile" options={{headerShown:false}}/>
-
                   <Stack.Screen name="courses/index" options={{headerShown:false}}/>
                   
               </Stack>

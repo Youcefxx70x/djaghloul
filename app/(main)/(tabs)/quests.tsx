@@ -10,9 +10,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 
 const dailyChallenges = [
-    { id: '1', title: 'ابدأ حماسة جديدة', progress: '1/0', icon: require('../../assets/images/chest_nav.png') },
-    { id: '2', title: 'اقضِ 10 دقائق في التعلم', progress: '10/0', icon: require('../../assets/images/chest_nav.png') },
-    { id: '3', title: 'أكمل 3 دروس مثالية', progress: '3/0', icon: require('../../assets/images/chest_nav.png') },
+    { id: '1', title: 'ابدأ حماسة جديدة', progress: '1/0', icon: require('@/assets/images/chest_nav.png') },
+    { id: '2', title: 'اقضِ 10 دقائق في التعلم', progress: '10/0', icon: require('@/assets/images/chest_nav.png') },
+    { id: '3', title: 'أكمل 3 دروس مثالية', progress: '3/0', icon: require('@/assets/images/chest_nav.png') },
 ];
 
 export default function DailyChallengesScreen() {
@@ -31,7 +31,7 @@ export default function DailyChallengesScreen() {
                 style={{ padding: 15, paddingTop: hp(5), borderBottomLeftRadius: 40, borderBottomRightRadius: 40, }}
             >
                 <View style={{ flexDirection: "row", alignItems: "center", height: hp(20), justifyContent: "space-around" }}>
-                    <Image source={require('../../assets/images/Target with money and a gold cup representing success.png')} style={styles.dailyHeaderImage} >
+                    <Image source={require('@/assets/images/Target with money and a gold cup representing success.png')} style={styles.dailyHeaderImage} >
 
                     </Image>
                     <View style={{ paddingHorizontal: hp(1), flexDirection: "column", alignItems: "flex-end", height: hp(15), width: wp(50), justifyContent: "center" }}>

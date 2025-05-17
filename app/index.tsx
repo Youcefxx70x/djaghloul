@@ -1,21 +1,15 @@
-import { LinearGradient } from "expo-linear-gradient";
+
 import { useRouter } from "expo-router";
-import { Text, View, Image, ScrollView, Alert } from "react-native";
+import { Text, View, Image, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Header from "~/components/main/Header";
 import { Button } from "~/components/ui/button";
 import images  from "@/constants/images";;
-import { supabase } from '~/lib/supabase'
 import { useContext, useEffect, useState } from "react";
-import Pop from "~/components/main/Pop";
-import DD from "~/components/main/DD";
 import { AuthContext } from "~/components/guard/SessionProvider";
-import Confetti from "~/components/anim/Confetti";
 import Loading from "~/components/anim/Loading";
 import { getUserProgress } from "~/db/queries";
 import useGet from "~/db/useGet";
 import { useBackButton } from "~/store/vars";
-import LoadingLottie from "~/components/anim/LoadingLottie";
 import MainContainer from "~/components/main/MainContainer";
 import Animated, {
   useSharedValue,
@@ -29,7 +23,7 @@ import Animated, {
 
 
 export default function Index() {
-  const router = useRouter();
+  
   const { data, isLoading }: { data: any, isLoading: boolean, refetch: () => void } = useGet([getUserProgress])
   const { session, finalizedOnboarding, loading, setSession } = useContext(AuthContext)
   const [disabled, setDisabled] = useState(false)
@@ -40,7 +34,7 @@ export default function Index() {
       const animatedStyle = useAnimatedStyle(() => ({
     opacity: opacity.value,
   }));
-
+  const router = useRouter();
 
 
 
@@ -57,12 +51,15 @@ export default function Index() {
           router.replace("/learn")
         else {
           change() 
+          setReplace(false)
         }
 
+      }else{
+           setReplace(false)
       }
 
     }
-     setReplace(false)
+    
 
   }, [data,isLoading,loading])
 
@@ -87,21 +84,13 @@ export default function Index() {
 
 
 
-  if(isLoading || loading || replace){
+  if(isLoading || loading ){
     return (
       <MainContainer>
             
           <View className="flex-1 items-center justify-center">
                 <View className="">
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
+
                    <Animated.View style={animatedStyle} className="items-center justify-center">
                   
                   <Text className="font-lalezar text-slate-700 text-[62px]   text-center">جغلول</Text>
@@ -109,7 +98,7 @@ export default function Index() {
                   </Animated.View>
                   </View>
 
-                  
+        
                 
           </View>
            
@@ -123,9 +112,6 @@ export default function Index() {
     <SafeAreaView className="flex-1 bg-gradient-to-b from-lime-100 from-0% via-green-50 via-50% to-green-300 to-100%">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
 
-
-
-
         <View className="flex-1 flex justify-center ">
           <View className="mb-40">
             <View>
@@ -135,8 +121,6 @@ export default function Index() {
             </View>
 
             <Image source={images.path} resizeMode='contain' className="absolute w-[128px] h-[15px]  -bottom-2  right-[120px] " />
-
-
 
           </View>
 

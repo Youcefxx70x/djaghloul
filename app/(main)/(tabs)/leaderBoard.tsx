@@ -19,14 +19,19 @@ import { hp, wp } from '@/helpers/common';
 import MainContainer from '~/components/main/MainContainer';
 import { cn } from '~/lib/utils';
 import { ImageBackground } from 'react-native';
+import useGet from '~/db/useGet';
+import { getTopTenUsers } from '~/db/queries';
+import { MainContext } from '~/components/context/Context';
+import { useContext } from 'react';
+import LoadingLottie from '~/components/anim/LoadingLottie';
 
-const podiumBg = require('../../assets/images/ranking.jpg');
+const podiumBg = require('@/assets/images/ranking.jpg');
 
 
 const podiumData = [
-    { rank: 2, name: 'Mouh', points: '875', color: '#FF4D4F', avatar: require('../../assets/images/fille.png') },
-    { rank: 1, name: 'Youcef', points: '1000', color: '#40C9FF', avatar: require('../../assets/images/garcon 2.png') },
-    { rank: 3, name: 'Mondher', points: '566', color: '#58CC02', avatar: require('../../assets/images/fille 2.png') },
+    { rank: 2, name: 'Mouh', points: '875', color: '#FF4D4F', avatar: require('@/assets/images/fille.png') },
+    { rank: 1, name: 'Youcef', points: '1000', color: '#40C9FF', avatar: require('@/assets/images/garcon 2.png') },
+    { rank: 3, name: 'Mondher', points: '566', color: '#58CC02', avatar: require('@/assets/images/fille 2.png') },
 ];
 
 const tableData = [
@@ -39,6 +44,22 @@ const tableData = [
 ];
 
 export default function LeaderBoard() {
+    const {data,isLoading,refetch}=useContext(MainContext)
+
+    if(!data || isLoading){
+        return(<LoadingLottie/>)
+    }
+
+    if(data){
+        console.log(data)
+    }
+
+    const topUsers = data[6].topUsers
+    const top3=topUsers.slice(0,3)
+    console.warn(topUsers)
+    console.warn(typeof(topUsers))
+
+
 
     return (
         <LinearGradient
@@ -69,19 +90,20 @@ export default function LeaderBoard() {
                             <Text className='font-lalezar text-3xl text-center text-white'>LeaderBoard</Text>
 
                             <ImageBackground source={podiumBg} style={styles.podiumContainer} imageStyle={styles.podiumBackgroundImage}>
-                                {podiumData.map((p) => (
+                                {top3.map((p:any,index:number) => (
                                     <View
-                                        key={p.rank}
+                                        key={index}
                                         style={[
                                             styles.podiumStep,
                                             {
-                                                backgroundColor: p.color,
-                                                height: p.rank === 1 ? hp(23) : p.rank === 2 ? hp(17) : hp(11),
+                                                backgroundColor: index === 0?"#40C9FF":index===1?"#FF4D4F":"#58CC02",
+                                                height: index === 0 ? hp(23) : index === 1 ? hp(17) : hp(11),
                                             },
                                         ]}
                                     >
-                                        <Image source={p.avatar} style={styles.avatar} />
-                                        <Text className='text-3xl text-white font-lalezar ' >{p.rank}</Text>
+                                        <Image source={{uri:p.profiles.avatar_url}} style={styles.avatar} />
+                                        <Text className='text-3xl text-white font-lalezar ' >{index+1}</Text>
+                                        
                                     </View>
                                 ))}
                             </ImageBackground>
@@ -93,15 +115,15 @@ export default function LeaderBoard() {
                             >
 
                                 <TableBody className=' w-full '>
-                                    {tableData.map((row, i) => (
+                                    {topUsers.map((row:any, i:number) => (
                                         <TableRow key={i} className={cn('max-h-[15%] rounded-xl mb-3 ', i === 0 ? 'bg-[#40C9FF]' : i === 1 ? 'bg-[#FF4D4F]' : i === 2 ? 'bg-[#58CC02]' : 'bg-white border-black border-2')}
                                         // style={[{ height: hp(7), borderRadius: 10, marginBottom: 4, // This is key!
                                         // }, i == 0 ? { backgroundColor: "#40C9FF" } : i == 1 ? { backgroundColor: "#FF4D4F" } : i == 2 ? { backgroundColor: "#FFD318" } : { borderColor: "black", borderWidth: 2, backgroundColor: "white" }]}
                                         >
                                             <TableData className={cn(' max-w-[18%] text-center font-lalezar text-2xl ', i > 2 ? 'text-black' : 'text-white')}
-                                            >{row.medal}</TableData>
+                                            >{tableData[i].medal}</TableData>
                                             <TableData className={cn(' max-w-[56%] text-center font-lalezar overflow-hidden text-2xl', i > 2 ? 'text-black' : 'text-white')}
-                                            >{row.name}</TableData>
+                                            >{row.profiles.username?row.profiles.username:row.user_name}</TableData>
                                             <TableData className={cn(' max-w-[26%] text-center font-lalezar text-2xl')}
                                             >{row.points}</TableData>
                                         </TableRow>

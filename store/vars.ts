@@ -18,3 +18,13 @@ export const useGlobalRetrieveFail=create((set)=>({
     report:()=>set({no_result:true})
 
 }))
+
+type RefreshState = {
+  toRefresh: boolean;
+  setToRefresh: (b:boolean) => void;
+};
+
+export const useRefresh = create<RefreshState>((set, get) => ({
+  toRefresh: false,
+  setToRefresh: (b) => set((state) => ({ toRefresh: b })),
+}));

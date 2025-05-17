@@ -32,7 +32,7 @@ const SignUp = () => {
 
     return (
         
-    <View style={{backgroundColor:'white'}}>
+    <SafeAreaView style={{backgroundColor:'white',flex:1,}}>
         
 
          {step===0?<Step1 session={session} setStep={setStep}/>
@@ -40,7 +40,7 @@ const SignUp = () => {
             :<Step3 years={years}/>}
  
 
-</View>
+</SafeAreaView>
     );
 }
 

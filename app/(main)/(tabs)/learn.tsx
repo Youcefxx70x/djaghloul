@@ -1,5 +1,5 @@
 import { Link, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import {  View, Text, FlatList} from 'react-native';
 
 import LoadingLottie from '~/components/anim/LoadingLottie';
@@ -14,6 +14,7 @@ import { getCourseProgress, getCourses, getLessonPercentage, getUnits, getUserPr
 import useGet from '~/db/useGet';
 
 import LearnHeaderBar from '~/components/main/learn/LearnHeaderBar';
+import { MainContext } from '~/components/context/Context';
 
 
 
@@ -23,7 +24,7 @@ import LearnHeaderBar from '~/components/main/learn/LearnHeaderBar';
 const Learn = () => {
   const router = useRouter()
   const [showDrawer, setShowDrawer] = useState(false);
-  const { data, isLoading, refetch }: { data: any, isLoading: boolean, refetch: () => void } = useGet([getUserProgress, getUnits, getCourseProgress, getCourses, getLessonPercentage])
+ const {data,isLoading,refetch}=useContext(MainContext)
 
   if (!data || isLoading) {
 
@@ -43,6 +44,8 @@ const Learn = () => {
     router.replace("/courses")
   }
 
+
+  
 
 
 

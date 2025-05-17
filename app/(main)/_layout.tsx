@@ -1,17 +1,16 @@
-import Tabs from "@/components/navigation/Tabs"
-import React from "react"
-import  CourseModal  from '~/components/modals/CourseModal';
+import { Slot } from 'expo-router';
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import { MainContextProvider } from '~/components/context/Context';
 
-const TabsNavigation = () => {
-   
-
-
-  
-  return (<>
-      <CourseModal/>
-      <Tabs/>
-      </>
-  )
-
+const Layout = () => {
+    return (
+        <MainContextProvider>
+            <Slot/>
+       </MainContextProvider>
+    );
 }
-export default TabsNavigation;
+
+const styles = StyleSheet.create({})
+
+export default Layout;

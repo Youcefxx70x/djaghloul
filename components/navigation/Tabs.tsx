@@ -1,8 +1,8 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import LeaderBoard from "@/app/(main)/leaderBoard";
-import Learn from "@/app/(main)/learn";
-import Quests from "@/app/(main)/quests";
-import Shop from "@/app/(main)/shop";
+import LeaderBoard from "~/app/(main)/(tabs)/leaderBoard";
+import Learn from "~/app/(main)/(tabs)/learn";
+import Quests from "~/app/(main)/(tabs)/quests";
+import Shop from "~/app/(main)/(tabs)/shop";
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { hp, wp } from '@/lib/helpers/common';
 import React from 'react';

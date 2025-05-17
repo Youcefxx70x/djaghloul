@@ -52,7 +52,7 @@ export const upsertChallengeProgress=async(challengeId:number,refetch:()=>void,i
         const {data:inserProgress,error:insertError}=await supabase.from("challenge_progress").insert([{"challenge_id":challengeId,"user_id": userId,completed: true}])
 
         await supabase.from("user_progress").update([{points:currentUserProgress.points+10}]).eq("user_id",userId)
-        refetch()
+      
         
 
 
