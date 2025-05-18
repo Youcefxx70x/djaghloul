@@ -14,6 +14,7 @@ import { useSoundEffect } from '~/lib/useSoundEffects';
 import { upsertChallengeProgress } from '~/actions/upsertChallengeProgress';
 import { useHeartsModal } from '~/store/store';
 import { reduceHearts } from '~/actions/user-progress';
+import speak from '~/lib/helpers/speak';
 
 
 
@@ -94,6 +95,7 @@ const Quiz: React.FC<Props> = ({
     // play sound
     if (isCorrect) {
       await playCorrectSound();
+      await speak("صَحيحْ")
     } else {
       await playIncorrectSound();
     }
@@ -147,7 +149,7 @@ const Quiz: React.FC<Props> = ({
   const renderCurrent = () => {
     const curr = challenge
     if (!curr) return null;
-    const props = { challenge: curr, onAnswer: handleAnswer ,checkBtnDisplay:!!!feedback };
+    const props = { challenge: curr, onAnswer: handleAnswer ,checkBtnDisplay:!!!feedback ,speak};
     switch (curr.type) {
       case 'SELECT': return <SelectChallenge {...props} />;
       case 'SELECT_FILL': return <SelectFillChallenge {...props} />;
@@ -164,6 +166,7 @@ const Quiz: React.FC<Props> = ({
   const onFooterPress = async () => {
     if (feedback === 'Correct!') {
       // advance or finish
+      
       if (currentIndex < challenges.length - 1) {
         setCurrentIndex(i => i + 1);
       } else if (currentIndex === challenges.length - 1) {
@@ -175,6 +178,8 @@ const Quiz: React.FC<Props> = ({
     // hide overlay for both
     setFeedback(null);
   };
+
+
 
   return (
     <>
@@ -210,6 +215,7 @@ const Quiz: React.FC<Props> = ({
             onCheck={onFooterPress}
             lessonId={initialLessonId}
             hearts={hearts}
+            speak={speak}
           />
         )}
       </View>

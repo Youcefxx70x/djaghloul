@@ -4,7 +4,8 @@ import { Grid, GridItem } from '~/components/ui/grid';
 import SnailComponent from './SnailComponent'
 import { cn } from '~/lib/utils';
 import { Button } from '~/components/ui/button';
-import * as Speech from 'expo-speech';
+
+
 
 type Props = {
   challenge: {
@@ -12,15 +13,17 @@ type Props = {
     question: string;
     imageUrl?: any;
     challenge_options: { id: number; text: string; correct: boolean }[];
+    
   };
   onAnswer: (isCorrect: boolean, challengeId: number) => void;
-  checkBtnDisplay:boolean
+  checkBtnDisplay:boolean;
+  speak:(t:string)=>void
 };
 
 
 
 
-const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay }: Props) => {
+const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay,speak }: Props) => {
   const gridClass:string=challenge.challenge_options.length===2?"col-span-8":"col-span-4"
   const [selected,setSelected]=useState<number|null>(null)
   
@@ -36,11 +39,7 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay }: Props) => {
     return bol?"bg-yellow-300":"bg-white "
   }
 
-   const speak = (opt:string) => {
-      const thingToSay = '1';
-      Speech.speak( opt,{language:"ar",pitch: 1.2, rate: 0.9,});
-      
-    };
+
 
   return (
   <View className="flex-1 px-6 bg-white ">
@@ -74,6 +73,7 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay }: Props) => {
             <Pressable className={cn("w-full h-full items-center justify-center rounded-xl ",pressStyle(option.id===selected))} onPress={()=>{
               setSelected(option.id)
               speak(option.text)
+             
               //onAnswer(option.correct, challenge.id)}}>
               
             }}>

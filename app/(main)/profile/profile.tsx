@@ -37,9 +37,12 @@ const ProfileScreen: React.FC = () => {
   }
   const userProgress=data[0]
   const stats=data[7]
-  const selectedYear=profile.selected_year
-  const username=profile.username
-  const avatarUrl=profile.avatar_url
+  const selectedYear=profile?.selected_year
+  const username=profile?.username
+  const avatarUrl=profile?.avatar_url
+
+  console.log(selectedYear)
+  console.log(year)
 
 
   
@@ -48,7 +51,7 @@ const ProfileScreen: React.FC = () => {
 
    useEffect(()=>{
       const fetch=async()=>{
-        if (profile.selected_year) {
+        if (profile?.selected_year) {
           const { data: yearData, error: yearError } = await supabase
             .from('years')
             .select('name')

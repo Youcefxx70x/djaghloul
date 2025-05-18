@@ -10,10 +10,11 @@ type FooterProps = {
   disabled: boolean;
   onCheck: () => void;
   lessonId?: number;
-  hearts:number
+  hearts:number;
+  speak:(t:string)=>void
 };
 
-const Footer: React.FC<FooterProps> = ({ status, disabled, onCheck, lessonId ,hearts}) => {
+const Footer: React.FC<FooterProps> = ({ status, disabled, onCheck, lessonId ,hearts,speak}) => {
   const router = useRouter();
 
   // background color by status
