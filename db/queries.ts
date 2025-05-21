@@ -287,7 +287,7 @@ export const getTopTenUsers = async () => {
     .select('user_id, points, user_name, profiles(username, avatar_url)')
     .order('points', { ascending: false })
     .limit(5)
-
+  console.warn(topUsers)
   if (topError) {
     console.error('Error fetching top users:', topError)
     return []

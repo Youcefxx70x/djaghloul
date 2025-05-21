@@ -1,5 +1,6 @@
 
 import { ScrollView, View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from "expo-router";
 import { AntDesign, Feather } from "@expo/vector-icons";
 import HeaderBar from '@/components/HeaderBar';
@@ -24,8 +25,8 @@ import { getTopTenUsers } from '~/db/queries';
 import { MainContext } from '~/components/context/Context';
 import { useContext } from 'react';
 import LoadingLottie from '~/components/anim/LoadingLottie';
+import { Button } from '~/components/ui/button';
 
-const podiumBg = require('@/assets/images/ranking.jpg');
 
 
 const podiumData = [
@@ -44,26 +45,39 @@ const tableData = [
 ];
 
 export default function LeaderBoard() {
-    const {data,isLoading,refetch}=useContext(MainContext)
+    const { data, isLoading, refetch } = useContext(MainContext)
 
-    if(!data || isLoading){
-        return(<LoadingLottie/>)
+    if (!data || isLoading) {
+        return (<LoadingLottie />)
     }
 
-    if(data){
+    if (data) {
         console.log(data)
     }
 
+
+    if
+        (!data[6]) {
+        return (
+            <View className="flex-1 items-center justify-center">
+                <Text className="text-lg font-bold">No data available</Text>
+                <Button onPress={refetch}>Refresh</Button>
+            </View>
+        );
+    }
+
     const topUsers = data[6].topUsers
-    const top3=topUsers.slice(0,3)
+    const top3 = topUsers.length >= 3 ? topUsers.slice(0, 3) : topUsers
     console.warn(topUsers)
-    console.warn(typeof(topUsers))
+    console.warn(typeof (topUsers))
 
 
 
     return (
+
+
         <LinearGradient
-            colors={['white', "white", '#E2BA1D']} // from orange to light orange
+            colors={['gold', "#E2BA1D", 'purple']} // from orange to light orange
             start={{ x: 1, y: 0 }}
             end={{ x: 0, y: 1 }}
             style={{ flex: 1, paddingBottom: hp(5), }}
@@ -74,72 +88,99 @@ export default function LeaderBoard() {
 
                 <View style={styles.container}>
                     <LinearGradient
-                        colors={['gold', "#E2BA1D", 'purple']} // from orange to light orange
+                        colors={['gold', "purple", '#DB8BF8']} // from orange to light orange
                         start={{ x: 1, y: 0 }}
-                        end={{ x: 0, y: 0 }}
-                        style={{ marginBottom:hp(2),borderBottomLeftRadius:40,borderBottomRightRadius:40}} 
+                        end={{ x: 0, y: 1 }}
+                        style={{ marginBottom: hp(2), borderBottomLeftRadius: 60, borderBottomRightRadius: 60 }}
                     >
                         <View style={{
-                            paddingHorizontal: hp(2),
-                            paddingTop: hp(6),
-                            marginBottom: hp(2),
-                            borderRadius: 40,
-                            
+                            borderRadius: 60,
+
 
                         }}>
-                            <Text className='font-lalezar text-3xl text-center text-white'>LeaderBoard</Text>
 
-                            <ImageBackground source={podiumBg} style={styles.podiumContainer} imageStyle={styles.podiumBackgroundImage}>
-                                {top3.map((p:any,index:number) => (
-                                    <View
-                                        key={index}
-                                        style={[
-                                            styles.podiumStep,
-                                            {
-                                                backgroundColor: index === 0?"#40C9FF":index===1?"#FF4D4F":"#58CC02",
-                                                height: index === 0 ? hp(23) : index === 1 ? hp(17) : hp(11),
-                                            },
-                                        ]}
-                                    >
-                                        <Image source={{uri:p.profiles.avatar_url}} style={styles.avatar} />
-                                        <Text className='text-3xl text-white font-lalezar ' >{index+1}</Text>
-                                        
+                            <ImageBackground source={require('@/assets/images/leader.png')} style={styles.podiumContainer} imageStyle={styles.podiumBackgroundImage}>
+                                <SafeAreaView className='w-full' >
+                                    <View style={{
+                                        flexDirection: "row", alignItems: "center", justifyContent: "space-around", marginBottom: hp(2), shadowColor: '#000'
+                                        , 
+                                    }}>
+                                        <Image source={require('@/assets/images/tartib.png')} style={styles.dailyHeaderImage} >
+
+                                        </Image>
+                                        <View style={{ paddingHorizontal: hp(1), flexDirection: "column", alignItems: "flex-end", height: hp(15), width: wp(50), justifyContent: "center", }}>
+                                            <Text style={{ fontFamily: 'Lalezar_400Regular',
+                                                fontSize: 30,
+                                                color: '#FEC701',
+                                                // Text stroke is not natively supported in React Native,
+                                                // but you can simulate it by stacking Text components:
+                                                textShadowColor: '#000',
+                                                textShadowOffset: { width: 2, height: 2 },
+                                                textShadowRadius: 2, }}>لوحة المتصدرين</Text>
+                                            <Text style={{ fontFamily: 'Lalezar_400Regular', fontSize: 18, color: 'white',textShadowColor: '#000',
+                                                textShadowOffset: { width: 2, height: 2 },
+                                                textShadowRadius: 2, }}>جد ترتيبك بين المستخدمين</Text>
+                                        </View>
                                     </View>
-                                ))}
+                                    <View className='flex-row items-end justify-center w-full '>
+                                        {top3.map((p: any, index: number) => (
+
+                                            <View
+                                                key={index}
+                                                style={[
+                                                    styles.podiumStep,
+                                                    {
+                                                        backgroundColor: index === 0 ? "#40C9FF" : index === 1 ? "#FF4D4F" : "#58CC02",
+                                                        height: index === 0 ? hp(23) : index === 1 ? hp(17) : hp(11),
+                                                    },
+                                                ]}
+                                            >
+                                                <Image source={{ uri: p.profiles.avatar_url }} style={styles.avatar} />
+                                                <Text className='text-3xl text-white font-lalezar ' >{index + 1}</Text>
+
+                                            </View>
+                                        ))}
+                                    </View>
+                                </SafeAreaView>
+
+
                             </ImageBackground>
+
                         </View>
-                        </LinearGradient>
-                        <View style={styles.tableView}>
-                            <Table className='w-full'
-                            // style={styles.table}
-                            >
+                    </LinearGradient>
+                    <View style={styles.tableView}>
+                        <Table className='w-full'
+                        // style={styles.table}
+                        >
 
-                                <TableBody className=' w-full '>
-                                    {topUsers.map((row:any, i:number) => (
-                                        <TableRow key={i} className={cn('max-h-[15%] rounded-xl mb-3 ', i === 0 ? 'bg-[#40C9FF]' : i === 1 ? 'bg-[#FF4D4F]' : i === 2 ? 'bg-[#58CC02]' : 'bg-white border-black border-2')}
-                                        // style={[{ height: hp(7), borderRadius: 10, marginBottom: 4, // This is key!
-                                        // }, i == 0 ? { backgroundColor: "#40C9FF" } : i == 1 ? { backgroundColor: "#FF4D4F" } : i == 2 ? { backgroundColor: "#FFD318" } : { borderColor: "black", borderWidth: 2, backgroundColor: "white" }]}
-                                        >
-                                            <TableData className={cn(' max-w-[18%] text-center font-lalezar text-2xl ', i > 2 ? 'text-black' : 'text-white')}
-                                            >{tableData[i].medal}</TableData>
-                                            <TableData className={cn(' max-w-[56%] text-center font-lalezar overflow-hidden text-2xl', i > 2 ? 'text-black' : 'text-white')}
-                                            >{row.profiles.username?row.profiles.username:row.user_name}</TableData>
-                                            <TableData className={cn(' max-w-[26%] text-center font-lalezar text-2xl')}
-                                            >{row.points}</TableData>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
+                            <TableBody className=' w-full '>
+                                {topUsers.map((row: any, i: number) => (
+                                    <TableRow key={i} className={cn('min-h-[20%] rounded-xl mb-3 pt-2', i === 0 ? 'bg-[#40C9FF] border' : i === 1 ? 'bg-[#FF4D4F] border' : i === 2 ? 'bg-[#58CC02] border' : 'bg-white border-black border-2')}
+                                    // style={[{ height: hp(7), borderRadius: 10, marginBottom: 4, // This is key!
+                                    // }, i == 0 ? { backgroundColor: "#40C9FF" } : i == 1 ? { backgroundColor: "#FF4D4F" } : i == 2 ? { backgroundColor: "#FFD318" } : { borderColor: "black", borderWidth: 2, backgroundColor: "white" }]}
+                                    >
+                                        <TableData className={cn(' max-w-[18%] text-center font-lalezar text-2xl ', i > 2 ? 'text-black' : 'text-white')}
+                                        >{tableData[i].medal}</TableData>
+                                        <TableData className={cn(' max-w-[56%] text-center font-lalezar overflow-hidden text-2xl', i > 2 ? 'text-black' : 'text-white')}
+                                        >{row.profiles.username ? row.profiles.username : row.user_name}</TableData>
+                                        <TableData className={cn(' max-w-[26%] text-center font-lalezar text-2xl')}
+                                        >{row.points}</TableData>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
 
 
-                                <TableCaption style={{backgroundColor:"transparent", }} >
-                                    <Text style={styles.footerText}>This is a sample leaderboard</Text>
-                                </TableCaption>
+                            <TableCaption style={{ backgroundColor: "transparent", }} >
+                                <Text style={styles.footerText}>ترتيب المستخدمين</Text>
+                            </TableCaption>
 
-                            </Table>
-                        </View>
-                </View>
-            </View>
-        </LinearGradient>
+                        </Table>
+                    </View>
+                </View >
+            </View >
+        </LinearGradient >
+
+
     );
 }
 
@@ -159,19 +200,21 @@ const styles = StyleSheet.create({
     podiumBackgroundImage: {
 
         borderRadius: 20,
-        resizeMode: 'center',
-        width: '100%',
-        height: '70%',
+        resizeMode: 'cover',
+
+    },
+    dailyHeaderImage: {
+        resizeMode: 'contain', width: '35%', height: '80%', borderRadius: 100,
+        
     },
 
-
     podiumContainer: {
-        height: hp(28),
-        flexDirection: 'row',
+        height: hp(47),
         justifyContent: 'space-around',
         alignItems: 'flex-end',
-        marginBottom: hp(0.5),
         borderRadius: 20,
+        paddingTop: hp(2),
+
 
     },
     podiumStep: {
@@ -201,8 +244,8 @@ const styles = StyleSheet.create({
 
     footerText: {
         textAlign: 'center',
-        fontStyle: 'italic',
-        fontWeight: 'bold',
+        fontFamily: "Lalezar_400Regular",
+        fontSize: 20,
 
     },
 

@@ -98,7 +98,6 @@ async function seed() {
     });
 
     // c) DRAG_DROP_MULTIPLE challenge
-    // generate dropZones and matching underscores dynamically
     const dropZones = [{ position: 1 }];
     const underscorePlaceholder = '_'.repeat(dropZones.length);
 
@@ -113,9 +112,29 @@ async function seed() {
         correct:   [{ zone: 1, value: lesson.id + 1 }],
       },
     });
+
+    // d) DRAG_GAME challenge
+   // d) DRAG_GAME challenge
+await db.insert(schema.challenges).values({
+  lessonId: lesson.id,
+  type: "DRAG_GAME",
+  question: `Drag the shapes to complete the pattern for lesson ${lesson.id}`,
+  order: 4,
+  explanation: "You need 3 circles, 2 squares, and 1 triangle in the drop zone.", // Moved to top-level
+  challengeData: { // Removed explanation from here
+    requiredShapes: {
+      circle: 3,
+      square: 2,
+      triangle: 1,
+    },
+    initialShapes: {
+      circle: 1,
+    }
+  },
+});
   }
 
-  console.log("✅ Seed script complete — every lesson has SELECT, MATCH & DRAG_DROP_MULTIPLE with matching underscores!");
+  console.log("✅ Seed complete — every lesson has SELECT, MATCH, DRAG_DROP_MULTIPLE & DRAG_GAME!");
   process.exit(0);
 }
 

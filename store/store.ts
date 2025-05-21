@@ -55,3 +55,10 @@ export const useHeartsModal=create<ExitModalState>((set)=>({
     open:()=>set({isOpen:true}),
     close:()=>set({isOpen:false})
 }))
+
+
+export const usePractiseModal=create<ExitModalState>((set)=>({
+    isOpen:false,
+    open:()=>set({isOpen:true}),
+    close:()=>set({isOpen:false})
+}))

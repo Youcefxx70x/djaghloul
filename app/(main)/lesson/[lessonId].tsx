@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { StyleSheet, View, Text } from 'react-native';
 import MainContainer from '~/components/main/MainContainer';
 import { useLocalSearchParams } from 'expo-router';
@@ -7,6 +7,8 @@ import { getLesson, getUserProgress } from '~/db/queries';
 import LoadingLottie from '~/components/anim/LoadingLottie';
 import Quiz from '~/components/lesson/Quiz';
 import { MainContext } from '~/components/context/Context';
+import PractiseModal from '~/components/modals/PracticeModal';
+import { usePractiseModal } from '~/store/store';
 
 const LessonId = () => {
   const params = useLocalSearchParams();
@@ -15,7 +17,11 @@ const LessonId = () => {
     () => getLesson(Number(lessonId)),
     getUserProgress,
   ]);
-  const { setRefresh } = useContext(MainContext); // Move useContext here
+  const { setRefresh } = useContext(MainContext); 
+  const open = usePractiseModal((state) => state.open);
+    useEffect(() => {
+      open();
+    },[])
 
   if (!data || isLoading) {
     return <LoadingLottie />;
@@ -26,8 +32,11 @@ const LessonId = () => {
     (lesson.challenges.filter((challenge: any) => challenge.completed).length * 100) /
     lesson.challenges.length;
 
+  
+
   return (
     <MainContainer>
+      <PractiseModal />
       <Quiz
         initialLessonId={lesson.id}
         initialLessonChallenges={lesson.challenges}

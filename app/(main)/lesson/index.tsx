@@ -8,11 +8,52 @@ import Loading from '~/components/anim/Loading';
 import { StatusBar } from 'expo-status-bar';
 import LoadingLottie from '~/components/anim/LoadingLottie';
 import { MainContext } from '~/components/context/Context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-
+const COUNTER_KEY = 'daily_counter';
+const DATE_KEY = 'last_updated_date';
 const Index = () => {
   const { data, refetch, isLoading }:any = useGet([getLesson, getUserProgress]);
+ const { setCounter } = useContext(MainContext);
 
+  useEffect(() => {
+    const loadCounter = async () => {
+      const storedDate = await AsyncStorage.getItem(DATE_KEY);
+      const today = new Date().toDateString();
+
+      if (storedDate !== today) {
+        // New day → reset counter
+        await AsyncStorage.setItem(COUNTER_KEY, '0');
+        await AsyncStorage.setItem(DATE_KEY, today);
+        setCounter(0);
+      } else {
+        // Same day → restore counter
+        const storedCounter = await AsyncStorage.getItem(COUNTER_KEY);
+        if (storedCounter !== null) {
+          setCounter(Number(storedCounter));
+        }
+      }
+    };
+
+    loadCounter();
+  }, []);
+
+  // Time tracking
+  useEffect(() => {
+    const startTime = Date.now();
+
+    return () => {
+      const endTime = Date.now();
+      const elapsedMs = endTime - startTime;
+      const elapsedMinutes = Math.floor(elapsedMs / 60000);
+
+      setCounter((prev: number) => {
+        const newCounter = prev + elapsedMinutes;
+        AsyncStorage.setItem(COUNTER_KEY, newCounter.toString());
+        return newCounter;
+      });
+    };
+  }, []);
 
   if (!data || isLoading) {
     return (

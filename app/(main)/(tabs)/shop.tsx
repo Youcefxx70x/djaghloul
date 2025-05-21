@@ -14,6 +14,7 @@ import { getUserProgress } from '~/db/queries';
 import LoadingLottie from '~/components/anim/LoadingLottie';
 import { MainContext } from '~/components/context/Context';
 import Loading from '~/components/anim/Loading';
+import { useRouter } from 'expo-router';
 const shopItems = [
   { id: '1', title: 'املئ خزلن قلوبك', subtitle: 'املئ خزان قلوبك واحصل على فرصة لعب ممتعة', icon: require('@/assets/images/heart.png') },
   { id: '2', title: 'احصل على المزيد من النقاط', subtitle: 'احصل على المزيد من النقاط وذلك بلعب المزيد', icon: require('@/assets/icons/flash.png') },
@@ -24,11 +25,12 @@ export default function ShopScreen() {
      const {data,isLoading,refetch,setRefresh}=useContext(MainContext)
  
     const [userProgress]=data
+    const router = useRouter()
 
   return (
     
     <LinearGradient
-      colors={['grey', 'purple',"gold", 'purple']} 
+      colors={['white', 'white','purple']} 
       start={{ x: 1, y: 0 }}
       end={{ x: 0, y: 1 }}
       style={{ flex: 1, marginBottom: hp(2)}}
@@ -50,33 +52,27 @@ export default function ShopScreen() {
             </View>
           </View>
           <LinearGradient
-            colors={['black', 'purple']} // from orange to light orange
+            colors={['white', '#FF00A1','#A7006A']} // from orange to light orange
             start={{ x: 1, y: 1 }}
             end={{ x: 1, y: 0 }}
             style={{ borderRadius: 20 }}
           >
-            <View style={{ height: hp(14), borderRadius: 19, justifyContent: "space-around", flexDirection: "column", }}>
-              <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: wp(4) }}>
-                <Text style={{ textAlign: "right", fontFamily: 'Lalezar_400Regular', fontSize: 19, color: 'orange' }}>200/75</Text>
-                <Text style={{ textAlign: "left", fontFamily: 'Lalezar_400Regular', fontSize: 22, color: 'white' }}>احصل على 200 نقطة </Text>
-              </View>
-              <View style={{ alignItems: "center" }}>
-                <Progress.Bar
-                  progress={0.3}
-                  width={wp(80)}
-                  color="#FF8C00"
-                  unfilledColor="#eee"
-                  height={hp(3)}
-                  borderRadius={6}
-                  style={{ shadowColor: 'black', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.2, shadowRadius: 1.41, elevation: 2 }}
-                />
-              </View>
-
-            </View>
+            <View className="items-center p-5  rounded-lg mt-2 mb-2">
+            
+                    <View className='flex-row items-center justify-between w-full'>
+                      <Image source={require('@/assets/icons/flash.png')} style={{width: wp(13), height: hp(6) }} />
+                      <Text className="font-lalezar text-2xl text-white text-center">مالانهاية من القلوب</Text>
+            
+            
+                    </View>
+                    <Button variant="secondary"  onPress={() => { console.log("HELLO");router.push("/profile/ttest")}} className='h-[hp(5)] w-[100%] mt-2 '>
+                      <Text className='text-2xl font-lalezar text-white tracking-widest mt-3' >تطوير الحساب</Text>
+                    </Button>
+                  </View>
           </LinearGradient>
         </LinearGradient>
 
-              <View className=" w-full px-10 mt-10">
+              <View className=" w-full px-5 mt-10">
               {userProgress&&<Items hearts={userProgress.hearts} points={userProgress.points} setRefresh={setRefresh} />}
               {isLoading&&<Loading/>}
               </View>
@@ -101,6 +97,7 @@ const styles = StyleSheet.create({
   list: { paddingHorizontal: wp(4), paddingTop: hp(2) },
 
   // Shop styles
+
   card: {
     flexDirection: 'column',
     backgroundColor: '#fff',

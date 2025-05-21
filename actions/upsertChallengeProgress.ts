@@ -63,3 +63,22 @@ export const upsertChallengeProgress=async(challengeId:number,refetch:()=>void,i
 
 
 }
+
+export const upserPoints=async(value:number)=>{
+  const { data: { user }, error: userError }=await supabase.auth.getUser()
+        if (userError || !user) {
+            Alert.alert('Error', 'Unauthorized user');
+            return;
+          }
+    
+          const userId = user.id;
+
+          const currentUserProgress=await getUserProgress()
+          if (!currentUserProgress){
+            throw new Error("progress not found")
+          }
+
+        await supabase.from("user_progress").update([{points:currentUserProgress.points+value}]).eq("user_id",userId)
+
+
+}

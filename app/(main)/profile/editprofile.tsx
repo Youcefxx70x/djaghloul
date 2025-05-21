@@ -28,13 +28,11 @@ export default function EditProfileScreen() {
   const [pending,setPending]=useState(false)
 
 
-  // Fetch user and their current profile data
   useEffect(() => {
     
     fetchAvatars();
   }, []);
 
-  // Fetch avatars from Supabase Storage
   const fetchAvatars = async () => {
     const { data, error } = await supabase
         .storage
