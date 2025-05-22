@@ -21,14 +21,14 @@ const CLAIM_KEY_30 = 'daily30min_claim_date';
 
 const dailyChallenges = [
     { id: '2', title: 'اقضِ 10 دقائق في التعلم', icon: require('@/assets/images/treasure chest.png') },
-        { id: '4', title: 'اقضِ 30 دقيقة في التعلم', icon: require('@/assets/images/treasure chest.png') },
+    { id: '4', title: 'اقضِ 30 دقيقة في التعلم', icon: require('@/assets/images/treasure chest.png') },
 
     { id: '3', title: 'أكمل 3 دروس مثالية', icon: require('@/assets/images/treasure chest.png') },
 
 ];
 
 export default function DailyChallengesScreen() {
-    const { counter } = useContext(MainContext);
+    const { counter,refetch } = useContext(MainContext);
 
     const [claimed10, setClaimed10] = useState(false);
     const [claimed30, setClaimed30] = useState(false);
@@ -67,6 +67,7 @@ export default function DailyChallengesScreen() {
             console.error(e);
             Alert.alert('خطأ', 'حدث خطأ أثناء إضافة النقاط.');
         } finally {
+            await refetch();
             setPending(false);
         }
     };
@@ -79,8 +80,14 @@ export default function DailyChallengesScreen() {
             return (
                 <View style={styles.challengeCard}>
                     <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-                        <Text style={styles.challengeTitle}>{minutes} / 10 دقائق</Text>
-
+                        <Text
+                            style={[
+                                styles.challengeTitle,
+                                minutes > 10 && { color: '#58CC02' }
+                            ]}
+                        >
+                            {minutes > 10 ? "مكتمل" : `${minutes}/ 10 دقائق`}
+                        </Text>
                         <Text style={styles.challengeTitle}>{item.title}</Text>
 
 
@@ -90,8 +97,7 @@ export default function DailyChallengesScreen() {
                         <Progress.Bar
                             progress={progress}
                             width={wp(70)}
-                            color="#58CC02"
-                            unfilledColor="#eee"
+                            color={minutes < 10 ? "#FFD700" : "#58CC02"} unfilledColor="#eee"
                             height={hp(2)}
                             borderRadius={6}
                             borderWidth={0}
@@ -117,7 +123,14 @@ export default function DailyChallengesScreen() {
             return (
                 <View style={styles.challengeCard}>
                     <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-                        <Text style={styles.challengeTitle}>{minutes} / 30 دقائق</Text>
+                        <Text
+                            style={[
+                                styles.challengeTitle,
+                                minutes > 30 && { color: '#58CC02' }
+                            ]}
+                        >
+                            {minutes > 30 ? "مكتمل" : `${minutes}/ 30 دقائق`}
+                        </Text>
 
                         <Text style={styles.challengeTitle}>{item.title}</Text>
                     </View>
@@ -126,7 +139,7 @@ export default function DailyChallengesScreen() {
                         <Progress.Bar
                             progress={progress}
                             width={wp(70)}
-                            color="#FFD700"
+                            color={minutes < 30 ? "#FFD700" : "#58CC02"}
                             unfilledColor="#eee"
                             height={hp(2)}
                             borderRadius={6}

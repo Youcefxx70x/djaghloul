@@ -15,10 +15,7 @@ import LoadingLottie from '~/components/anim/LoadingLottie';
 import { MainContext } from '~/components/context/Context';
 import Loading from '~/components/anim/Loading';
 import { useRouter } from 'expo-router';
-const shopItems = [
-  { id: '1', title: 'املئ خزلن قلوبك', subtitle: 'املئ خزان قلوبك واحصل على فرصة لعب ممتعة', icon: require('@/assets/images/heart.png') },
-  { id: '2', title: 'احصل على المزيد من النقاط', subtitle: 'احصل على المزيد من النقاط وذلك بلعب المزيد', icon: require('@/assets/icons/flash.png') },
-];
+
 
 export default function ShopScreen() {
   

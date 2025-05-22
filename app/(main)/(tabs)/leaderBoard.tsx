@@ -77,9 +77,9 @@ export default function LeaderBoard() {
 
 
         <LinearGradient
-            colors={['gold', "#E2BA1D", 'purple']} // from orange to light orange
+            colors={['white', "white","white", '#FEC701']} // from orange to light orange
             start={{ x: 1, y: 0 }}
-            end={{ x: 0, y: 1 }}
+            end={{ x: 1, y: 1 }}
             style={{ flex: 1, paddingBottom: hp(5), }}
         >
             <View>
@@ -155,7 +155,7 @@ export default function LeaderBoard() {
 
                             <TableBody className=' w-full '>
                                 {topUsers.map((row: any, i: number) => (
-                                    <TableRow key={i} className={cn('min-h-[20%] rounded-xl mb-3 pt-2', i === 0 ? 'bg-[#40C9FF] border' : i === 1 ? 'bg-[#FF4D4F] border' : i === 2 ? 'bg-[#58CC02] border' : 'bg-white border-black border-2')}
+                                    <TableRow key={i} className={cn('min-h-[20%] max-h-[20%] rounded-xl mb-3 pt-2', i === 0 ? 'bg-[#40C9FF] border' : i === 1 ? 'bg-[#FF4D4F] border' : i === 2 ? 'bg-[#58CC02] border' : 'bg-white border-black border-2')}
                                     // style={[{ height: hp(7), borderRadius: 10, marginBottom: 4, // This is key!
                                     // }, i == 0 ? { backgroundColor: "#40C9FF" } : i == 1 ? { backgroundColor: "#FF4D4F" } : i == 2 ? { backgroundColor: "#FFD318" } : { borderColor: "black", borderWidth: 2, backgroundColor: "white" }]}
                                     >
@@ -163,8 +163,19 @@ export default function LeaderBoard() {
                                         >{tableData[i].medal}</TableData>
                                         <TableData className={cn(' max-w-[56%] text-center font-lalezar overflow-hidden text-2xl', i > 2 ? 'text-black' : 'text-white')}
                                         >{row.profiles.username ? row.profiles.username : row.user_name}</TableData>
-                                        <TableData className={cn(' max-w-[26%] text-center font-lalezar text-2xl')}
-                                        >{row.points}</TableData>
+                                        <TableData
+                                            className={cn('max-w-[26%] text-center font-lalezar text-2xl text-[#FEC701] ')}
+                                        >
+                                            <Text
+                                                style={{
+                                                    textShadowColor: '#000',
+                                                    textShadowOffset: { width: 1, height: 1 },
+                                                    textShadowRadius: 1,
+                                                }}
+                                            >
+                                                {row.points}
+                                            </Text>
+                                        </TableData>
                                     </TableRow>
                                 ))}
                             </TableBody>
@@ -246,6 +257,7 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontFamily: "Lalezar_400Regular",
         fontSize: 20,
+        color: 'black',
 
     },
 

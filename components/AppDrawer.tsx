@@ -12,7 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 const MENU_ITEMS = [
   { key: 'edit', label: 'Edit Profile', icon: <Feather name="edit" size={20} />, route: '/profile/editprofile' },
-  { key: 'lessons', label: 'Lessons', icon: <MaterialIcons name="menu-book" size={20} />, route: '/lessons' },
+  { key: 'lessons', label: 'Lessons', icon: <MaterialIcons name="menu-book" size={20} />, route: '/learn' },
   { key: 'challenges', label: 'Challenges', icon: <Feather name="award" size={20} />, route: '/challenges' },
   { key: 'medals', label: 'Medals', icon: <Feather name="award" size={20} />, route: '/medals' }
 ];

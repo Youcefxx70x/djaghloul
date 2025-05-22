@@ -10,6 +10,7 @@ import {
   Image,
   ImageSourcePropType,
 } from 'react-native';
+import { hp } from '~/helpers/common';
 
 // Shape assets
 const SHAPE_ICONS: Record<string, ImageSourcePropType> = {
@@ -39,8 +40,8 @@ type PlacedShape = {
   isInitial?: boolean;
 };
 
-const SHAPE_SIZE = 80;
-const DROP_ZONE_SHAPE_SIZE = 90;
+const SHAPE_SIZE = hp(10);
+const DROP_ZONE_SHAPE_SIZE = hp(10.5);
 const MAX_USER_SHAPES = 8;
 
 
@@ -126,8 +127,8 @@ const handleDrop = (type: string) => {
         const inZone = dropZoneLayout &&
           pageX >= dropZoneLayout.x &&
           pageX <= dropZoneLayout.x + dropZoneLayout.width &&
-          pageY >= dropZoneLayout.y &&
-          pageY <= dropZoneLayout.y + dropZoneLayout.height;
+          pageY >= dropZoneLayout.y+hp(15) &&
+          pageY <= dropZoneLayout.y + dropZoneLayout.height+hp(18);
 
         if (inZone) handleDrop(type);
         Animated.spring(pan, { toValue: { x: 0, y: 0 }, useNativeDriver: false }).start();
@@ -209,7 +210,7 @@ const handleDrop = (type: string) => {
 
 // Styles remain the same as previous version
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F0F4F3', padding: 16 },
+  container: { flex: 1, justifyContent: 'space-around'},
   questionText: {
     fontSize: 24,
     fontWeight: '700',
@@ -219,14 +220,17 @@ const styles = StyleSheet.create({
   },
   countText: { textAlign: 'center', marginBottom: 12, fontSize: 16, color: '#555' },
   dropZone: {
-    flex: 1,
-    minHeight: 100,
-    backgroundColor: '#FFFFFF',
+    alignSelf: 'center',
+    height:'47%',
+    width: '90%',
+    backgroundColor: '#F0F4F3',
     borderRadius: 16,
-    borderWidth: 2,
+    borderWidth: 3,
     borderColor: '#E5E5E5',
     padding: 10,
     marginVertical: 10,
+    
+    
   },
   placedShapesContainer: {
     flexDirection: 'row',
@@ -238,6 +242,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     paddingVertical: 20,
+    borderRadius: 16,
+    backgroundColor: '#E2FFCD',
+    borderWidth: 3,
+    borderColor: 'green',
   },
   draggableShape: {
     width: SHAPE_SIZE,
