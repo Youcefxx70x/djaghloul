@@ -1,7 +1,5 @@
-
 import {
   KeyboardAvoidingView,
-  ScrollView,
   Platform,
   SafeAreaView,
   StyleSheet,
@@ -12,7 +10,7 @@ import {
   StatusBar,
   Alert,
 } from 'react-native';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { AntDesign } from '@expo/vector-icons';
 import Fontisto from '@expo/vector-icons/Fontisto';
 import { hp, wp } from '~/helpers/common';
@@ -22,6 +20,14 @@ import LottieView from 'lottie-react-native';
 import { supabase } from '~/lib/supabase';
 import { router } from 'expo-router';
 import { Session } from '@supabase/supabase-js';
+import React from 'react';
+import { useForm, Controller } from 'react-hook-form';
+
+type FormData = {
+  email: string;
+  password: string;
+  passwordConf: string;
+};
 
 const Step1 = ({
   setStep,
@@ -30,50 +36,62 @@ const Step1 = ({
   setStep: (step: number) => void;
   session?: Session;
 }) => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [passwordConf, setPasswordConf] = useState('');
-  const [loading, setLoading] = useState(false);
+  const {
+    control,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm<FormData>({
+    defaultValues: {
+      email: '',
+      password: '',
+      passwordConf: '',
+    },
+    mode: 'onChange',
+  });
 
-  const [emailFocused, setEmailFocused] = useState(false);
-  const [passwordFocused, setPasswordFocused] = useState(false);
-  const [passwordConfFocused, setPasswordConfFocused] = useState(false);
+  const password = watch('password');
 
   useEffect(() => {
     if (session) setStep(1);
   }, [session]);
 
-   async function signUpWithEmail() {
-        setLoading(true)
-        if (!email || !password || !passwordConf) {
-            Alert.alert("please enter your infos")
-        } else if (password !== passwordConf) {
-            Alert.alert("passwords dont match")
+  const onSubmit = async (data: FormData) => {
+    try {
+      const { data: { session }, error } = await supabase.auth.signUp({
+        email: data.email,
+        password: data.password,
+      });
 
-        } else {
-
-            const {
-                data: { session },
-                error,
-            } = await supabase.auth.signUp({
-                email: email,
-                password: password,
-            })
-
-            if (error) { Alert.alert(error.message) }
-            else if (!session) Alert.alert('Please check your inbox for email verification!')
-            else { setStep(1) }
-
-        }
-
-        setLoading(false)
+      if (error) {
+        Alert.alert('Error', error.message);
+      } else if (!session) {
+        Alert.alert('Success', 'Please check your inbox for email verification!');
+      } else {
+        setStep(1);
+      }
+    } catch (error) {
+      Alert.alert('Error', 'An unexpected error occurred');
     }
+  };
+
+  const renderErrorMessage = (message?: string) => {
+    if (!message) return null;
+    return (
+      <Text style={styles.errorText}>
+        {message.includes('required') && '⚠️ '}
+        {message.includes('email') && '✅ '}
+        {message.includes('match') && '🔒 '}
+        {message.includes('minimum') && '✋ '}
+        {message}
+      </Text>
+    );
+  };
 
   return (
     <>
       <StatusBar barStyle="dark-content" translucent={false} />
       <SafeAreaView style={styles.container}>
-        {/* 1️⃣ Fixed Header */}
         <HeaderBar
           first={
             <TouchableOpacity onPress={() => router.back()}>
@@ -82,18 +100,12 @@ const Step1 = ({
           }
         />
 
-        {/* 2️⃣ Form wrapped in KV + ScrollView */}
         <KeyboardAvoidingView
-          style={styles.flex}
+          style={styles.keyboardAvoidingView}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          // bump this up if your HeaderBar is taller
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : hp(8)}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
         >
-          <ScrollView
-            contentContainerStyle={styles.scrollContent}
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="interactive"
-          >
+          <View style={styles.content}>
             <Text style={styles.title}>Create a new Account</Text>
 
             <LottieView
@@ -103,98 +115,127 @@ const Step1 = ({
               style={styles.lottie}
             />
 
-            {/* Email */}
-            <Text style={styles.label}>Enter your Email address</Text>
-            <View
-              style={[
-                styles.inputContainer,
-                {
-                  borderColor: emailFocused ? '#007AFF' : '#ccc',
-                  borderWidth: emailFocused ? 3 : 1,
-                },
-              ]}
-            >
-              <Fontisto name="email" size={24} style={{ paddingRight: wp(2) }} />
-              <TextInput
-                style={styles.input}
-                placeholder="Email"
-                value={email}
-                onChangeText={setEmail}
-                onFocus={() => setEmailFocused(true)}
-                onBlur={() => setEmailFocused(false)}
-                keyboardType="email-address"
-                textContentType="emailAddress"
-                returnKeyType="next"
+            <View style={styles.formContainer}>
+              <Text style={styles.label}>Enter your Email address</Text>
+              <Controller
+                control={control}
+                name="email"
+                rules={{
+                  required: 'Email is required',
+                  pattern: {
+                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                    message: 'Email is not valid',
+                  },
+                }}
+                render={({ field: { onChange, value, onBlur } }) => (
+                  <View
+                    style={[
+                      styles.inputContainer,
+                      errors.email && styles.inputError,
+                    ]}
+                  >
+                    <Fontisto
+                      name="email"
+                      size={24}
+                      style={{ paddingRight: wp(2) }}
+                    />
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Email"
+                      value={value}
+                      onChangeText={onChange}
+                      onBlur={onBlur}
+                      keyboardType="email-address"
+                      textContentType="emailAddress"
+                      returnKeyType="next"
+                    />
+                  </View>
+                )}
               />
-            </View>
+              {renderErrorMessage(errors.email?.message)}
 
-            {/* Password */}
-            <Text style={styles.label}>Enter your Password</Text>
-            <View
-              style={[
-                styles.inputContainer,
-                {
-                  borderColor: passwordFocused ? '#007AFF' : '#ccc',
-                  borderWidth: passwordFocused ? 3 : 1,
-                },
-              ]}
-            >
-              <Fontisto
-                name="locked"
-                size={24}
-                style={{ paddingRight: wp(2) }}
+              <Text style={styles.label}>Enter your Password</Text>
+              <Controller
+                control={control}
+                name="password"
+                rules={{
+                  required: 'Password is required',
+                  minLength: {
+                    value: 6,
+                    message: 'Password too short (minimum 6 characters)',
+                  },
+                }}
+                render={({ field: { onChange, value, onBlur } }) => (
+                  <View
+                    style={[
+                      styles.inputContainer,
+                      errors.password && styles.inputError,
+                    ]}
+                  >
+                    <Fontisto
+                      name="locked"
+                      size={24}
+                      style={{ paddingRight: wp(2) }}
+                    />
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Password"
+                      value={value}
+                      onChangeText={onChange}
+                      onBlur={onBlur}
+                      secureTextEntry
+                      textContentType="password"
+                      returnKeyType="next"
+                    />
+                  </View>
+                )}
               />
-              <TextInput
-                style={styles.input}
-                placeholder="Password"
-                value={password}
-                onChangeText={setPassword}
-                onFocus={() => setPasswordFocused(true)}
-                onBlur={() => setPasswordFocused(false)}
-                secureTextEntry
-                textContentType="password"
-                returnKeyType="next"
-              />
-            </View>
+              {renderErrorMessage(errors.password?.message)}
 
-            {/* Confirm Password */}
-            <Text style={styles.label}>Confirm your Password</Text>
-            <View
-              style={[
-                styles.inputContainer,
-                {
-                  borderColor: passwordConfFocused ? '#007AFF' : '#ccc',
-                  borderWidth: passwordConfFocused ? 3 : 1,
-                },
-              ]}
-            >
-              <Fontisto
-                name="locked"
-                size={24}
-                style={{ paddingRight: wp(2) }}
+              <Text style={styles.label}>Confirm your Password</Text>
+              <Controller
+                control={control}
+                name="passwordConf"
+                rules={{
+                  required: 'Password confirmation is required',
+                  validate: value =>
+                    value === password || "Passwords don't match",
+                }}
+                render={({ field: { onChange, value, onBlur } }) => (
+                  <View
+                    style={[
+                      styles.inputContainer,
+                      errors.passwordConf && styles.inputError,
+                    ]}
+                  >
+                    <Fontisto
+                      name="locked"
+                      size={24}
+                      style={{ paddingRight: wp(2) }}
+                    />
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Confirm password"
+                      value={value}
+                      onChangeText={onChange}
+                      onBlur={onBlur}
+                      secureTextEntry
+                      returnKeyType="done"
+                    />
+                  </View>
+                )}
               />
-              <TextInput
-                style={styles.input}
-                placeholder="Confirm password"
-                value={passwordConf}
-                onChangeText={setPasswordConf}
-                onFocus={() => setPasswordConfFocused(true)}
-                onBlur={() => setPasswordConfFocused(false)}
-                secureTextEntry
-                returnKeyType="done"
-                onSubmitEditing={signUpWithEmail}
-              />
-            </View>
+              {renderErrorMessage(errors.passwordConf?.message)}
 
-            <Button
-              style={styles.registerButton}
-              variant="primary"
-              onPress={signUpWithEmail}
-              disabled={loading}
-            >
-              <Text className="font-lalezar text-2xl">Register</Text>
-            </Button>
-          </ScrollView>
+              <Button
+                style={styles.registerButton}
+                variant="primary"
+                onPress={handleSubmit(onSubmit)}
+              >
+                <Text className="font-lalezar text-2xl">Register</Text>
+              </Button>
+            </View>
+          </View>
         </KeyboardAvoidingView>
       </SafeAreaView>
     </>
@@ -202,16 +243,24 @@ const Step1 = ({
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: 'white' },
-  flex: { flex: 1 },
-  scrollContent: {
-    flexGrow: 1,
+  container: {
+    flex: 1,
+    backgroundColor: 'white',
+  },
+  keyboardAvoidingView: {
+    flex: 1,
+  },
+  content: {
+    flex: 1,
     paddingHorizontal: wp(5),
-    paddingBottom: hp(10),
+  },
+  formContainer: {
+    flex: 1,
+    justifyContent: 'center',
   },
   lottie: {
-    width: 200,
-    height: 200,
+    width: wp(50),
+    height: wp(50),
     alignSelf: 'center',
     marginBottom: hp(2),
   },
@@ -236,11 +285,23 @@ const styles = StyleSheet.create({
     paddingHorizontal: wp(3),
     paddingVertical: wp(2),
     alignItems: 'center',
-    marginVertical: 10,
+    marginBottom: hp(0.5),
+    borderWidth: 1,
+    borderColor: '#ccc',
+  },
+  inputError: {
+    borderColor: '#ff4444',
+    borderWidth: 2,
+  },
+  errorText: {
+    color: '#ff4444',
+    fontSize: hp(1.6),
+    marginLeft: wp(2),
+    marginBottom: hp(2),
   },
   input: {
     flex: 1,
-    height: hp(7),
+    height: hp(6),
     borderRadius: 8,
     paddingHorizontal: wp(3),
     backgroundColor: 'white',
@@ -251,7 +312,7 @@ const styles = StyleSheet.create({
     height: hp(7),
     width: wp(70),
     paddingTop: hp(1.5),
-    borderRadius: 20,
+    borderRadius: 10,
     borderWidth: 1,
     marginTop: hp(2),
   },

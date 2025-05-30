@@ -51,7 +51,7 @@ const Learn = () => {
 
   return (
     <MainContainer>
-      <LearnHeaderBar userProgress={userProgress} setShowDrawer={setShowDrawer}/>
+      <LearnHeaderBar userProgress={userProgress} setShowDrawer={setShowDrawer} refetch={refetch}/>
       <CoursesDrawer showDrawer={showDrawer} setShowDrawer={setShowDrawer} courses={courses} refetch={refetch} userProgress={userProgress} />
       <CourseHeader title={userProgress?.active_course.title} />
       <View className="flex-1 ">

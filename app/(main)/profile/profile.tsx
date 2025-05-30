@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { View, Text, StyleSheet, Image, TouchableOpacity, ScrollView, StatusBar } from "react-native";
+import { View, Text, StyleSheet, Image, TouchableOpacity, ScrollView, StatusBar, ActivityIndicator } from "react-native";
 import { AntDesign, Feather, MaterialIcons } from "@expo/vector-icons";
 import { Button } from "~/components/ui/button";
 import { wp, hp } from "@/helpers/common";
@@ -21,60 +21,36 @@ import { MainContext } from "~/components/context/Context";
 
 const ProfileScreen: React.FC = () => {
   const router = useRouter();
-  const {  loading,profile } = useContext(AuthContext)
-  const {data,isLoading,refetch}=useContext(MainContext)
+  const { loading, profile, refetch: profile_refetch } = useContext(AuthContext);
+  const { data, isLoading, refetch } = useContext(MainContext);
   const [showDrawer, setShowDrawer] = useState(false);
-
   const [year, setYear] = useState<string | null>(null);
- 
 
-  // Fetch profile, year, and stats in one function
-
-
-
-  if(loading || isLoading){
-    return(<LoadingLottie/>)
-  }
-  const userProgress=data[0]
-  const stats=data[7]
-  const selectedYear=profile?.selected_year
-  const username=profile?.username
-  const avatarUrl=profile?.avatar_url
-
-  console.log(selectedYear)
-  console.log(year)
-
-
-  
-
-  
-
-   useEffect(()=>{
-      const fetch=async()=>{
-        if (profile?.selected_year) {
-          const { data: yearData, error: yearError } = await supabase
-            .from('years')
-            .select('name')
-            .eq('id', profile.selected_year)
-            .single();
-          if (yearError) console.error('Error fetching year name:', yearError);
-          else setYear(yearData.name);
+  useEffect(() => {
+    const fetch = async () => {
+      if (profile?.selected_year) {
+        const { data: yearData, error: yearError } = await supabase
+          .from('years')
+          .select('name')
+          .eq('id', profile.selected_year)
+          .single();
+        if (yearError) console.error('Error fetching year name:', yearError);
+        else {
+          setYear(yearData.name);
         }
-
       }
+    };
+    fetch();
+  }, [profile]);
 
-      fetch()
-      
+  if (!profile || !data || isLoading) {
+    return <LoadingLottie />;
+  }
 
-
-   },[profile]) 
-
-
-  
-
-
-
-
+  const userProgress = data[0];
+  const stats = data[7];
+  const username = profile?.username;
+  const avatarUrl = profile?.avatar_url;
 
   return (
     <>
@@ -104,7 +80,9 @@ const ProfileScreen: React.FC = () => {
             <Feather name="edit" size={16} color="#fff" />
           </TouchableOpacity>
           <Text style={styles.name}>{username ?? ".."}</Text>
+          
           <Text style={styles.yearstyle}>{year ?? ".."}</Text>
+        
           <View style={styles.actionButtons}>
             <Button variant="primaryOutline" size="2xl" onPress={() => router.push("/profile/editprofile")} style={{ width: wp(35), height: hp(5) }}>
               EDIT PROFILE
@@ -118,7 +96,7 @@ const ProfileScreen: React.FC = () => {
             <Text style={styles.statisticsTitle}>YOUR STATISTICS</Text>
             <MaterialIcons name="bar-chart" size={22} color="#007bff" />
           </View>
-          <View style={styles.statsGrid}><View style={styles.statsGrid}>
+          <View style={styles.statsGrid}>
             {/* Stat 1 */}
             <View style={styles.statItem}>
               <Image
@@ -166,16 +144,8 @@ const ProfileScreen: React.FC = () => {
                 <Text style={styles.statLabel}>Lifetime</Text>
               </View>
             </View>
-
-            {/* Stat 5 */}
-            
-
-            
           </View>
-            <View style={styles.contactbutton}>
-
-            </View>
-
+          <View style={styles.contactbutton}>
           </View>
         </View>
       </MainContainer>
@@ -316,6 +286,12 @@ const styles = StyleSheet.create({
     marginBottom: hp(2),
     alignItems: "center",
     justifyContent: "center",
+  },
+  yearLoadingContainer: {
+    marginTop: hp(1),
+    height: hp(3),
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

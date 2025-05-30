@@ -1,46 +1,47 @@
 import { Check } from 'lucide-react-native';
 import React from 'react';
-import { TouchableOpacity, ImageBackground, Text, View,StyleSheet } from 'react-native';
+import { TouchableOpacity, ImageBackground, Text, View, StyleSheet } from 'react-native';
 import { userProgress } from '~/db/schema';
+import { hp, wp } from '~/helpers/common';
 import { cn } from '~/lib/utils';
-
 
 type Props = {
   item: {
     id: number;
     title: string;
     image_src: string;
-    
   };
   Press: (id: number) => void;
-  activeCourseId:typeof userProgress.$inferSelect.activeCourseId ;
-  disabled:boolean;
-  hor:boolean
+  activeCourseId: typeof userProgress.$inferSelect.activeCourseId;
+  disabled: boolean;
+  hor: boolean;
 };
 
-const List = ({ item, Press,activeCourseId,disabled ,hor}: Props) => {
-  const active=item.id === activeCourseId
-  console.log(item.id,activeCourseId)
+const List = ({ item, Press, activeCourseId, disabled, hor }: Props) => {
+  const active = item.id === activeCourseId;
+
   return (
     <TouchableOpacity
-    style={[
-      styles.base,
-      disabled && styles.disabled,
-      hor ? styles.horizontal : styles.vertical
-    ]}      onPress={() => Press(Number(item.id))}
+      style={[
+        styles.base,
+        disabled && styles.disabled,
+        hor ? styles.horizontal : styles.vertical
+      ]}
+      onPress={() => Press(Number(item.id))}
     >
-        {
-                active&&(<View className="rounded-md bg-green-600 flex items-center justify-center p-1.5">
-                    <Check className="text-white stroke-[4] h-4 w-4"/>
-                </View>)
-            }
       <ImageBackground
         source={getImage(item.image_src)}
         resizeMode="cover"
         className="flex-1 justify-end"
       >
-        <View className="bg-slate-200 bg-opacity-80 py-2">
-          <Text className="text-orange-500 text-center text-2xl font-lalezar uppercase">
+        <View style={[
+          styles.textContainer,
+          active && styles.activeTextContainer
+        ]}>
+          <Text style={[
+            styles.text,
+            active && styles.activeText
+          ]}>
             {item.title}
           </Text>
         </View>
@@ -62,11 +63,12 @@ const getImage = (iconName: string) => {
       return require('~/assets/imgs/books/math.jpg'); // Fallback
   }
 };
+
 const styles = StyleSheet.create({
   base: {
-    borderRadius: 16, // rounded-xl ≈ 1rem = 16px
+    borderRadius: 16,
     overflow: 'hidden',
-    shadowColor: 'black',  
+    shadowColor: 'black',
     shadowOffset: {
       width: 0,
       height: 2,
@@ -81,12 +83,29 @@ const styles = StyleSheet.create({
   },
   vertical: {
     width: '100%',
-    height: 259, // h-64 ≈ 64 * 4
-    marginVertical: 16, // my-4 ≈ 1rem = 16px
+    height: 259,
+    marginVertical: 16,
   },
   horizontal: {
-    width: 128,  // w-32 = 32 * 4
-    height: 224, // h-56 = 56 * 4
+    width: wp(40),
+    height: hp(30),
   },
+  textContainer: {
+    backgroundColor: 'rgba(226, 232, 240, 0.8)',
+    paddingVertical: 8,
+  },
+  activeTextContainer: {
+    backgroundColor: 'rgba(34, 197, 94, 0.9)', // Green background when active
+  },
+  text: {
+    color: '#EA580C',
+    textAlign: 'center',
+    fontSize: 24,
+    fontFamily: 'Lalezar_400Regular',
+    textTransform: 'uppercase',
+  },
+  activeText: {
+    color: '#FFFFFF', // White text when active
+  }
 });
 

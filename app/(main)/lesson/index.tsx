@@ -12,9 +12,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const COUNTER_KEY = 'daily_counter';
 const DATE_KEY = 'last_updated_date';
+
 const Index = () => {
-  const { data, refetch, isLoading }:any = useGet([getLesson, getUserProgress]);
- const { setCounter } = useContext(MainContext);
+  const { data,  isLoading }:any = useGet([getLesson, getUserProgress]);
+  const { setCounter, updateQuestCounter,refetch,setRefresh } = useContext(MainContext);
 
   useEffect(() => {
     const loadCounter = async () => {
@@ -47,24 +48,26 @@ const Index = () => {
       const elapsedMs = endTime - startTime;
       const elapsedMinutes = Math.floor(elapsedMs / 60000);
 
+      // Update both counters
       setCounter((prev: number) => {
         const newCounter = prev + elapsedMinutes;
         AsyncStorage.setItem(COUNTER_KEY, newCounter.toString());
         return newCounter;
       });
+
+      // Update quest counter
+      if (elapsedMinutes > 0) {
+        updateQuestCounter(elapsedMinutes);
+      }
     };
   }, []);
 
   if (!data || isLoading) {
-    return (
-     <LoadingLottie/>
-    );
+    return <LoadingLottie/>;
   }
-  const [lesson,userProgress]=data
-  const initialPercentage=((lesson.challenges.filter((challenge:any)=>challenge.completed).length)*100)/lesson.challenges.length
-  console.warn(lesson.challenges)
-  const {setRefresh}=useContext(MainContext)
-  
+
+  const [lesson,userProgress] = data;
+  const initialPercentage = ((lesson.challenges.filter((challenge:any)=>challenge.completed).length)*100)/lesson.challenges.length;
 
 
   return (
@@ -78,7 +81,6 @@ const Index = () => {
         refetch={refetch}
         setRefresh={setRefresh}
       />
-      
     </MainContainer>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useContext } from 'react';
 import { View, Text, Animated } from 'react-native';
 import { router } from 'expo-router';
 import SelectChallenge from './challenges/SelectChallenge';
@@ -15,6 +15,8 @@ import { upsertChallengeProgress } from '~/actions/upsertChallengeProgress';
 import { useHeartsModal } from '~/store/store';
 import { reduceHearts } from '~/actions/user-progress';
 import speak from '~/lib/helpers/speak';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { MainContext } from '../context/Context';
 
 type Props = {
   initialLessonId: number;
@@ -25,6 +27,9 @@ type Props = {
   refetch: () => void;
   setRefresh: (b: boolean) => void;
 };
+
+const PERFECT_LESSONS_KEY = 'daily_perfect_lessons';
+const LAST_POINTS_DATE_KEY = 'last_points_date';
 
 const Quiz: React.FC<Props> = ({
   initialLessonId,
@@ -38,6 +43,7 @@ const Quiz: React.FC<Props> = ({
   const [percentage, setPercentage] = useState(initialPercentage);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [challenges] = useState([...initialLessonChallenges]);
+  const [startingHearts] = useState(initialHearts); // Track initial hearts
   const { open: openHeartsModal } = useHeartsModal();
   const [currentIndex, setCurrentIndex] = useState(() => {
     const idx = challenges.findIndex(c => !c.completed);
@@ -51,6 +57,27 @@ const Quiz: React.FC<Props> = ({
   const { play: playCorrectSound } = useSoundEffect(require('~/assets/sounds/correct.wav'));
   const { play: playIncorrectSound } = useSoundEffect(require('~/assets/sounds/incorrect.wav'));
   const { play: playCompleteSound } = useSoundEffect(require('~/assets/sounds/correct.wav'));
+  const { setDailyPoints, dailyPoints, updateDailyPoints } = useContext(MainContext);
+  const DAILY_POINTS_KEY = 'daily_points';
+  const DATE_KEY = 'last_points_date';
+
+  // Check and reset daily points counter
+  useEffect(() => {
+    const loadDailyPoints = async () => {
+      const today = new Date().toDateString();
+      const lastDate = await AsyncStorage.getItem(DATE_KEY);
+
+      if (lastDate !== today) {
+        // New day - reset points
+        await AsyncStorage.multiSet([
+          [DATE_KEY, today],
+          [PERFECT_LESSONS_KEY, '0']
+        ]);
+      }
+    };
+
+    loadDailyPoints();
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -81,12 +108,14 @@ const Quiz: React.FC<Props> = ({
     if (isCorrect) {
       const isLast = currentIndex === challenges.length - 1;
       upsertChallengeProgress(challenge.id, refetch, isLast)
-        .then(response => {
+        .then(async response => {
           if (response?.error === "hearts") {
             openHeartsModal();
             return;
           }
           setPercentage(prev => prev + 100 / challenges.length);
+          // Add 10 points for each correct answer
+          await updateDailyPoints(10);
         })
         .catch(console.error);
     } else {
@@ -98,6 +127,26 @@ const Quiz: React.FC<Props> = ({
         }
       });
     }
+  };
+
+  const handleLessonComplete = async () => {
+    // Check if lesson was completed perfectly (no hearts lost)
+    if (hearts === startingHearts) {
+      const today = new Date().toDateString();
+      const lastDate = await AsyncStorage.getItem(LAST_POINTS_DATE_KEY);
+      
+      if (lastDate === today) {
+        const perfectLessons = Number(await AsyncStorage.getItem(PERFECT_LESSONS_KEY) || '0');
+        await AsyncStorage.setItem(PERFECT_LESSONS_KEY, (perfectLessons + 1).toString());
+        // Add bonus points for perfect lesson completion
+        await updateDailyPoints(20);
+        console.log('Incremented perfect lessons to:', perfectLessons + 1);
+      }
+    }
+    
+    await playCompleteSound();
+    await refetch();
+    router.replace('/learn');
   };
 
   const renderCurrent = () => {
@@ -130,9 +179,7 @@ const Quiz: React.FC<Props> = ({
       if (currentIndex < challenges.length - 1) {
         setCurrentIndex(i => i + 1);
       } else {
-        await playCompleteSound();
-        await refetch();
-        router.replace('/learn');
+        await handleLessonComplete();
       }
     }
     setFeedback(null);

@@ -13,11 +13,11 @@ import { usePractiseModal } from '~/store/store';
 const LessonId = () => {
   const params = useLocalSearchParams();
   const { lessonId } = params;
-  const { data, refetch, isLoading }: any = useGet([
+  const { data, isLoading }: any = useGet([
     () => getLesson(Number(lessonId)),
     getUserProgress,
   ]);
-  const { setRefresh } = useContext(MainContext); 
+  const { setRefresh,refetch } = useContext(MainContext); 
   const open = usePractiseModal((state) => state.open);
     useEffect(() => {
       open();

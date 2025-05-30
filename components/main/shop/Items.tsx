@@ -1,117 +1,263 @@
-import { S } from '@expo/html-elements';
 import { router } from 'expo-router';
-import React, { useEffect, useState } from 'react';
-import { Image, ScrollView, Text, TouchableHighlight, TouchableOpacity, View, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { Image, FlatList, Text, View, StyleSheet, ActivityIndicator } from 'react-native';
 import { refillHearts } from '~/actions/user-progress';
 import { Button } from '~/components/ui/button';
 import { Progress, ProgressFilledTrack } from '~/components/ui/progresss';
 import { hp, wp } from '~/helpers/common';
 import { POINT_TO_REFILL } from '~/lib/helpers/common';
-import { supabase } from '~/lib/supabase';
-import { cn } from '~/lib/utils';
+import { LinearGradient } from 'expo-linear-gradient';
 
 type Props = {
   hearts: number;
   points: number;
   setRefresh: (b: boolean) => void;
-  refetch?: (b: boolean) => void
 };
 
-
+type ShopItem = {
+  id: string;
+  type: 'hearts' | 'points';
+  title: string;
+  icon: any;
+  colors: readonly [string, string];
+  customContent: React.ReactNode;
+};
 
 const Items = ({ hearts, points, setRefresh }: Props) => {
-
-
-
-  let missing = 5 - hearts
-  const cost = Math.floor(missing * POINT_TO_REFILL)
-  console.log(cost)
-
-
   const [pending, setPending] = useState(false);
+  const missing = 5 - hearts;
+  const cost = Math.floor(missing * POINT_TO_REFILL);
+
   const onRefillHearts = async (cost: number) => {
-    setPending(true)
+    setPending(true);
     try {
-      await refillHearts(cost)
-
+      await refillHearts(cost);
+      setRefresh(true);
     } catch (e: any) {
-      throw new Error(e.message)
-
+      throw new Error(e.message);
     } finally {
-      setRefresh(true)
-      setPending(false)
-
+      setPending(false);
     }
+  };
 
-  }
-
-  console.log(pending || hearts === 5 || points < cost)
-
-
-
-  return (
-    <View>
-
-      {/* Refill Hearts Section  color: '#4b5563'*/}
-
-      <View style={styles.challengeCard} >
-
-        <View className='flex-row items-center justify-between w-full'>
-          <Image source={require('@/assets/icons/heart.png')} style={{ width: wp(13), height: hp(6), }} />
-          <Text className="font-lalezar text-2xl text-[#333] text-center">املئ خزلن قلوبك </Text>
-        </View>
+  const shopItems: ShopItem[] = [
+    {
+      id: '1',
+      type: 'hearts',
+      title: 'املئ خزلن قلوبك',
+      icon: require('@/assets/icons/heart.png'),
+      colors: ['#FFFFFF', '#FFF5F5'] as const,
+      customContent: (
         <Button
           variant="ghost"
           disabled={pending || hearts === 5 || points < cost}
           onPress={() => onRefillHearts(cost)}
-          className='h-16 w-[100%]'
+          style={[styles.progressButton, pending && styles.progressButtonDisabled]}
         >
-          <Progress value={(hearts * 100) / 5} size="2xl" orientation="horizontal" className="h-full w-full rounded-xl border-2 border-[#CF3B3D] bg-white ">
-            <ProgressFilledTrack className="bg-red-900 absolute rounded-lg z-0" />
-            <View className="items-center h-full w-full  justify-center z-10">
+          <Progress
+            value={(hearts * 100) / 5}
+            size="2xl"
+            orientation="horizontal"
+            className="h-full w-full rounded-xl border-2 border-[#FF3366] bg-white"
+          >
+            <ProgressFilledTrack className="bg-red-500 absolute rounded-lg z-0" />
+            <View style={styles.progressContent}>
               {hearts === 5 ? (
-                <Text className='text-2xl font-lalezar text-white tracking-widest mt-3'>ممتلئ</Text>
-              ) : (
-
-                <View className="flex-row items-center justify-center h-full w-full">
-                  <Image source={require('@/assets/icons/flash.png')} style={{ width: 25, height: 25 }} />
-                  <Text className='text-3xl font-lalezar text-slate-700 tracking-widest mt-3'>{cost}</Text>
+                <Text style={styles.fullText}>ممتلئ</Text>
+              ) : pending ? (
+                <View style={styles.loadingContainer}>
+                  <ActivityIndicator size="large" color="#FF3366" />
+                  <Text style={[styles.costText, { color: '#FF3366', marginLeft: wp(2) }]}>جاري التعبئة...</Text>
                 </View>
-              )}</View>
+              ) : (
+                <View style={styles.costContainer}>
+                  <Image
+                    source={require('@/assets/icons/flash.png')}
+                    style={styles.flashIcon}
+                  />
+                  <Text style={styles.costText}>{cost}</Text>
+                </View>
+              )}
+            </View>
           </Progress>
         </Button>
-      </View>
-
-
-      {/* Unlimited Hearts Section */}
-      <View style={styles.challengeCard} >
-
-        <View className='flex-row items-center justify-between w-full'>
-          <Image source={require('@/assets/icons/flash.png')} style={{width: wp(13), height: hp(6) }} />
-          <Text className="font-lalezar text-2xl text-[#333] text-center"> احصل على المزيد من النقاط </Text>
-
-
-        </View>
-        <Button variant="primary"  onPress={() => { router.push("/learn") }} className='h-[hp(5)] w-[100%] mt-2'>
-          <Text className='text-2xl font-lalezar text-slate-900 tracking-widest mt-3' >لعب</Text>
+      )
+    },
+    {
+      id: '2',
+      type: 'points',
+      title: 'احصل على المزيد من النقاط',
+      icon: require('@/assets/icons/flash.png'),
+      colors: ['#FFFFFF', '#FFF5F5'] as const,
+      customContent: (
+        <Button
+          variant="primary"
+          onPress={() => router.push('/(main)/(tabs)/learn')}
+          style={styles.playButton}
+        >
+          <Text className='text-white font-lalezar text-3xl pt-3'>لعب</Text>
         </Button>
+      )
+    },
+
+  ];
+
+  const renderItem = ({ item }: { item: ShopItem }) => (
+    <View
+      
+      style={styles.card}
+    >
+      <View style={styles.cardHeader}>
+        <Image
+          source={item.icon}
+          style={styles.cardIcon}
+        />
+        <Text style={styles.cardTitle}>{item.title}</Text>
       </View>
+      {item.customContent}
+    </View>
+  );
 
-
+  return (
+    <View style={styles.mainContainer}>
+      <FlatList
+        data={shopItems}
+        renderItem={renderItem}
+        keyExtractor={item => item.id}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.container}
+        ItemSeparatorComponent={() => <View style={{ height: hp(2) }} />}
+        ListHeaderComponent={<View style={{ height: hp(1) }} />}
+        ListFooterComponent={<View style={{ height: hp(2) }} />}
+        style={styles.flatList}
+      />
     </View>
   );
 };
 
 export default Items;
-const styles = StyleSheet.create({     
-  challengeCard: {
-        backgroundColor: '#E6D8A0',
-        borderRadius: 12,
-        padding: wp(4),
-        marginBottom: hp(2),
-        shadowColor: '#000',
-        shadowOpacity: 0.1,
-        shadowRadius: 6,
-        elevation: 3,
-    },
-})
+
+const styles = StyleSheet.create({
+  mainContainer: {
+    width: '100%',
+  },
+  flatList: {
+    width: '100%',
+    height: '100%',
+  },
+  container: {
+    paddingHorizontal: wp(2),
+  },
+  card: {
+    borderRadius: wp(4),
+    padding: wp(4),
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: hp(0.5) },
+    shadowOpacity: 0.1,
+    shadowRadius: wp(2),
+    elevation: 4,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.5)',
+    width: '100%',
+    backgroundColor: 'white',
+
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  cardIcon: {
+    width: wp(11),
+    height: hp(6),
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: hp(0.25) },
+    shadowOpacity: 0.2,
+    shadowRadius: wp(1),
+  },
+  cardTitle: {
+    fontFamily: 'Lalezar_400Regular',
+    fontSize: hp(2.8),
+    color: '#1F2937',
+    textAlign: 'center',
+    textShadowColor: 'rgba(0, 0, 0, 0.1)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
+  },
+  progressButton: {
+    height: hp(8),
+    width: '100%',
+    borderRadius: wp(3),
+    overflow: 'hidden',
+
+  },
+  progressContent: {
+    alignItems: 'center',
+    height: '100%',
+    width: '100%',
+    justifyContent: 'center',
+    zIndex: 10,
+
+  },
+  fullText: {
+    fontFamily: 'Lalezar_400Regular',
+    fontSize: hp(2.5),
+    color: 'white',
+    letterSpacing: wp(0.5),
+    textShadowColor: 'rgba(0, 0, 0, 0.2)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
+  },
+  costContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100%',
+    width: '100%',
+  },
+  flashIcon: {
+    width: wp(6),
+    height: wp(6),
+    marginRight: wp(2),
+    tintColor: 'white',
+  },
+  costText: {
+    fontFamily: 'Lalezar_400Regular',
+    fontSize: hp(3),
+    color: '#fff',
+    letterSpacing: wp(0.5),
+  },
+  playButton: {
+    height: hp(6),
+    width: '100%',
+    marginTop: hp(1),
+    backgroundColor: '#0EA5E9',
+    borderColor: '#0EA5E9',
+    borderWidth: 1,
+    borderRadius: wp(3),
+
+    justifyContent: 'center',
+  },
+  playButtonText: {
+    fontFamily: 'Lalezar_400Regular',
+    fontSize: hp(2.8),
+    color: 'white',
+    letterSpacing: wp(0.5),
+    paddingTop: hp(3),
+
+
+
+  },
+  progressButtonDisabled: {
+    opacity: 0.7,
+  },
+  loadingContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100%',
+    width: '100%',
+  },
+
+});

@@ -4,12 +4,12 @@
     "slug": "djaghloul",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/imgs/first_screen/iconn.png",
-    "scheme": "com.supabase",
+    "icon": "./assets/icons/matchy.png",
+    "scheme": "com.ucef70.djaghloul",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/imgs/first_screen/iconn.png",
+      "image": "./assets/icons/matchy.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -17,11 +17,12 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ucef70.djaghloul"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/imgs/first_screen/iconn.png",
+        "foregroundImage": "./assets/icons/matchy.png",
         "backgroundColor": "#ffffff"
       },
       "package": "com.ucef70.djaghloul"

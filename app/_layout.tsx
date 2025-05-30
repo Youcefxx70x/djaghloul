@@ -15,6 +15,8 @@ import { OverlayProvider } from '@gluestack-ui/overlay';
 import SessionProvider from "~/components/guard/SessionProvider";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useSoundStore } from "~/store/sound";
+import * as Linking from 'expo-linking';
+import { router } from 'expo-router';
 const queryClient = new QueryClient();
 SplashScreen.preventAutoHideAsync();
 
@@ -44,6 +46,38 @@ export default function RootLayout() {
 
   }, [fontsLoaded]);
 
+  useEffect(() => {
+    // Handle deep linking
+    const handleDeepLink = (event: { url: string }) => {
+      console.log('Received deep link:', event.url);
+      try {
+        const { path, queryParams } = Linking.parse(event.url);
+        console.log('Parsed path:', path);
+        
+        // Handle password reset deep link
+        if (path?.includes('reset-password')) {
+          router.replace('/registration/reset-password');
+        }
+      } catch (error) {
+        console.error('Error handling deep link:', error);
+      }
+    };
+
+    // Handle deep link if app was opened with it
+    Linking.getInitialURL().then((url) => {
+      if (url) {
+        handleDeepLink({ url });
+      }
+    });
+
+    // Handle deep link while app is running
+    const subscription = Linking.addEventListener('url', handleDeepLink);
+
+    return () => {
+      subscription.remove();
+    };
+  }, []);
+
   if (!fontsLoaded) {
     // Render nothing until fonts are loaded
     return null;
@@ -65,12 +99,16 @@ export default function RootLayout() {
                 <Stack.Screen name="test/page" options={{ headerShown: false }} />
                 <Stack.Screen name="registration/signIn" options={{ headerShown: false }} />
                 <Stack.Screen name="registration/signUp" options={{ headerShown: false }} />
+                <Stack.Screen name="registration/reset-password" options={{ headerShown: false }} />
+                <Stack.Screen name="registration/forgotPassword" options={{ headerShown: false }} />
                 <Stack.Screen name="(main)" options={{ headerShown: false }} />
                 <Stack.Screen name="(main)/(tabs)" options={{ headerShown: false }} />
 
                 <Stack.Screen name="lesson" options={{ headerShown: false }} />
                 <Stack.Screen name="profile/profile" options={{ headerShown: false }} />
                 <Stack.Screen name="profile/editprofile" options={{ headerShown: false }} />
+                <Stack.Screen name="profile/forgotPassword" options={{ headerShown: false }} />
+
                 <Stack.Screen name="courses/index" options={{ headerShown: false }} />
 
               </Stack>

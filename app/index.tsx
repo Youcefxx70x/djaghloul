@@ -93,7 +93,7 @@ export default function Index() {
 
                    <Animated.View style={animatedStyle} className="items-center justify-center">
                   
-                  <Text className="font-lalezar text-slate-700 text-[62px]   text-center">جغلول</Text>
+                  <Text className="font-lalezar text-slate-700 text-[62px]   text-center">ماتشي</Text>
                   <Image source={images.path} resizeMode='contain' className="absolute w-[160px] h-[20px]  -bottom-2   " />
                   </Animated.View>
                   </View>
@@ -112,11 +112,11 @@ export default function Index() {
     <SafeAreaView className="flex-1 bg-gradient-to-b from-lime-100 from-0% via-green-50 via-50% to-green-300 to-100%">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
 
-        <View className="flex-1 flex justify-center ">
-          <View className="mb-40">
+        <View className="flex-1 flex justify-around ">
+          <View >
             <View>
               <View className="flex-row-reverse justify-center">
-                <Text className="font-lalezar text-slate-700 text-5xl pt-4  text-center">جغلول</Text>
+                <Text className="font-lalezar text-slate-700 text-5xl pt-4  text-center">ماتشي</Text>
               </View>
             </View>
 

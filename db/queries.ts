@@ -285,6 +285,7 @@ export const getTopTenUsers = async () => {
   const { data: topUsers, error: topError } = await supabase
     .from('user_progress')
     .select('user_id, points, user_name, profiles(username, avatar_url)')
+    .gt('points',0)
     .order('points', { ascending: false })
     .limit(5)
   console.warn(topUsers)
@@ -332,7 +333,7 @@ export const getTopTenUsers = async () => {
   console.log("Current user:", user)
   console.log("User rank:", userRank)
 
-  return { topUsers, currentUser, userRank }
+  return { topUsers, user, userRank }
 }
 
 

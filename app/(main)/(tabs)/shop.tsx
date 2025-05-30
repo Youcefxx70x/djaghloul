@@ -1,122 +1,190 @@
 // ShopScreen.js
 import React, { useContext } from 'react';
-import { View, Text, StyleSheet, Image, FlatList,ScrollView } from 'react-native';
-
+import { View, Text, StyleSheet, Image } from 'react-native';
 import { hp, wp } from '~/helpers/common';
 import { Button } from '~/components/ui/button';
 import { LinearGradient } from 'expo-linear-gradient';
-import * as Progress from 'react-native-progress';
-
-import * as Speech from 'expo-speech';
 import Items from '~/components/main/shop/Items';
-import useGet from '~/db/useGet';
-import { getUserProgress } from '~/db/queries';
-import LoadingLottie from '~/components/anim/LoadingLottie';
 import { MainContext } from '~/components/context/Context';
 import Loading from '~/components/anim/Loading';
 import { useRouter } from 'expo-router';
 
-
 export default function ShopScreen() {
-  
-     const {data,isLoading,refetch,setRefresh}=useContext(MainContext)
- 
-    const [userProgress]=data
-    const router = useRouter()
+  const { data, isLoading, setRefresh } = useContext(MainContext);
+  const [userProgress] = data;
+  const router = useRouter();
 
   return (
-    
-    <LinearGradient
-      colors={['white', 'white','purple']} 
-      start={{ x: 1, y: 0 }}
-      end={{ x: 0, y: 1 }}
-      style={{ flex: 1, marginBottom: hp(2)}}
+    <View
+      
+      style={styles.container}
     >
-      <View className="flex-1"> 
-        <LinearGradient
-          colors={['#58CC02', '#FFA500']} // from orange to light orange
-          start={{ x: 1, y: 0 }}
-          end={{ x: 0, y: 1 }}
-          style={{ padding: 15, paddingTop: hp(5), borderBottomLeftRadius: 40, borderBottomRightRadius: 40, }}
+      <View style={styles.mainContent}>
+        <View
+            style={styles.headerGradient}
         >
-          <View style={{ flexDirection: "row", alignItems: "center", height: hp(20), justifyContent: "space-around" }}>
-            <Image source={require('@/assets/images/treasure chest.png')} style={styles.dailyHeaderImage} >
-
-            </Image>
-            <View style={{ paddingHorizontal: hp(1), flexDirection: "column", alignItems: "flex-end", height: hp(15), width: wp(50), justifyContent: "center" }}>
-              <Text style={{ fontFamily: 'Lalezar_400Regular', fontSize: 30, color: 'white' }}>المتجر</Text>
-              <Text style={{ fontFamily: 'Lalezar_400Regular', fontSize: 18, color: 'white' }}>احصل على مكافآت متنوعة</Text>
+          <View style={styles.headerContent}>
+            <Image 
+              source={require('@/assets/images/treasure chest.png')} 
+              style={styles.headerImage}
+            />
+            <View style={styles.headerTextContainer}>
+              <Text style={styles.headerTitle}>المتجر</Text>
+              <Text style={styles.headerSubtitle}>احصل على مكافآت متنوعة</Text>
             </View>
           </View>
-          <LinearGradient
-            colors={['white', '#FF00A1','#A7006A']} // from orange to light orange
-            start={{ x: 1, y: 1 }}
-            end={{ x: 1, y: 0 }}
-            style={{ borderRadius: 20 }}
-          >
-            <View className="items-center p-5  rounded-lg mt-2 mb-2">
-            
-                    <View className='flex-row items-center justify-between w-full'>
-                      <Image source={require('@/assets/icons/flash.png')} style={{width: wp(13), height: hp(6) }} />
-                      <Text className="font-lalezar text-2xl text-white text-center">مالانهاية من القلوب</Text>
-            
-            
-                    </View>
-                    <Button variant="secondary"  onPress={() => { console.log("HELLO");router.push("/profile/ttest")}} className='h-[hp(5)] w-[100%] mt-2 '>
-                      <Text className='text-2xl font-lalezar text-white tracking-widest mt-3' >تطوير الحساب</Text>
-                    </Button>
-                  </View>
-          </LinearGradient>
-        </LinearGradient>
 
-              <View className=" w-full px-5 mt-10">
-              {userProgress&&<Items hearts={userProgress.hearts} points={userProgress.points} setRefresh={setRefresh} />}
-              {isLoading&&<Loading/>}
+          <View
+            style={styles.premiumCard}
+          >
+            <View style={styles.premiumCardContent}>
+              <View style={styles.premiumRow}>
+                <Image 
+                  source={require('@/assets/icons/flash.png')} 
+                  style={styles.flashIcon}
+                />
+                <Text style={styles.premiumText}>مالانهاية من القلوب</Text>
               </View>
 
+              <Button 
+                variant="secondary" 
+                style={styles.upgradeButton}
+              >
+      
+                <Text className='text-[#FF3366] font-lalezar text-3xl pt-5' >تطوير الحساب</Text>
+              </Button>
+            </View>
+          </View>
+        </View>
+
+        <View style={styles.itemsContainer}>
+          {userProgress && (
+            <Items 
+              hearts={userProgress.hearts} 
+              points={userProgress.points} 
+              setRefresh={setRefresh} 
+            />
+          )}
+          {isLoading && <Loading />}
+        </View>
       </View>
-
-  
- 
-    </LinearGradient>
-    
-
-
+    </View>
   );
 }
 
-
-
 const styles = StyleSheet.create({
-  screen: { backgroundColor: '#f5f5f5' },
-  headerTitle: { fontFamily: 'Lalezar_400Regular', fontSize: 24, color: '#333' },
-
-  list: { paddingHorizontal: wp(4), paddingTop: hp(2) },
-
-  // Shop styles
-
-  card: {
-    flexDirection: 'column',
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: wp(4),
+  container: {
+    flex: 1,
     marginBottom: hp(2),
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 3,
+    backgroundColor:"#F0F3FF"
   },
-  cardIcon: { width: wp(12), height: wp(12), marginRight: wp(4), },
-  cardText: { flex: 1 },
-  cardTitle: { fontFamily: 'Lalezar_400Regular', fontSize: 20, color: '#333', marginBottom: hp(0.5), textAlign: "right" },
-  cardSubtitle: { fontSize: 14, color: '#666', textAlign: "right" },
-  dailyHeaderImage: { resizeMode: 'contain', width: '35%', height: '80%', borderRadius: 100,
+  mainContent: {
+    flex: 1,
+  },
+  headerGradient: {
+    padding: wp(4),
+    paddingTop: hp(5),
+    borderBottomLeftRadius: wp(10),
+    borderBottomRightRadius: wp(10),
+    shadowColor: '#7B2CBF',
+    shadowOffset: { width: 0, height: hp(1) },
+    shadowOpacity: 0.3,
+    shadowRadius: wp(3),
+    elevation: 8,
+    backgroundColor:"#7B2CBF"
+  },
+  headerContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    height: hp(20),
+    justifyContent: "space-around",
+  },
+  headerImage: {
+    resizeMode: 'contain',
+    width: wp(35),
+    height: hp(16),
+    borderRadius: wp(12),
+   
+  },
+  headerTextContainer: {
+    paddingHorizontal: wp(2),
+    flexDirection: "column",
+    alignItems: "flex-end",
+    height: hp(15),
+    width: wp(50),
+    justifyContent: "center",
+  },
+  headerTitle: {
+    fontFamily: 'Lalezar_400Regular',
+    fontSize: hp(4),
+    color: 'white',
+    textShadowColor: 'rgba(0, 0, 0, 0.2)',
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 3,
+  },
+  headerSubtitle: {
+    fontFamily: 'Lalezar_400Regular',
+    fontSize: hp(2.2),
+    color: 'rgba(255, 255, 255, 0.9)',
+    marginTop: hp(0.5),
+  },
+  premiumCard: {
+    borderRadius: wp(5),
+    marginTop: hp(2),
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-   },
+    shadowOffset: { width: 0, height: hp(0.5) },
+    shadowOpacity: 0.2,
+    shadowRadius: wp(2),
+    elevation: 5,
+    backgroundColor:"#FF3366"
+  },
+  premiumCardContent: {
+    padding: wp(4),
+    borderRadius: wp(5),
+  },
+  premiumRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    padding: wp(3),
+    borderRadius: wp(4),
+  },
+  flashIcon: {
+    width: wp(13),
+    height: hp(6),
+  },
+  premiumText: {
+    fontFamily: 'Lalezar_400Regular',
+    fontSize: hp(2.8),
+    color: 'white',
+    textAlign: 'center',
+    textShadowColor: 'rgba(0, 0, 0, 0.2)',
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 3,
+  },
+  upgradeButton: {
+    height: hp(7),
+    width: '100%',
+    backgroundColor: 'rgba(255, 255, 255, 200.15)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+    borderRadius: wp(4),
+  },
+  upgradeButtonText: {
+    fontFamily: 'Lalezar_400Regular',
+    fontSize: hp(2.8),
+    color: '#FF3366',
+    letterSpacing: wp(0.5),
+    textShadowColor: 'rgba(0, 0, 0, 0.2)',
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 3,
 
-
+  
+  },
+  itemsContainer: {
+    width: '100%',
+    paddingHorizontal: wp(5),
+    marginTop: hp(2),
+  },
 });

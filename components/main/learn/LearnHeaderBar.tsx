@@ -3,13 +3,13 @@ import HeaderBar from '~/components/HeaderBar';
 import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
+import { useEffect } from 'react';
 const LearnHeaderBar = ({ userProgress, setShowDrawer }: any) => {
   const router = useRouter();
 
-const speak =  (say:string) => {
-      Speech.stop()
-      Speech.speak(say,{ language:"ar",pitch: 1.4, rate: 0.9,});
-    }
+
+
+
 
   return (
     <HeaderBar
