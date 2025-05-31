@@ -6,7 +6,6 @@ import {
     Image,
     TouchableOpacity,
     FlatList,
-    Alert,
     Animated,
     Easing,
     ViewStyle,
@@ -17,6 +16,7 @@ import * as Progress from 'react-native-progress';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MainContext } from '~/components/context/Context';
 import { upserPoints } from '~/actions/upsertChallengeProgress';
+import CustomAlert from '~/components/CustomAlert';
 
 const CLAIM_KEY_10 = 'daily10min_claim_date';
 const CLAIM_KEY_30 = 'daily30min_claim_date';
@@ -137,6 +137,8 @@ export default function DailyChallengesScreen() {
     const [pending, setPending] = useState(false);
     const [currentPoints, setCurrentPoints] = useState(0);
     const [perfectLessons, setPerfectLessons] = useState(0);
+    const [showAlert, setShowAlert] = useState(false);
+    const [alertPoints, setAlertPoints] = useState(0);
 
     // Load daily points and check if it's a new day
     useEffect(() => {
@@ -220,10 +222,10 @@ export default function DailyChallengesScreen() {
             setClaimed(true);
             // Update daily points when claiming rewards
             await setDailyPoints(dailyPoints + points);
-            Alert.alert('مبروك!', `لقد ربحت ${points} نقطة 🎉`);
+            setAlertPoints(points);
+            setShowAlert(true);
         } catch (e) {
             console.error(e);
-            Alert.alert('خطأ', 'حدث خطأ أثناء إضافة النقاط.');
         } finally {
             await refetch();
             setPending(false);
@@ -240,9 +242,10 @@ export default function DailyChallengesScreen() {
             setClaimedPoints(true);
             // Update daily points when claiming 200 points reward
             await setDailyPoints(dailyPoints + 50);
-            Alert.alert('مبروك!', 'لقد ربحت 50 نقطة لإكمال تحدي النقاط اليومي! 🎉');
+            setAlertPoints(50);
+            setShowAlert(true);
         } catch (e) {
-            Alert.alert('خطأ', 'حدث خطأ أثناء إضافة النقاط.');
+            console.error(e);
         } finally {
             await refetch();
             setPending(false);
@@ -433,6 +436,12 @@ export default function DailyChallengesScreen() {
                     contentContainerStyle={styles.listContent}
                 />
             </View>
+
+            <CustomAlert 
+                visible={showAlert}
+                points={alertPoints}
+                onClose={() => setShowAlert(false)}
+            />
         </View>
     );
 }

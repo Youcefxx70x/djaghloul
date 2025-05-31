@@ -10,6 +10,7 @@ import {
   Image,
   ImageSourcePropType,
 } from 'react-native';
+import { Button } from '~/components/ui/button';
 import { hp } from '~/helpers/common';
 
 // Shape assets
@@ -189,11 +190,12 @@ const handleDrop = (type: string) => {
       </View>
 
       {checkBtnDisplay && (
-        <TouchableOpacity onPress={checkAnswer} style={[styles.button, styles.check]}>
-          <Text style={styles.buttonText}>
+      
+          <Button variant={'secondary'} className='h-[10%] pt-5 rounded-xl' onPress={checkAnswer}>
+            <Text className='font-lalezar text-2xl text-white'>
             {feedback.type === 'wrong' ? 'Try Again' : 'Check Answer'}
-          </Text>
-        </TouchableOpacity>
+            </Text>
+          </Button>
       )}
 
       {feedback.type && (
@@ -263,9 +265,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     borderRadius: 12,
     elevation: 3,
+    height: hp(7),
+     paddingTop: 5 
   },
   check: { backgroundColor: '#58CC02' },
-  buttonText: { color: 'white', fontSize: 18, fontWeight: '700' },
+  buttonText: { color: 'white', fontSize: 22, fontFamily: 'Lalezar_400Regular'},
   feedbackText: { textAlign: 'center', marginTop: 12, fontSize: 18, padding: 8, borderRadius: 8 },
   correctFeedback: { backgroundColor: '#E8F5E9', color: '#2E7D32' },
   wrongFeedback: { backgroundColor: '#FFEBEE', color: '#C62828' },

@@ -4,7 +4,7 @@ import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useEffect } from 'react';
-const LearnHeaderBar = ({ userProgress, setShowDrawer }: any) => {
+const LearnHeaderBar = ({ userProgress, setShowDrawer,avatar_url }: any) => {
   const router = useRouter();
 
 
@@ -16,10 +16,11 @@ const LearnHeaderBar = ({ userProgress, setShowDrawer }: any) => {
       first={
         <View className="border-2 border-slate-400 bg-green-50 rounded-xl p-2">
           <TouchableOpacity onPress={() =>{router.push("/profile/profile")}}>
-            <Image
-              source={require("@/assets/images/garcon.png")}
-              className="w-[30px] h-[45px]"
-            />
+         
+            {avatar_url ? (
+                        <Image source={{ uri: avatar_url }}  className="w-[35px] h-[45px]" resizeMode="cover" />
+                      ) : (
+                        <View  className="w-[30px] h-[45px] "/>)}
           </TouchableOpacity>
         </View>
       }

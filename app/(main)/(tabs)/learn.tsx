@@ -15,6 +15,7 @@ import useGet from '~/db/useGet';
 
 import LearnHeaderBar from '~/components/main/learn/LearnHeaderBar';
 import { MainContext } from '~/components/context/Context';
+import { AuthContext } from '~/components/guard/SessionProvider';
 
 
 
@@ -24,9 +25,11 @@ import { MainContext } from '~/components/context/Context';
 const Learn = () => {
   const router = useRouter()
   const [showDrawer, setShowDrawer] = useState(false);
- const {data,isLoading,refetch}=useContext(MainContext)
+ const {data,isLoading,refetch,}=useContext(MainContext);
+   const {profile, refetch: profile_refetch  } = useContext(AuthContext);
+ 
 
-  if (!data || isLoading) {
+  if (!profile ||!data || isLoading) {
 
     return (
 
@@ -46,12 +49,13 @@ const Learn = () => {
 
 
   
+  const avatarUrl = profile?.avatar_url;
 
 
 
   return (
     <MainContainer>
-      <LearnHeaderBar userProgress={userProgress} setShowDrawer={setShowDrawer} refetch={refetch}/>
+      <LearnHeaderBar userProgress={userProgress} setShowDrawer={setShowDrawer} refetch={refetch} avatar_url={avatarUrl}/>
       <CoursesDrawer showDrawer={showDrawer} setShowDrawer={setShowDrawer} courses={courses} refetch={refetch} userProgress={userProgress} />
       <CourseHeader title={userProgress?.active_course.title} />
       <View className="flex-1 ">

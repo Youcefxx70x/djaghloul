@@ -62,3 +62,9 @@ export const usePractiseModal=create<ExitModalState>((set)=>({
     open:()=>set({isOpen:true}),
     close:()=>set({isOpen:false})
 }))
+
+export const useChallengeModal=create<ExitModalState>((set)=>({
+    isOpen:false,
+    open:()=>set({isOpen:true}),
+    close:()=>set({isOpen:false})
+}))

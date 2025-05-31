@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useContext } from 'react';
-import { View, Text, Animated } from 'react-native';
+import { View, Text, Animated, TouchableOpacity } from 'react-native';
 import { router } from 'expo-router';
 import SelectChallenge from './challenges/SelectChallenge';
 import SelectFillChallenge from './challenges/SelectFillChallenge';
@@ -13,11 +13,13 @@ import Footer from './Footer';
 import { useSoundEffect } from '~/lib/useSoundEffects';
 import { upsertChallengeProgress } from '~/actions/upsertChallengeProgress';
 import { useHeartsModal } from '~/store/store';
+import { useChallengeModal } from '~/store/store';
 import { reduceHearts } from '~/actions/user-progress';
 import speak from '~/lib/helpers/speak';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MainContext } from '../context/Context';
-
+import ChallengeModal from '~/components/modals/challengeModal';
+import Ionicons from '@expo/vector-icons/Ionicons';
 type Props = {
   initialLessonId: number;
   initialLessonChallenges: any[];
@@ -45,6 +47,7 @@ const Quiz: React.FC<Props> = ({
   const [challenges] = useState([...initialLessonChallenges]);
   const [startingHearts] = useState(initialHearts); // Track initial hearts
   const { open: openHeartsModal } = useHeartsModal();
+  const { open: openChallengeModal } = useChallengeModal();
   const [currentIndex, setCurrentIndex] = useState(() => {
     const idx = challenges.findIndex(c => !c.completed);
     return idx === -1 ? 0 : idx;
@@ -134,7 +137,7 @@ const Quiz: React.FC<Props> = ({
     if (hearts === startingHearts) {
       const today = new Date().toDateString();
       const lastDate = await AsyncStorage.getItem(LAST_POINTS_DATE_KEY);
-      
+
       if (lastDate === today) {
         const perfectLessons = Number(await AsyncStorage.getItem(PERFECT_LESSONS_KEY) || '0');
         await AsyncStorage.setItem(PERFECT_LESSONS_KEY, (perfectLessons + 1).toString());
@@ -143,7 +146,7 @@ const Quiz: React.FC<Props> = ({
         console.log('Incremented perfect lessons to:', perfectLessons + 1);
       }
     }
-    
+
     await playCompleteSound();
     await refetch();
     router.replace('/learn');
@@ -193,6 +196,9 @@ const Quiz: React.FC<Props> = ({
         hasActiveSubscription={false}
         refetch={refetch}
       />
+      <TouchableOpacity onPress={() => openChallengeModal()} className='animate-bounce border mx-auto rounded-full p-2 bg-slate-700 '>
+        <Ionicons name="bulb" size={34} color="yellow" className=' mx-auto fill-black' />      </TouchableOpacity>
+      <ChallengeModal />
       <View style={{ flex: 1, backgroundColor: 'white' }}>
         <View style={{ flex: 1, padding: 16 }}>{renderCurrent()}</View>
 

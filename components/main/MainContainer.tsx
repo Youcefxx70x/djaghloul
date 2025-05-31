@@ -12,7 +12,7 @@ const MainContainer = ({children}:{children?:React.ReactNode}) => {
              end={{ x: 0.5, y: 1 }}
              style={{ flex: 1 }}
            >
-                 <SafeAreaView className="flex-1 mb-10" style={styles.container}>
+                 <SafeAreaView className="flex-1 " style={styles.container}>
                              {children}
                  </SafeAreaView>
              </LinearGradient>
