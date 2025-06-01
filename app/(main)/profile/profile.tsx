@@ -13,10 +13,11 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useCallback } from 'react';
 import { getUserProgress } from '~/db/queries';
 import useGet from '~/db/useGet';
-import { getProfileStats } from '~/db/queries' 
+import { getProfileStats } from '~/db/queries'
 import { AuthContext } from "~/components/guard/SessionProvider";
 import LoadingLottie from "~/components/anim/LoadingLottie";
 import { MainContext } from "~/components/context/Context";
+import LottieView from "lottie-react-native";
 
 
 const ProfileScreen: React.FC = () => {
@@ -58,11 +59,11 @@ const ProfileScreen: React.FC = () => {
       <MainContainer>
         {/* Top Bar */}
         <HeaderBar
-          first={<TouchableOpacity onPress={() => router.back()}>
+          first={<TouchableOpacity onPress={() => router.back()} style={{ padding: 12 }}>
             <AntDesign name="arrowleft" size={24} color="black" />
           </TouchableOpacity>}
-          middle={<Text className='font-lalezar text-3xl text-[#333] '>PROFILE</Text>}
-          last={<TouchableOpacity onPress={() => setShowDrawer(true)} >
+          middle={<Text className='font-lalezar text-3xl text-[#333] '>الحساب</Text>}
+          last={<TouchableOpacity onPress={() => setShowDrawer(true)} style={{ padding: 12, borderColor: "#00BFFF", borderRadius: 50, backgroundColor: "#fff" }}>
             <Feather name="menu" size={24} color="black" />
           </TouchableOpacity>}
         />
@@ -75,17 +76,17 @@ const ProfileScreen: React.FC = () => {
           {avatarUrl ? (
             <Image source={{ uri: avatarUrl }} style={styles.avatar} />
           ) : (
-            <View style={[styles.avatarImage, { backgroundColor: "#ccc" }]}/>)}
+            <View style={[styles.avatarImage, { backgroundColor: "#ccc" }]} />)}
           <TouchableOpacity style={styles.editIcon} onPress={() => router.push("../profile/editprofile")}>
             <Feather name="edit" size={16} color="#fff" />
           </TouchableOpacity>
           <Text style={styles.name}>{username ?? ".."}</Text>
-          
+
           <Text style={styles.yearstyle}>{year ?? ".."}</Text>
-        
+
           <View style={styles.actionButtons}>
             <Button variant="primaryOutline" size="2xl" onPress={() => router.push("/profile/editprofile")} style={{ width: wp(35), height: hp(5) }}>
-              EDIT PROFILE
+              تعديل الحساب
             </Button>
           </View>
         </View>
@@ -93,8 +94,9 @@ const ProfileScreen: React.FC = () => {
         {/* Your Statistics */}
         <View style={styles.statisticsSection}>
           <View style={styles.statisticsHeader}>
-            <Text style={styles.statisticsTitle}>YOUR STATISTICS</Text>
             <MaterialIcons name="bar-chart" size={22} color="#007bff" />
+
+            <Text style={styles.statisticsTitle}>احصائياتك</Text>
           </View>
           <View style={styles.statsGrid}>
             {/* Stat 1 */}
@@ -105,7 +107,7 @@ const ProfileScreen: React.FC = () => {
               />
               <View style={styles.stateText}>
                 <Text style={styles.statNumber}>{stats?.completedChallenges ?? ".."}</Text>
-                <Text style={styles.statLabel}>Challenges</Text>
+                <Text style={styles.statLabel}>التحديات</Text>
               </View>
             </View>
 
@@ -117,7 +119,7 @@ const ProfileScreen: React.FC = () => {
               />
               <View style={styles.stateText}>
                 <Text style={styles.statNumber}>{stats?.completedLessons ?? ".."}</Text>
-                <Text style={styles.statLabel}>Lessons passed</Text>
+                <Text style={styles.statLabel}>الدروس المكتملة </Text>
               </View>
             </View>
 
@@ -129,7 +131,7 @@ const ProfileScreen: React.FC = () => {
               />
               <View style={styles.stateText}>
                 <Text style={styles.statNumber}>{userProgress?.points ?? ".."}</Text>
-                <Text style={styles.statLabel}>Diamonds</Text>
+                <Text style={styles.statLabel}>النقاط</Text>
               </View>
             </View>
 
@@ -141,13 +143,19 @@ const ProfileScreen: React.FC = () => {
               />
               <View style={styles.stateText}>
                 <Text style={styles.statNumber}>{userProgress?.hearts ?? ".."}</Text>
-                <Text style={styles.statLabel}>Lifetime</Text>
+                <Text style={styles.statLabel}>القلوب</Text>
               </View>
             </View>
           </View>
-          <View style={styles.contactbutton}>
-          </View>
+          
         </View>
+        {/* <LottieView
+              source={require('@/assets/lotties/a.json')}
+              autoPlay
+              loop
+              style={styles.lottie}
+
+            /> */}
       </MainContainer>
     </>
   );
@@ -169,7 +177,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#e0e0e0',
     borderBottomWidth: 1,
   },
-   avatarImage: {
+  avatarImage: {
     width: 100,
     height: 100,
     borderRadius: 50,
@@ -183,6 +191,13 @@ const styles = StyleSheet.create({
   profileSection: {
     alignItems: 'center',
     marginBottom: hp(5),
+  },
+  lottie: {
+
+    width: wp(50),
+    height: hp(25),
+    borderColor: "black",
+    alignSelf: 'center',
   },
   avatar: {
     width: 100,
@@ -222,18 +237,19 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: hp(2),
+    paddingHorizontal: wp(3),
   },
-  yearstyle:{
+  yearstyle: {
     fontSize: 16,
     marginTop: hp(1),
     color: 'green',
     fontFamily: "Lalezar_400Regular",
   },
-  
+
   statisticsTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
     color: '#333',
+    fontFamily: "Lalezar_400Regular",
   },
   statsGrid: {
     flexDirection: 'row',

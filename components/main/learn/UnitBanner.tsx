@@ -7,16 +7,16 @@ import { Button } from "~/components/ui/button";
 type Props = {
   title: string;
   description: string;
+  color?: string;
 };
 
-const UnitBanner = ({ title, description }: Props) => {
+const UnitBanner = ({ title, description, color = '#22C55E' }: Props) => {
   const router = useRouter();
 
-  return (
-    <View className="w-full bg-green-500 rounded-xl p-5 flex-row justify-between items-center">
-      <View className="space-y-2.5">
-        <Text className="text-white text-2xl font-bold">{title}</Text>
-        <Text className="text-white text-xl">{description}</Text>
+  return (    <View style={{ backgroundColor: color || '#22C55E' }} className="w-full rounded-xl p-5">
+      <View >
+        <Text className="text-white text-2xl font-bold text-right">{title}</Text>
+        <Text className="text-white text-xl text-right">{description}</Text>
       </View>
 
       <Button size="lg" variant="secondary"

@@ -15,6 +15,7 @@ type Props = {
   locked: boolean;
   percentage: number;
   title: string;
+  color?: string;
 };
 
 export default function LessonButton({
@@ -25,6 +26,7 @@ export default function LessonButton({
   locked,
   percentage,
   title,
+  color = '#22C55E'
 }: Props) {
    const {isOpen,open,setParams,setTitle,close}=useCourseModal()
   const [visible, setVisible] = useState<boolean>(false);
@@ -86,30 +88,25 @@ export default function LessonButton({
       }}
     >
       {current ? (
-        <View className="relative items-center">
-          <View className="absolute -top-8 left-0 bg-white px-8 py-2 border-2 border-[#E2BA1D] rounded-xl z-10 animate-bounce">
-            <Text className="text-[#E2BA1D] font-bold uppercase">ابدأ</Text>
-          </View>
-
-          <AnimatedCircularProgress
+        <View className="relative items-center">          <View className="absolute -top-8 left-0 bg-white px-8 py-2 border-2 rounded-xl z-10 animate-bounce" style={{ borderColor: color }}>
+            <Text style={{ color: color }} className="font-bold uppercase">ابدأ</Text>
+          </View>          <AnimatedCircularProgress
             size={102}
             width={8}
             fill={isNaN(percentage) ? 0 : percentage}
-            tintColor="#A68C28"
+            tintColor={color}
             backgroundColor="#e5e7eb"
             rotation={0}
           >
             {() => (
-              <Button
-                className={`h-[70px] w-[70px] rounded-full border-b-[8px] ${
-                  locked ? "bg-[#E2BA1D]" : "bg-[#E2BA1D]"
-                }`}
+              <Button                className="h-[70px] w-[70px] rounded-full border-b-[8px]"
+                style={{ backgroundColor: locked ? '#gray' : color }}
                 onPress={() => { setVisible((prev) => !prev);speak(title);}}
                 disabled={locked}
                 variant="ghost"
               >
                 <Icon
-                  color={locked ? "#E2BA1D" : isCompleted ? "#E2BA1D" : "#fff"}
+                  color={locked ? "#gray" : "#fff"}
                   size={32}
                 />
               </Button>
@@ -119,16 +116,14 @@ export default function LessonButton({
         
         </View>
       ) : (
-        <Button
-          onPress={onPress}
+        <Button          onPress={onPress}
           disabled={locked}
           variant="ghost"
-          className={`h-[70px] w-[70px] items-center justify-center rounded-full border-b-[8px] ${
-            locked ? "bg-[#E2BA1D]" : "bg-[#E2BA1D]"
-          }`}
+          className="h-[70px] w-[70px] items-center justify-center rounded-full border-b-[8px]"
+          style={{ backgroundColor: locked ? '#gray' : color }}
         >
           <Icon
-            color={locked ? "#E2BA1D" : isCompleted ? "white" : "#fff"}
+            color={locked ? "#gray" : "#fff"}
             size={32}
           />
         </Button>

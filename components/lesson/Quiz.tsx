@@ -43,6 +43,24 @@ const Quiz: React.FC<Props> = ({
 }) => {
   const [hearts, setHearts] = useState(initialHearts);
   const [percentage, setPercentage] = useState(initialPercentage);
+  const bounceAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(bounceAnim, {
+          toValue: 1,
+          duration: 1000,
+          useNativeDriver: true,
+        }),
+        Animated.timing(bounceAnim, {
+          toValue: 0,
+          duration: 1000,
+          useNativeDriver: true,
+        }),
+      ])
+    ).start();
+  }, []);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [challenges] = useState([...initialLessonChallenges]);
   const [startingHearts] = useState(initialHearts); // Track initial hearts
@@ -196,8 +214,30 @@ const Quiz: React.FC<Props> = ({
         hasActiveSubscription={false}
         refetch={refetch}
       />
-      <TouchableOpacity onPress={() => openChallengeModal()} className='animate-bounce border mx-auto rounded-full p-2 bg-slate-700 '>
-        <Ionicons name="bulb" size={34} color="yellow" className=' mx-auto fill-black' />      </TouchableOpacity>
+      <Animated.View
+        style={{
+          transform: [{
+            translateY: bounceAnim.interpolate({
+              inputRange: [0, 1],
+              outputRange: [0, -10]
+            })
+          }]
+        }}
+      >
+        <TouchableOpacity 
+          onPress={() => openChallengeModal()}
+          style={{
+            borderWidth: 1,
+            borderColor: '#e5e7eb',
+            marginHorizontal: 'auto',
+            borderRadius: 9999,
+            padding: 8,
+            backgroundColor: '#334155'
+          }}
+        >
+          <Ionicons name="bulb" size={34} color="yellow" />
+        </TouchableOpacity>
+      </Animated.View>
       <ChallengeModal />
       <View style={{ flex: 1, backgroundColor: 'white' }}>
         <View style={{ flex: 1, padding: 16 }}>{renderCurrent()}</View>

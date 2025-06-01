@@ -269,6 +269,7 @@ const styles = StyleSheet.create({
      paddingTop: 5 
   },
   check: { backgroundColor: '#58CC02' },
+
   buttonText: { color: 'white', fontSize: 22, fontFamily: 'Lalezar_400Regular'},
   feedbackText: { textAlign: 'center', marginTop: 12, fontSize: 18, padding: 8, borderRadius: 8 },
   correctFeedback: { backgroundColor: '#E8F5E9', color: '#2E7D32' },

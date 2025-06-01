@@ -33,7 +33,7 @@ export default function CoursesDrawer({showDrawer, setShowDrawer,courses,refetch
                 <SafeAreaView>
                     <View className="h-full ">
                         <DrawerHeader className="border-b-2 border-neutral-400 opacity-90 ">
-                            <Text className="w-full text-center  uppercase text-3xl font-lalezar pt-2 text-slate-600" >Courses</Text>
+                            <Text className="w-full text-center  uppercase text-3xl font-lalezar pt-2 text-slate-600" >المواد</Text>
                         </DrawerHeader>
                         <DrawerBody>
                             <View className="w-full">
@@ -60,7 +60,7 @@ export default function CoursesDrawer({showDrawer, setShowDrawer,courses,refetch
                             }}
                             className="w-60 mx-auto "
                             >
-                            okay
+                            حسنا
                             </Button>
                         </DrawerFooter>
                   </View>

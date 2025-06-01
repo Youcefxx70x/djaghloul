@@ -95,7 +95,7 @@ export default function EditProfileScreen() {
               <AntDesign name="arrowleft" size={24} color="black" />
             </TouchableOpacity>
           }
-          middle={<Text className='font-lalezar text-3xl text-[#333]'>EDIT PROFILE</Text>}
+          middle={<Text className='font-lalezar text-3xl text-[#333]'>تعديل الحساب</Text>}
           last={undefined}
         />
 
@@ -106,12 +106,12 @@ export default function EditProfileScreen() {
           ) : (
             <View style={[styles.avatarImage, { backgroundColor: "#ccc" }]} />
           )}
-          <Text style={styles.changeAvatarText}>CHANGE YOUR BITMOJI</Text>
+          <Text style={styles.changeAvatarText}>تبديل الشخصية</Text>
         </TouchableOpacity>
 
         {/* Name Input */}
         <View style={styles.nameContainer}>
-          <Text style={styles.nameLabel}>Change Your Name</Text>
+          <Text style={styles.nameLabel}>تغيير الاسم</Text>
           <TextInput
             value={username}
             onChangeText={setUsername}
@@ -123,7 +123,7 @@ export default function EditProfileScreen() {
         {/* Save Button */}
         <View style={{ alignItems: 'center', marginTop: hp(2) }}>
           <Button className='w-36' variant={"primary"} size={"lg"} onPress={handleSave} disabled={pending}>
-            Save
+            حفظ
           </Button>
         </View>
 
@@ -131,7 +131,7 @@ export default function EditProfileScreen() {
         <Modal visible={isAvatarModalVisible} transparent animationType="slide">
           <View style={styles.modalBackground}>
             <View style={styles.modalContent}>
-              <Text style={styles.modalTitle}>Select Your Avatar</Text>
+              <Text style={styles.modalTitle}>اختر شخصيتك</Text>
               <ScrollView contentContainerStyle={styles.modalScroll}>
                 {loading ? (
                   <ActivityIndicator size="large" color="#0EA5E9" />
@@ -146,7 +146,7 @@ export default function EditProfileScreen() {
                 )}
               </ScrollView>
               <TouchableOpacity onPress={closeAvatarModal} style={styles.cancelButton}>
-                <Text style={styles.cancelButtonText}>Cancel</Text>
+                <Text style={styles.cancelButtonText}>رفض</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -173,6 +173,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     color: "#0EA5E9",
     fontFamily: "nunito_b",
+    fontSize: 16,
   },
   nameContainer: {
     width: "91%",
@@ -184,6 +185,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
     marginTop: 19,
     fontSize: 21,
+    textAlign: "right",
   },
   nameInput: {
     borderWidth: 1,
@@ -194,6 +196,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     marginBottom: 16,
     fontFamily: "nunito_s",
+    textAlign: "right",
   },
   modalBackground: {
     flex: 1,

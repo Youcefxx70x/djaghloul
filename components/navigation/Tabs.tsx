@@ -186,9 +186,7 @@ const styles = StyleSheet.create({
     //backgroundColor: "#32CD32", // Bright lime green for vibrancy
     backgroundColor: "#fff",
     paddingHorizontal: wp(2),
-    height: hp(8), // Retained as requested
-     // More rounded for a softer look
-    //marginHorizontal: wp(6),
+    height: hp(8), 
     
     borderTopWidth:2,
     borderColor:"grey"

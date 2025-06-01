@@ -8,6 +8,7 @@ import Items from '~/components/main/shop/Items';
 import { MainContext } from '~/components/context/Context';
 import Loading from '~/components/anim/Loading';
 import { useRouter } from 'expo-router';
+import LottieView from 'lottie-react-native';
 
 export default function ShopScreen() {
   const { data, isLoading, setRefresh } = useContext(MainContext);
@@ -33,6 +34,13 @@ export default function ShopScreen() {
               <Text style={styles.headerSubtitle}>احصل على مكافآت متنوعة</Text>
             </View>
           </View>
+          <LottieView
+              source={require('@/assets/lotties/c.json')}
+              autoPlay
+              loop
+              style={{ width: wp(30), height: hp(15), position: 'absolute', top: hp(17.5), right: wp(38) }}
+              
+            />
 
           <View
             style={styles.premiumCard}
@@ -130,7 +138,7 @@ const styles = StyleSheet.create({
   },
   premiumCard: {
     borderRadius: wp(5),
-    marginTop: hp(2),
+    marginTop: hp(5),
     shadowColor: '#000',
     shadowOffset: { width: 0, height: hp(0.5) },
     shadowOpacity: 0.2,

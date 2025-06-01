@@ -9,6 +9,8 @@ import {
     KeyboardAvoidingView,
     Platform,
     TextInput,
+    Keyboard,
+    TouchableWithoutFeedback,
 } from 'react-native';
 import { supabase } from '~/lib/supabase';
 import { AntDesign } from '@expo/vector-icons';
@@ -19,6 +21,7 @@ import { router, useRouter } from 'expo-router';
 import { hp, wp } from '~/helpers/common';
 import ScreenWrapper from '~/components/ScreenWrapper';
 import { useForm, Controller } from 'react-hook-form';
+import { Button } from '~/components/ui/button';
 
 type FormData = {
     email: string;
@@ -60,132 +63,153 @@ const SignIn = () => {
         if (!message) return null;
         return (
             <Text style={styles.errorText}>
-                {message.includes('required') && '⚠️ '}
-                {message.includes('email') && '✅ '}
+                {message.includes('الزامي') && '⚠️ '}
+                {message.includes('البريد الالكتروني') && '✅ '}
                 {message}
             </Text>
         );
-    };
+    }; return (
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+            <View style={{ flex: 1 }}>
+                <ScreenWrapper bg="white">
+                    <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+                        <AntDesign name="arrowleft" size={24} color="black" />
+                    </TouchableOpacity>
 
-    return (
-        <ScreenWrapper bg="white">
-            <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-                <AntDesign name="arrowleft" size={24} color="black" />
-            </TouchableOpacity>
+                    <KeyboardAvoidingView
+                        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                        style={styles.keyboardAvoidingView}
+                        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+                    >
+                        <View style={styles.container}>
+                            <LottieView
+                                source={require('../../assets/lotties/cat.json')}
+                                autoPlay
+                                loop
+                                style={styles.lottie}
+                                
+                            />
 
-            <KeyboardAvoidingView
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                style={styles.keyboardAvoidingView}
-                keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
-            >
-                <View style={styles.container}>
-                    <LottieView
-                        source={require('../../assets/lotties/salesman-holding-tablet.json')}
-                        autoPlay
-                        loop
-                        style={styles.lottie}
-                    />
+                            <Text style={styles.title}>أهلا وسهلا مرحبا بعودتك</Text>
 
-                    <Text style={styles.title}>Hey, Welcome Back</Text>
+                            <View style={styles.formContainer}>
+                                <Text style={styles.label}>أدخل بريدك الالكتروني</Text>
+                                <Controller
+                                    control={control}
+                                    name="email"
+                                    rules={{
+                                        required: 'البريد الالكتروني مطلوب',
+                                        pattern: {
+                                            value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                                            message: 'البريد الالكتروني غير صالح',
+                                        },
+                                    }}
+                                    render={({ field: { onChange, value, onBlur } }) => {
+                                        const [isFocused, setIsFocused] = React.useState(false);
+                                        return (
+                                            <View
+                                                style={[
+                                                    styles.inputContainer,
+                                                    errors.email && styles.inputError,
+                                                    isFocused && styles.inputFocused,
+                                                ]}
+                                            >
+                                                <Fontisto
+                                                    name="email"
+                                                    size={24}
+                                                    style={{ paddingRight: wp(2) }}
+                                                />
+                                                <TextInput
+                                                    style={styles.input}
+                                                    placeholder="البريد الالكتروني"
+                                                    value={value}
+                                                    onChangeText={onChange}
+                                                    onBlur={() => {
+                                                        onBlur();
+                                                        setIsFocused(false);
+                                                    }}
+                                                    onFocus={() => setIsFocused(true)}
+                                                    keyboardType="email-address"
+                                                    textContentType="emailAddress"
+                                                    returnKeyType="next"
+                                                />
+                                            </View>
+                                        );
+                                    }}
+                                />
+                                {renderErrorMessage(errors.email?.message)}
 
-                    <View style={styles.formContainer}>
-                        <Text style={styles.label}>Enter your Email address</Text>
-                        <Controller
-                            control={control}
-                            name="email"
-                            rules={{
-                                required: 'Email is required',
-                                pattern: {
-                                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                                    message: 'Email is not valid',
-                                },
-                            }}
-                            render={({ field: { onChange, value, onBlur } }) => (
-                                <View
-                                    style={[
-                                        styles.inputContainer,
-                                        errors.email && styles.inputError,
-                                    ]}
+                                <Text style={styles.label}>أدخل كامة السر</Text>
+                                <Controller
+                                    control={control}
+                                    name="password"
+                                    rules={{
+                                        required: 'كلمة السر مطلوبة',
+                                    }}
+                                    render={({ field: { onChange, value, onBlur } }) => {
+                                        const [isFocused, setIsFocused] = React.useState(false);
+                                        return (
+                                            <View
+                                                style={[
+                                                    styles.inputContainer,
+                                                    errors.password && styles.inputError,
+                                                    isFocused && styles.inputFocused,
+                                                ]}
+                                            >
+                                                <AntDesign
+                                                    name="lock"
+                                                    size={24}
+                                                    style={{ paddingRight: wp(2) }}
+                                                />
+                                                <TextInput
+                                                    style={styles.input}
+                                                    placeholder="كلمة السر"
+                                                    value={value}
+                                                    onChangeText={onChange}
+                                                    onBlur={() => {
+                                                        onBlur();
+                                                        setIsFocused(false);
+                                                    }}
+                                                    onFocus={() => setIsFocused(true)}
+                                                    secureTextEntry
+                                                    returnKeyType="done"
+                                                />
+                                            </View>
+                                        );
+                                    }}
+                                />
+                                {renderErrorMessage(errors.password?.message)}
+
+                                <TouchableOpacity
+                                    style={styles.forgetPassword}
+                                    onPress={() => router.push('./forgotPassword')}
                                 >
-                                    <Fontisto
-                                        name="email"
-                                        size={24}
-                                        style={{ paddingRight: wp(2) }}
-                                    />
-                                    <TextInput
-                                        style={styles.input}
-                                        placeholder="Email"
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        keyboardType="email-address"
-                                        textContentType="emailAddress"
-                                        returnKeyType="next"
-                                    />
-                                </View>
-                            )}
-                        />
-                        {renderErrorMessage(errors.email?.message)}
+                                    <Text style={styles.forgetPasswordText}>نسيت كلمة السر ؟</Text>
+                                </TouchableOpacity>
 
-                        <Text style={styles.label}>Enter your Password</Text>
-                        <Controller
-                            control={control}
-                            name="password"
-                            rules={{
-                                required: 'Password is required',
-                            }}
-                            render={({ field: { onChange, value, onBlur } }) => (
-                                <View
-                                    style={[
-                                        styles.inputContainer,
-                                        errors.password && styles.inputError,
-                                    ]}
+                                
+                                <Button
+                                    style={styles.registerButton}
+                                    variant="primary"
+                                    onPress={handleSubmit(onSubmit)}
                                 >
-                                    <AntDesign
-                                        name="lock"
-                                        size={24}
-                                        style={{ paddingRight: wp(2) }}
-                                    />
-                                    <TextInput
-                                        style={styles.input}
-                                        placeholder="Password"
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        secureTextEntry
-                                        returnKeyType="done"
-                                    />
+                                    <Text className="font-lalezar text-2xl">دخول</Text>
+                                </Button>
+
+                                <View style={styles.footer}>
+                                    <Text style={styles.footerText}>ليس لديك حساب ؟</Text>
+                                    <Pressable onPress={() => router.push("./signUp")}>
+                                        <Text style={[styles.footerText, { color: "#4285F4" }]}>
+                                            تسجيل جديد
+                                        </Text>
+                                    </Pressable>
                                 </View>
-                            )}
-                        />
-                        {renderErrorMessage(errors.password?.message)}
-
-                        <TouchableOpacity 
-                            style={styles.forgetPassword}
-                            onPress={() => router.push('./forgotPassword')}
-                        >
-                            <Text style={styles.forgetPasswordText}>Forget Password ?</Text>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity
-                            style={styles.registerButton}
-                            onPress={handleSubmit(onSubmit)}
-                        >
-                            <Text style={styles.registerText}>Login</Text>
-                        </TouchableOpacity>
-
-                        <View style={styles.footer}>
-                            <Text style={styles.footerText}>Don't have an account ?</Text>
-                            <Pressable onPress={() => router.push("./signUp")}>
-                                <Text style={[styles.footerText, { color: "#4285F4" }]}>
-                                    Sign up
-                                </Text>
-                            </Pressable>
+                            </View>
                         </View>
-                    </View>
-                </View>
-            </KeyboardAvoidingView>
-        </ScreenWrapper>
+                    </KeyboardAvoidingView>
+                </ScreenWrapper>
+            </View>
+        </TouchableWithoutFeedback>
     );
 };
 
@@ -205,29 +229,29 @@ const styles = StyleSheet.create({
         paddingHorizontal: wp(2),
     },
     lottie: {
-        width: wp(40),
-        height: hp(30),
+        width: 300,
+        height:200,
+        borderWidth: 1,
+        borderColor: "black",
         alignSelf: 'center',
     },
     title: {
-        color: "#333333",
-        fontSize: hp(3),
-        fontWeight: "bold",
-        textAlign: "left",
-        alignSelf: "flex-start",
+        color: "#38BDF8",
+        fontSize: hp(3.2),
+        fontFamily: "Lalezar_400Regular",
         marginBottom: hp(4),
-        marginLeft: wp(5),
     },
     label: {
-        fontSize: hp(1.8),
-        fontWeight: "bold",
-        alignSelf: "flex-start",
-        marginLeft: wp(2),
+        fontSize: hp(2.2),
+        alignSelf: "flex-end",
+        marginRight: wp(2),
         marginBottom: hp(1),
+        textAlign: "right",
         color: "#333333",
-    },
+        fontFamily: "Lalezar_400Regular",
+    },    
     inputContainer: {
-        flexDirection: 'row',
+        flexDirection: "row-reverse",
         width: '100%',
         borderWidth: 1,
         borderColor: "#ddd",
@@ -237,46 +261,51 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginBottom: hp(0.5),
         backgroundColor: "white",
+
     },
     inputError: {
         borderColor: '#ff4444',
         borderWidth: 2,
     },
+    inputFocused: {
+        borderColor: '#4285F4',
+        borderWidth: 4,
+    },
     errorText: {
         color: '#ff4444',
         fontSize: hp(1.6),
-        marginLeft: wp(2),
+        marginRight: wp(2),
         marginBottom: hp(2),
+        alignSelf: 'flex-end',
     },
     input: {
         flex: 1,
         height: hp(6),
         color: "#333333",
+        fontFamily: "Lalezar_400Regular",
+        textAlign: "right",
+        fontSize: hp(2.1),
+        marginRight: wp(2),
     },
     forgetPassword: {
-        alignSelf: "flex-end",
-        marginRight: wp(2),
+        alignSelf: "flex-start",
+        marginLeft: wp(2),
         marginBottom: hp(2),
     },
     forgetPasswordText: {
         color: "#4285F4",
         fontSize: hp(1.8),
-        fontWeight: "bold",
+        fontFamily: "Lalezar_400Regular",
     },
-    registerButton: {
-        backgroundColor: "#55C700",
-        paddingVertical: hp(2.5),
-        paddingHorizontal: wp(10),
-        borderRadius: 30,
-        shadowColor: "#55C700",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.5,
-        shadowRadius: 4,
-        elevation: 5,
-        width: '100%',
-        alignItems: "center",
-        marginVertical: wp(3),
-    },
+      registerButton: {
+    alignSelf: 'center',
+    height: hp(7),
+    width: wp(70),
+    paddingTop: hp(1.5),
+    borderRadius: 10,
+    borderWidth: 1,
+    marginTop: hp(2),
+  },
     registerText: {
         color: "white",
         fontSize: hp(2.2),
@@ -291,13 +320,13 @@ const styles = StyleSheet.create({
     footer: {
         justifyContent: "center",
         alignItems: "center",
-        flexDirection: "row",
+        flexDirection: "row-reverse",
         marginTop: hp(2),
     },
     footerText: {
-        fontSize: hp(1.8),
+        fontSize: hp(2),
         color: "black",
-        fontWeight: "bold",
+        fontFamily: "Lalezar_400Regular",
         opacity: 0.8,
         marginHorizontal: wp(0.8),
     },

@@ -74,11 +74,11 @@ export default function Index() {
 
   const MainBtns = () => (
     <View className="gap-y-4">
-      {session ? finalizedOnboarding && !loading ? (<Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./courses') }}><Text className="text-white text-2xl">Get Started</Text></Button>) : (<Button variant="super" size="lg" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./registration/signUp') }}><Text className="text-white text-2xl">Continue onboarding</Text></Button>)
+      {session ? finalizedOnboarding && !loading ? (<Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./courses') }}><Text className="text-white text-2xl">الدخول</Text></Button>) : (<Button variant="super" size="lg" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./registration/signUp') }}><Text className="text-white text-2xl">اكمال الحساب</Text></Button>)
         : (
           <>
-            <Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./registration/signUp') }} disabled={disabled}><Text className="text-white text-2xl">Get Started</Text></Button>
-            <Button size="lg" variant="primaryOutline" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./registration/signIn') }}>I already have an account</Button>
+            <Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./registration/signUp') }} disabled={disabled}><Text className="text-white text-2xl">البداية</Text></Button>
+            <Button size="lg" variant="primaryOutline" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./registration/signIn') }}> <Text className="text-2xl">لدي حساب</Text></Button>
           </>)}
     </View>)
 

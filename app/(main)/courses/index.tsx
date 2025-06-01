@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   continueButtonDisabled: {
-    backgroundColor: '#9CA3AF',
+    backgroundColor: '#F7F7F7',
   },
   continueButtonText: {
     fontFamily: 'Lalezar_400Regular',
