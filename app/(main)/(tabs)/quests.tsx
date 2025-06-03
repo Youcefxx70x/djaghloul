@@ -329,7 +329,7 @@ export default function DailyChallengesScreen() {
                     <TouchableOpacity
                         style={[
                             styles.claimButton,
-                            (!isCompleted || isClaimed) && styles.buttonDisabled,
+                            (!isCompleted ) && styles.buttonDisabled,
                             isClaimed && styles.claimedButton
                         ]}
                         disabled={!isCompleted || isClaimed || pending}

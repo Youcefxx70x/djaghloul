@@ -16,6 +16,8 @@ import { useCourseModal } from "~/store/store"
 
 import { Play } from 'lucide-react-native';
 import { cn } from "~/lib/utils"
+import LottieView from "lottie-react-native"
+import { hp, wp } from "~/helpers/common"
 
 
  
@@ -26,7 +28,7 @@ import { cn } from "~/lib/utils"
     useEffect(()=>{
       const intervalId = setInterval(() => {
           setColor((prev)=>prev==="bg-green-500"?"bg-yellow-500":"bg-green-500")
-      }, 5000);
+      }, 1000);
 
       return ()=>{
         clearInterval(intervalId)
@@ -59,15 +61,23 @@ import { cn } from "~/lib/utils"
       <>
         <AlertDialog isOpen={isOpen} onClose={()=>{setVis();close()}} size="lg">
           <AlertDialogBackdrop />
-          <AlertDialogContent className={cn(" border-green-300 border-2 rounded-xl items-center animate-pulse",bgColor)}>
+          <AlertDialogContent className={cn(" border-green-300 border-2 rounded-xl items-center ",bgColor)}>
             <AlertDialogHeader>
                 <Text className="text-white font-lalezar text-3xl">{title}</Text>
             </AlertDialogHeader>
             <AlertDialogBody >
-                 <Button onPress={handlePress} variant={"super"} size="lg"><Play size={20} fill={'white'}/></Button>
+                 <LottieView
+                            source={require('@/assets/lotties/a.json')}
+                            autoPlay
+                            loop
+                            style={{ width: wp(30), height: hp(15),  }}
+                            
+                          />
             </AlertDialogBody>
-            <AlertDialogFooter className="w-full">
-               
+            <AlertDialogFooter className="w-full  justify-center">
+              
+                                <Button onPress={handlePress} variant={"super"} size="lg"><Play size={30} fill={'white'}/></Button>
+
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>

@@ -90,7 +90,8 @@ export default function LessonButton({
       {current ? (
         <View className="relative items-center">          <View className="absolute -top-8 left-0 bg-white px-8 py-2 border-2 rounded-xl z-10 animate-bounce" style={{ borderColor: color }}>
             <Text style={{ color: color }} className="font-bold uppercase">ابدأ</Text>
-          </View>          <AnimatedCircularProgress
+          </View>          
+          <AnimatedCircularProgress
             size={102}
             width={8}
             fill={isNaN(percentage) ? 0 : percentage}
@@ -99,14 +100,13 @@ export default function LessonButton({
             rotation={0}
           >
             {() => (
-              <Button                className="h-[70px] w-[70px] rounded-full border-b-[8px]"
-                style={{ backgroundColor: locked ? '#gray' : color }}
+              <Button                className="h-[70px] w-[70px] rounded-full border-b-[8px]"                style={{ backgroundColor: locked ? '#D1D5DB' : color }}
                 onPress={() => { setVisible((prev) => !prev);speak(title);}}
                 disabled={locked}
                 variant="ghost"
               >
                 <Icon
-                  color={locked ? "#gray" : "#fff"}
+                  color={locked ? "#6B7280" : "#fff"}
                   size={32}
                 />
               </Button>
@@ -119,11 +119,10 @@ export default function LessonButton({
         <Button          onPress={onPress}
           disabled={locked}
           variant="ghost"
-          className="h-[70px] w-[70px] items-center justify-center rounded-full border-b-[8px]"
-          style={{ backgroundColor: locked ? '#gray' : color }}
+          className="h-[70px] w-[70px] items-center justify-center rounded-full border-b-[8px]"          style={{ backgroundColor: locked ? '#D1D5DB' : color }}
         >
           <Icon
-            color={locked ? "#gray" : "#fff"}
+            color={locked ? "#6B7280" : "#fff"}
             size={32}
           />
         </Button>

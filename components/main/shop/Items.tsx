@@ -60,7 +60,7 @@ const Items = ({ hearts, points, setRefresh }: Props) => {
             orientation="horizontal"
             className="h-full w-full rounded-xl border-2 border-[#FF3366] bg-white"
           >
-            <ProgressFilledTrack className="bg-red-500 absolute rounded-lg z-0" />
+            <ProgressFilledTrack className="bg-red-500 absolute rounded-lg z-0 " />
             <View style={styles.progressContent}>
               {hearts === 5 ? (
                 <Text style={styles.fullText}>ممتلئ</Text>
@@ -220,13 +220,17 @@ const styles = StyleSheet.create({
     width: wp(6),
     height: wp(6),
     marginRight: wp(2),
-    tintColor: 'white',
+    tintColor: 'gold',
+
   },
   costText: {
     fontFamily: 'Lalezar_400Regular',
     fontSize: hp(3),
-    color: '#fff',
+    color: 'gold',
     letterSpacing: wp(0.5),
+    textShadowColor: 'black',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 1,
   },
   playButton: {
     height: hp(6),

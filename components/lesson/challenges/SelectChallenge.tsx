@@ -11,7 +11,7 @@ type Props = {
   challenge: {
     id: number;
     question: string;
-    imageUrl?: any;
+    image_src?: string;
     challenge_options: { id: number; text: string; correct: boolean }[];
     
   };
@@ -50,10 +50,10 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay,speak }: Props) =
     <View className="flex-1 items-center justify-center gap-2">
       <View>
     
-      {challenge.imageUrl ? (
+      {challenge.image_src ? (
         
         <Image
-          source={challenge.imageUrl}
+          source={{uri:challenge.image_src}}
           className="w-[250px] h-[240px] mb-8 rounded-lg shadow-2xl mx-auto mt-4"
           resizeMode="contain"
         />

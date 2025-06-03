@@ -18,6 +18,13 @@ const SHAPE_ICONS: Record<string, ImageSourcePropType> = {
   circle: require('@/assets/images/pinch.png'),
   square: require('@/assets/images/square.png'),
   triangle: require('@/assets/images/triangle.png'),
+
+  woodn: require('@/assets/images/woodn.jpg'),
+  eggs: require('@/assets/images/eggs.png'),
+  wal: require('@/assets/images/wal.png'),
+   bullerdred: require('@/assets/images/bullered.png'),
+   bullerdblue: require('@/assets/images/bullerdblue.png'),
+   bullerdgreen: require('@/assets/images/bullerdgreen.png'),
 };
 
 interface DragDropScreenProps {

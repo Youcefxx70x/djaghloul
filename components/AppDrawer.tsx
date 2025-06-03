@@ -12,7 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 const MENU_ITEMS = [
   { key: 'edit', label: 'Edit Profile', icon: <Feather name="edit" size={20} />, route: '/profile/editprofile' },
-  { key: 'الدروس', label: 'الدرودذج)', icon: <MaterialIcons name="menu-book" size={20} />, route: '/learn' },
+  { key: 'الدروس', label: 'الدروس', icon: <MaterialIcons name="menu-book" size={20} />, route: '/learn' },
   { key: 'الخصوصية', label: 'الخصوصية', icon: <Feather name="award" size={20} /> },
 ];
 
@@ -33,7 +33,7 @@ const AppDrawer: React.FC<AppDrawerProps> = ({ isOpen, onClose }) => {
     <Drawer isOpen={isOpen} onClose={onClose} size="md" anchor="right"   >
       <DrawerBackdrop />
       <DrawerContent>
-      <SafeAreaView>
+      <SafeAreaView  style={{ flex: 1 }}>
         <DrawerHeader>
           <Heading size="3xl" >الاعدادات</Heading>
         </DrawerHeader>
@@ -55,8 +55,8 @@ const AppDrawer: React.FC<AppDrawerProps> = ({ isOpen, onClose }) => {
           </ScrollView>
         </DrawerBody>
         <DrawerFooter>
-          <Button className="flex-1" onPress={handleLogout}>
-            <Text>Logout</Text>
+          <Button className="flex-1 bg-red-500" onPress={handleLogout}>
+            <Text className="text-white">Logout</Text>
           </Button>
         </DrawerFooter>
         </SafeAreaView>

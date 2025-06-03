@@ -27,13 +27,12 @@ import { useExitModal } from "~/store/store"
             <AlertDialogHeader>
                 <View className="w-full items-center gap-2">
                     <Image source={require('~/assets/imgs/sad_snail.png')} className=" h-[180px] w-[180px]"/>
-                    <Text className="text-3xl font-lalezar tracking-wider text-yellow-800 mt-1 line-clamp-4 capitalize py-2 ">Wait Don&apos;t go 😭: </Text>
+                    <Text className="text-3xl font-lalezar tracking-wider text-yellow-800 mt-1 line-clamp-4 capitalize py-2 ">لا تذهب </Text>
                 </View>
             </AlertDialogHeader>
             <AlertDialogBody className="mt-2 mb-4 border-2 border-slate-400 rounded-xl px-4 py-4">
               <Text className="font-outfit_sb text-center text-xl capitalize text-slate-600 ">
-              you&apos;re about to leave the lesson 
-              are you sure?
+              هل أنت متأكد من المغادرة؟
               </Text>
             </AlertDialogBody>
             <AlertDialogFooter className="w-full">
@@ -43,10 +42,10 @@ import { useExitModal } from "~/store/store"
                 onPress={close}
                 size="lg"
               >
-                <Text> Keep Learning</Text>
+                <Text> متابعة التعلم</Text>
               </Button>
               <Button variant="dangerOutline" size="lg" onPress={()=>{router.replace('/learn');close()}}>
-                <Text>    End Session</Text>
+                <Text>نهاية الدرس</Text>
               </Button>
               </View>
             </AlertDialogFooter>

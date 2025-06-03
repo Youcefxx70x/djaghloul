@@ -2,6 +2,7 @@ import "dotenv/config";
 import * as schema from "@/db/schema";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
+import { SlideOutLeft } from "react-native-reanimated";
 
 const sql = postgres(process.env.DATABASE_URL!);
 const db = drizzle(sql, { schema });
@@ -10,10 +11,13 @@ async function seed() {
   // ── 1) WIPE everything ──
   await db.delete(schema.challengeOptions);
   await db.delete(schema.challenges);
+  await db.delete(schema.userProgress);
+  await db.delete(schema.challengeProgress);
   await db.delete(schema.lessons);
   await db.delete(schema.units);
   await db.delete(schema.courses);
   await db.delete(schema.years);
+
 
   // ── 2) INSERT years ──
   await db.insert(schema.years).values([
@@ -58,6 +62,31 @@ async function seed() {
 
   for (const lesson of lessons) {
     // a) SELECT challenge
+    // ── Example: converting a single “select” object to SELECT format ──
+
+const [sl] = await db
+  .insert(schema.challenges)
+  .values({
+    lessonId: lesson.id,           // ← e.g. 44 or whatever lesson ID
+    type: "SELECT",
+    // Only the Arabic question (no image field):
+    question: "ما هي وضعية الطالب بالنسبة للأستاذة ؟",
+    order: 6,           // ← e.g. 1, 2, etc.
+    // Only the Arabic explanation goes into challengeData.explanation
+    challengeData: {
+      explanation: "الطالب مقابل المعلم مباشرةً"
+    },
+  })
+  .returning();
+
+await db.insert(schema.challengeOptions).values([
+  // Insert each Arabic option, marking the correct one as `correct: true`
+  { challengeId: sl.id, text: "مقابل", correct: true  },
+  { challengeId: sl.id, text: "أمام",   correct: false },
+  { challengeId: sl.id, text: "بجانب",  correct: false },
+  { challengeId: sl.id, text: "خلف",    correct: false },
+]);
+
     const [sel] = await db
       .insert(schema.challenges)
       .values({
@@ -96,10 +125,34 @@ async function seed() {
         ]
       }
     });
+    // ── Example: converting a single “drag” object to DRAG_GAME format ──
+
+await db.insert(schema.challenges).values({
+  lessonId: lesson.id,           // ← replace with the actual lesson ID
+  type: "DRAG_GAME",
+  // Only the Arabic question:
+  question: "ادخل حسب اللون الأحمر = 1، الأزرق = 3، الأخضر = 2.",
+  order: 7,           // ← replace with the desired ordering (e.g. 1, 2, …)
+  // Only the Arabic explanation:
+  explanation: "مطلوب: الأحمر = 1، الأزرق = 3، الأخضر = 2",
+  challengeData: {
+    requiredShapes: {
+      bullerdred: 1,
+      bullerdblue: 3,
+      bullerdgreen: 2,
+    },
+    initialShapes: {
+      bullerdred: 0,
+      bullerdblue: 0,
+      bullerdgreen: 0,
+    },
+  },
+});
+
 
     // c) DRAG_DROP_MULTIPLE challenge
     const dropZones = [{ position: 1 }];
-    const underscorePlaceholder = '_'.repeat(dropZones.length);
+    const underscorePlaceholder = '_';
 
     await db.insert(schema.challenges).values({
       lessonId: lesson.id,
@@ -112,6 +165,31 @@ async function seed() {
         correct:   [{ zone: 1, value: lesson.id + 1 }],
       },
     });
+
+    // ── Example: converting a “fill”/“drag_multiple” object to DRAG_DROP_MULTIPLE ──
+
+// Two blanks → two drop zones
+
+await db.insert(schema.challenges).values({
+  lessonId: lesson.id,
+  type: "DRAG_DROP_MULTIPLE",
+  question: `املأ الفراغات: ${underscorePlaceholder} + ${underscorePlaceholder} = ٣`,
+  order: 5,
+  challengeData: {
+    dropZones : [{ position: 1 }, { position: 2 }], // [{ position:1 }, { position:2 }]
+    options: [
+      { value: "واحد" },
+      { value: "اثنان" },
+      { value: "ثلاثة" }
+    ],
+    correct: [
+      { zone: 1, value: "اثنان" }, // e.g. second option
+      { zone: 2, value: "واحد" }   // e.g. first option
+    ],
+  },
+});
+
+
 
     // d) DRAG_GAME challenge
    // d) DRAG_GAME challenge
@@ -132,6 +210,7 @@ await db.insert(schema.challenges).values({
     }
   },
 });
+
   }
 
   console.log("✅ Seed complete — every lesson has SELECT, MATCH, DRAG_DROP_MULTIPLE & DRAG_GAME!");

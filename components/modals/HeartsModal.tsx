@@ -27,12 +27,12 @@ import { useHeartsModal } from "~/store/store"
             <AlertDialogHeader>
                 <View className="w-full items-center gap-2">
                     <Image source={require('~/assets/imgs/sad_snail.png')} className=" h-[180px] w-[180px]"/>
-                    <Text className="text-3xl font-lalezar tracking-wider text-yellow-800 mt-1 line-clamp-4 capitalize py-2 ">you ran out of hearts! 😭</Text>
+                    <Text className="text-3xl font-lalezar tracking-wider text-yellow-800 mt-1 line-clamp-4 capitalize py-2 ">لقد نفذت منك القلوب 😭</Text>
                 </View>
             </AlertDialogHeader>
             <AlertDialogBody className="mt-2 mb-4 border-2 border-slate-400 rounded-xl px-4 py-4">
               <Text className="font-outfit_sb text-center text-xl capitalize text-slate-600 ">
-                        Get Pro or purchase hearts in the store
+                        اشتري النسخة المتطورة او اذهب الى المتجر
                </Text>
             </AlertDialogBody>
             <AlertDialogFooter className="w-full">
@@ -42,10 +42,10 @@ import { useHeartsModal } from "~/store/store"
                 onPress={close}
                 size="lg"
               >
-                <Text> Get Unlimited Hearts </Text>
+                <Text>احصل على مالانهاية من القلوب </Text>
               </Button>
               <Button variant="dangerOutline" size="lg" onPress={()=>{router.replace('/learn');close()}}>
-                <Text> No Thanks</Text>
+                <Text>لا شكرا</Text>
               </Button>
               </View>
             </AlertDialogFooter>

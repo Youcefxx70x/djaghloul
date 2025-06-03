@@ -95,7 +95,7 @@ const Step1 = ({
         <StatusBar barStyle="dark-content" translucent={false} />
         <HeaderBar
           first={
-            <TouchableOpacity onPress={() => router.back()}>
+            <TouchableOpacity onPress={() => router.back()} style={{padding:18}}>
               <AntDesign name="arrowleft" size={24} color="black" />
             </TouchableOpacity>
           }
@@ -258,7 +258,7 @@ const Step1 = ({
                 variant="primary"
                 onPress={handleSubmit(onSubmit)}
               >
-                <Text className="font-lalezar text-2xl">تسجيل</Text>
+                <Text className="font-lalezar text-2xl text-white">تسجيل</Text>
               </Button>
             </View>
           </View>

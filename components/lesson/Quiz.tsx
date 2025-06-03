@@ -80,8 +80,8 @@ const Quiz: React.FC<Props> = ({
   const { play: playCompleteSound } = useSoundEffect(require('~/assets/sounds/correct.wav'));
   const { setDailyPoints, dailyPoints, updateDailyPoints } = useContext(MainContext);
   const DAILY_POINTS_KEY = 'daily_points';
-  const DATE_KEY = 'last_points_date';
-
+// const DATE_KEY = 'last_points_date';
+const DATE_KEY = 'last_updated_date';
   // Check and reset daily points counter
   useEffect(() => {
     const loadDailyPoints = async () => {
@@ -143,7 +143,8 @@ const Quiz: React.FC<Props> = ({
       reduceHearts(challenge.id).then(response => {
         if (response?.error === "hearts") {
           openHeartsModal();
-        } else {
+        }
+        else if(response?.error != "practice") {
           setHearts(prev => Math.max(prev - 1, 0));
         }
       });
