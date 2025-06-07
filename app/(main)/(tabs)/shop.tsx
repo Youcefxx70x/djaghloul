@@ -57,6 +57,7 @@ export default function ShopScreen() {
               <Button 
                 variant="secondary" 
                 style={styles.upgradeButton}
+                onPress={() => router.push('/premium-features')}
               >
       
                 <Text className='text-[#FF3366] font-lalezar text-3xl pt-5' >تطوير الحساب</Text>

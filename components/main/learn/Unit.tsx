@@ -7,11 +7,11 @@ import LottieView from 'lottie-react-native';
 
 // Define color schemes for units
 const unitColors = [
-  'black', // black
+  '#353535', // black
   '#9B5DE5', // purple
   '#FF3366', // pink
   '#22C55E', // green
-  '#00BBF9'  // bright blue
+  'orange'  // bright blue
 ];
 
 type props = {
@@ -36,11 +36,11 @@ const Unit = ({ id, order, description, title, lessons, activeLesson, activeLess
       <View className="flex items-center flex-col relative">        {(() => {
           // Array of all lottie animations
           const lotties = [
-            require('@/assets/lotties/a.json'),
-            require('@/assets/lotties/b.json'),
+            require('@/assets/lotties/panda.json'),
+            require('@/assets/lotties/fox.json'),
             require('@/assets/lotties/c.json'),
-            require('@/assets/lotties/d.json'),
-            require('@/assets/lotties/e.json'),
+            require('@/assets/lotties/bouma.json'),
+            require('@/assets/lotties/catball.json'),
           ];
           
           // Select lottie based on unit order (cycling through 0-4)

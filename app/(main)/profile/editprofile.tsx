@@ -3,7 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, Image, ScrollView, Modal, Styl
 import { AntDesign } from "@expo/vector-icons";
 import { router } from 'expo-router';
 import MainContainer from '~/components/main/MainContainer';
-import { hp } from '~/helpers/common';
+import { hp, wp } from '~/helpers/common';
 import { Button } from '~/components/ui/button';
 import HeaderBar from '~/components/HeaderBar';
 import { supabase } from '~/lib/supabase'; // Update this path if needed
@@ -122,8 +122,8 @@ export default function EditProfileScreen() {
 
         {/* Save Button */}
         <View style={{ alignItems: 'center', marginTop: hp(2) }}>
-          <Button className='w-36' variant={"primary"} size={"lg"} onPress={handleSave} disabled={pending}>
-            حفظ
+          <Button className='w-[30%] pt-2' variant={"primary"} size={"lg"} onPress={handleSave} disabled={pending}>
+           <Text className='text-2xl text-white'> حفظ </Text>
           </Button>
         </View>
 
@@ -161,6 +161,7 @@ const styles = StyleSheet.create({
   avatarContainer: {
     alignItems: "center",
     marginBottom: 8,
+    marginTop: hp(4),
   },
   avatarImage: {
     width: 100,
@@ -176,7 +177,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   nameContainer: {
-    width: "91%",
+    alignSelf: "center",
+    width: "90%",
     paddingHorizontal: 16,
   },
   nameLabel: {
@@ -191,12 +193,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#D1D5DB",
     borderRadius: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: wp(4),
     paddingVertical: 12,
     fontSize: 14,
     marginBottom: 16,
     fontFamily: "nunito_s",
     textAlign: "right",
+    width: "100%",
   },
   modalBackground: {
     flex: 1,

@@ -74,8 +74,7 @@ const SignIn = () => {
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-                <View style={{ flex: 1 }}>
-                    <ScreenWrapper bg="white">
+                    <View style={{ flex: 1 }}>
                         <HeaderBar
                             first={
                                 <TouchableOpacity onPress={() => router.back()} style={{ padding: 18 }}>
@@ -213,8 +212,8 @@ const SignIn = () => {
                                 </View>
                             </View>
                         </KeyboardAvoidingView>
-                    </ScreenWrapper>
-                </View>
+                    </View>
+                
             </TouchableWithoutFeedback>
         </SafeAreaView>
     );

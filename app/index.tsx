@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import { Text, View, Image, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "~/components/ui/button";
-import images  from "@/constants/images";;
+import images from "@/constants/images";;
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "~/components/guard/SessionProvider";
 import Loading from "~/components/anim/Loading";
@@ -18,20 +18,22 @@ import Animated, {
   withDelay,
   runOnJS,
 } from 'react-native-reanimated';
+import LottieView from "lottie-react-native";
+import { hp, wp } from "~/helpers/common";
 
 
 
 
 export default function Index() {
-  
+
   const { data, isLoading }: { data: any, isLoading: boolean, refetch: () => void } = useGet([getUserProgress])
   const { session, finalizedOnboarding, loading, setSession } = useContext(AuthContext)
   const [disabled, setDisabled] = useState(false)
   const { isBack, change } = useBackButton()
-  const [replace,setReplace]=useState(true)
-    const opacity = useSharedValue(0);
+  const [replace, setReplace] = useState(true)
+  const opacity = useSharedValue(0);
 
-      const animatedStyle = useAnimatedStyle(() => ({
+  const animatedStyle = useAnimatedStyle(() => ({
     opacity: opacity.value,
   }));
   const router = useRouter();
@@ -46,22 +48,22 @@ export default function Index() {
     if (data && session && !isLoading) {
       const [userProgress] = data;
       console.log("we here?")
-      if (finalizedOnboarding  && userProgress?.active_course_id) {
+      if (finalizedOnboarding && userProgress?.active_course_id) {
         if (!isBack)
           router.replace("/learn")
         else {
-          change() 
+          change()
           setReplace(false)
         }
 
-      }else{
-           setReplace(false)
+      } else {
+        setReplace(false)
       }
 
     }
-    
 
-  }, [data,isLoading,loading])
+
+  }, [data, isLoading, loading])
 
 
   useEffect(() => {
@@ -74,34 +76,43 @@ export default function Index() {
 
   const MainBtns = () => (
     <View className="gap-y-4">
-      {session ? finalizedOnboarding && !loading ? (<Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./courses') }}><Text className="text-white text-2xl">الدخول</Text></Button>) : (<Button variant="super" size="lg" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./registration/signUp') }}><Text className="text-white text-2xl">اكمال الحساب</Text></Button>)
+      {session ? finalizedOnboarding && !loading ? (<Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto bg-orange-500 border-orange-500" onPress={() => { router.push('./courses') }}><Text className="text-white text-2xl ">الدخول</Text></Button>) : (<Button variant="super" size="lg" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./registration/signUp') }}><Text className="text-white text-2xl">اكمال الحساب</Text></Button>)
         : (
+
           <>
-            <Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./registration/signUp') }} disabled={disabled}><Text className="text-white text-2xl">البداية</Text></Button>
-            <Button size="lg" variant="primaryOutline" className="w-[60%] h-16 mx-auto" onPress={() => { router.push('./registration/signIn') }}> <Text className="text-2xl">لدي حساب</Text></Button>
-          </>)}
+
+            <Button variant="primary" size="lg" className="w-[60%] h-16 mx-auto bg-orange-500 border-orange-500" onPress={() => { router.push('./registration/signUp') }} disabled={disabled}><Text className="text-white text-2xl">البداية</Text></Button>
+            <Button size="lg" variant="primaryOutline" className="w-[60%] h-16 mx-auto border-orange-500" onPress={() => { router.push('./registration/signIn') }}> <Text className="text-2xl text-orange-500">لدي حساب</Text></Button>
+           
+          </>
+
+
+        )
+        }
     </View>)
 
 
 
-  if(isLoading || loading ){
+  if (isLoading || loading) {
     return (
       <MainContainer>
-            
-          <View className="flex-1 items-center justify-center">
-                <View className="">
 
-                   <Animated.View style={animatedStyle} className="items-center justify-center">
-                  
-                  <Text className="font-lalezar text-slate-700 text-[62px]   text-center">ماتشي</Text>
-                  <Image source={images.path} resizeMode='contain' className="absolute w-[160px] h-[20px]  -bottom-2   " />
-                  </Animated.View>
-                  </View>
+        <View className="flex-1 items-center justify-center">
+          <View className="">
 
-        
-                
+            <Animated.View style={animatedStyle} className="items-center justify-center">
+
+
+              <Text className="font-lalezar text-slate-700 text-[62px]   text-center">ماتشي</Text>
+              <Image source={images.path} resizeMode='contain' className="absolute w-[160px] h-[20px]  -bottom-2   " />
+
+            </Animated.View>
           </View>
-           
+
+
+
+        </View>
+
       </MainContainer>
     )
   }
@@ -115,21 +126,29 @@ export default function Index() {
         <View className="flex-1 flex justify-around ">
           <View >
             <View>
-              <View className="flex-row-reverse justify-center">
-                <Text className="font-lalezar text-slate-700 text-5xl pt-4  text-center">ماتشي</Text>
-              </View>
+
+              <LottieView
+                source={require('@/assets/lotties/matchy.json')}
+                autoPlay
+                loop
+                style={{ width: wp(50), height: hp(28), alignSelf: 'center' }}
+
+              />
+              <Text className="font-lalezar text-slate-700 text-5xl pt-4  text-center">ماتشي</Text>
+              <Image source={images.path} resizeMode='contain' className="absolute w-[128px] h-[15px]  -bottom-2  right-[120px] " />
+
+
             </View>
 
-            <Image source={images.path} resizeMode='contain' className="absolute w-[128px] h-[15px]  -bottom-2  right-[120px] " />
 
           </View>
 
 
 
+          <View>
+            {loading ? <Loading /> : <MainBtns />}
 
-          {loading ? <Loading /> : <MainBtns />}
-
-
+          </View>
 
         </View>
 

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import React, { useState } from 'react';
-import { Image, FlatList, Text, View, StyleSheet, ActivityIndicator } from 'react-native';
+import React, { useState, useRef, useEffect } from 'react';
+import { Image, FlatList, Text, View, StyleSheet, ActivityIndicator, Animated, Easing } from 'react-native';
 import { refillHearts } from '~/actions/user-progress';
 import { Button } from '~/components/ui/button';
 import { Progress, ProgressFilledTrack } from '~/components/ui/progresss';
@@ -21,6 +21,36 @@ type ShopItem = {
   icon: any;
   colors: readonly [string, string];
   customContent: React.ReactNode;
+};
+
+// PulseCard animation from quests.tsx
+const PulseCard = ({ children, style }: { children: React.ReactNode; style?: any }) => {
+  const pulseAnim = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    const pulse = Animated.sequence([
+      Animated.timing(pulseAnim, {
+        toValue: 1.03,
+        duration: 1000,
+        easing: Easing.ease,
+        useNativeDriver: true,
+      }),
+      Animated.timing(pulseAnim, {
+        toValue: 1,
+        duration: 1000,
+        easing: Easing?.ease || undefined,
+        useNativeDriver: true,
+      })
+    ]);
+    Animated.loop(pulse).start();
+    return () => {
+      pulseAnim.stopAnimation();
+    };
+  }, []);
+
+  return (
+    <Animated.View style={[style, { transform: [{ scale: pulseAnim }] }]}>{children}</Animated.View>
+  );
 };
 
 const Items = ({ hearts, points, setRefresh }: Props) => {
@@ -103,19 +133,18 @@ const Items = ({ hearts, points, setRefresh }: Props) => {
   ];
 
   const renderItem = ({ item }: { item: ShopItem }) => (
-    <View
-      
-      style={styles.card}
-    >
-      <View style={styles.cardHeader}>
-        <Image
-          source={item.icon}
-          style={styles.cardIcon}
-        />
-        <Text style={styles.cardTitle}>{item.title}</Text>
+    <PulseCard style={styles.card}>
+      <View>
+        <View style={styles.cardHeader}>
+          <Image
+            source={item.icon}
+            style={styles.cardIcon}
+          />
+          <Text style={styles.cardTitle}>{item.title}</Text>
+        </View>
+        {item.customContent}
       </View>
-      {item.customContent}
-    </View>
+    </PulseCard>
   );
 
   return (

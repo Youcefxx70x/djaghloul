@@ -149,13 +149,15 @@ const ProfileScreen: React.FC = () => {
           </View>
           
         </View>
-        {/* <LottieView
-              source={require('@/assets/lotties/a.json')}
-              autoPlay
-              loop
-              style={styles.lottie}
-
-            /> */}
+        <LottieView
+                      source={require('@/assets/lotties/statistics.json')}
+                      autoPlay
+                      loop
+                      style={{ width: wp(60), height: hp(25), position: 'absolute', bottom: hp(0),alignSelf: 'center'
+                        
+                       }}
+                      
+                    />
       </MainContainer>
     </>
   );

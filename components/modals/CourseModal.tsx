@@ -67,7 +67,7 @@ import { hp, wp } from "~/helpers/common"
             </AlertDialogHeader>
             <AlertDialogBody >
                  <LottieView
-                            source={require('@/assets/lotties/a.json')}
+                            source={require('@/assets/lotties/dog.json')}
                             autoPlay
                             loop
                             style={{ width: wp(30), height: hp(15),  }}

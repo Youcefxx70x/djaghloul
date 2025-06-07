@@ -90,181 +90,184 @@ const Step1 = ({
     );
   };
   return (
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-      <SafeAreaView style={styles.container}>
-        <StatusBar barStyle="dark-content" translucent={false} />
-        <HeaderBar
-          first={
-            <TouchableOpacity onPress={() => router.back()} style={{padding:18}}>
-              <AntDesign name="arrowleft" size={24} color="black" />
-            </TouchableOpacity>
-          }
-        />
+    <SafeAreaView style={styles.container}>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+        <View style={{ flex: 1 }}>
+          <StatusBar barStyle="dark-content" translucent={false} />
+          <HeaderBar
+            first={
+              <TouchableOpacity onPress={() => router.back()} style={{ padding: 18 }}>
+                <AntDesign name="arrowleft" size={24} color="black" />
+              </TouchableOpacity>
+            }
+          />
 
-        <KeyboardAvoidingView
-          style={styles.keyboardAvoidingView}
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
-        >
-          <View style={styles.content}>
-            <LottieView
-              source={require('@/assets/lotties/book.json')}
-              autoPlay
-              loop
-              style={styles.lottie}
-            />
-            <Text style={styles.title}>انشاء حساب جديد</Text>
-
-            
-
-            <View style={styles.formContainer}>
-              <Text style={styles.label}>ادخل بريدك الالكتروني</Text>
-              <Controller
-                control={control}
-                name="email"
-                rules={{
-                  required: 'الايمايل الزامي',
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: 'الايمايل غير صالح',
-                  },
-                }}
-                render={({ field: { onChange, value, onBlur } }) => {
-                  const [isFocused, setIsFocused] = React.useState(false);
-                  return (
-                    <View
-                      style={[
-                        styles.inputContainer,
-                        errors.email && styles.inputError,
-                        isFocused && styles.inputFocused,
-                      ]}
-                    >
-                      <Fontisto
-                        name="email"
-                        size={24}
-                        style={{ paddingRight: wp(2) }}
-                      />
-                      <TextInput
-                        style={styles.input}
-                        placeholder="البريد الالكتروني"
-                        value={value}
-                        onChangeText={onChange}
-                        onBlur={() => {
-                          onBlur();
-                          setIsFocused(false);
-                        }}
-                        onFocus={() => setIsFocused(true)}
-                        keyboardType="email-address"
-                        textContentType="emailAddress"
-                        returnKeyType="next"
-                      />
-                    </View>
-                  );
-                }}
+          <KeyboardAvoidingView
+            style={styles.keyboardAvoidingView}
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+          >
+            <View style={styles.content}>
+              <LottieView
+                source={require('@/assets/lotties/book.json')}
+                autoPlay
+                loop
+                style={styles.lottie}
               />
-              {renderErrorMessage(errors.email?.message)}
+              <Text style={styles.title}>انشاء حساب جديد</Text>
 
-              <Text style={styles.label}>ادخل كلمة السر</Text>
-              <Controller
-                control={control}
-                name="password"
-                rules={{
-                  required: 'كلمة السر الزامية',
-                  minLength: {
-                    value: 6,
-                    message: 'كلمة سر قصيرة جدا، يجب ان تكون 6 احرف على الاقل',
-                  },
-                }}
-                render={({ field: { onChange, value, onBlur } }) => {
-                  const [isFocused, setIsFocused] = React.useState(false);
-                  return (
-                    <View
-                      style={[
-                        styles.inputContainer,
-                        errors.password && styles.inputError,
-                        isFocused && styles.inputFocused,
-                      ]}
-                    >
-                      <Fontisto
-                        name="locked"
-                        size={24}
-                        style={{ paddingRight: wp(2) }}
-                      />
-                      <TextInput
-                        style={styles.input}
-                        placeholder="كلمة السر"
-                        value={value}
-                        onChangeText={onChange}
-                        onBlur={() => {
-                          onBlur();
-                          setIsFocused(false);
-                        }}
-                        onFocus={() => setIsFocused(true)}
-                        secureTextEntry
-                        textContentType="password"
-                        returnKeyType="next"
-                      />
-                    </View>
-                  );
-                }}
-              />
-              {renderErrorMessage(errors.password?.message)}
 
-              <Text style={styles.label}>أكد كلمة السر</Text>
-              <Controller
-                control={control}
-                name="passwordConf"
-                rules={{
-                  required: 'التأكيد الزامي',
-                  validate: value =>
-                    value === password || "كلمة السر غير متطابقة",
-                }}
-                render={({ field: { onChange, value, onBlur } }) => {
-                  const [isFocused, setIsFocused] = React.useState(false);
-                  return (
-                    <View
-                      style={[
-                        styles.inputContainer,
-                        errors.passwordConf && styles.inputError,
-                        isFocused && styles.inputFocused,
-                      ]}
-                    >
-                      <Fontisto
-                        name="locked"
-                        size={24}
-                        style={{ paddingRight: wp(2) }}
-                      />
-                      <TextInput
-                        style={styles.input}
-                        placeholder="تأكيد كلمة السر"
-                        value={value}
-                        onChangeText={onChange}
-                        onBlur={() => {
-                          onBlur();
-                          setIsFocused(false);
-                        }}
-                        onFocus={() => setIsFocused(true)}
-                        secureTextEntry
-                        returnKeyType="done"
-                      />
-                    </View>
-                  );
-                }}
-              />
-              {renderErrorMessage(errors.passwordConf?.message)}
 
-              <Button
-                style={styles.registerButton}
-                variant="primary"
-                onPress={handleSubmit(onSubmit)}
-              >
-                <Text className="font-lalezar text-2xl text-white">تسجيل</Text>
-              </Button>
+              <View style={styles.formContainer}>
+                <Text style={styles.label}>ادخل بريدك الالكتروني</Text>
+                <Controller
+                  control={control}
+                  name="email"
+                  rules={{
+                    required: 'الايمايل الزامي',
+                    pattern: {
+                      value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                      message: 'الايمايل غير صالح',
+                    },
+                  }}
+                  render={({ field: { onChange, value, onBlur } }) => {
+                    const [isFocused, setIsFocused] = React.useState(false);
+                    return (
+                      <View
+                        style={[
+                          styles.inputContainer,
+                          errors.email && styles.inputError,
+                          isFocused && styles.inputFocused,
+                        ]}
+                      >
+                        <Fontisto
+                          name="email"
+                          size={24}
+                          style={{ paddingRight: wp(2) }}
+                        />
+                        <TextInput
+                          style={styles.input}
+                          placeholder="البريد الالكتروني"
+                          value={value}
+                          onChangeText={onChange}
+                          onBlur={() => {
+                            onBlur();
+                            setIsFocused(false);
+                          }}
+                          onFocus={() => setIsFocused(true)}
+                          keyboardType="email-address"
+                          textContentType="emailAddress"
+                          returnKeyType="next"
+                        />
+                      </View>
+                    );
+                  }}
+                />
+                {renderErrorMessage(errors.email?.message)}
+
+                <Text style={styles.label}>ادخل كلمة السر</Text>
+                <Controller
+                  control={control}
+                  name="password"
+                  rules={{
+                    required: 'كلمة السر الزامية',
+                    minLength: {
+                      value: 6,
+                      message: 'كلمة سر قصيرة جدا، يجب ان تكون 6 احرف على الاقل',
+                    },
+                  }}
+                  render={({ field: { onChange, value, onBlur } }) => {
+                    const [isFocused, setIsFocused] = React.useState(false);
+                    return (
+                      <View
+                        style={[
+                          styles.inputContainer,
+                          errors.password && styles.inputError,
+                          isFocused && styles.inputFocused,
+                        ]}
+                      >
+                        <Fontisto
+                          name="locked"
+                          size={24}
+                          style={{ paddingRight: wp(2) }}
+                        />
+                        <TextInput
+                          style={styles.input}
+                          placeholder="كلمة السر"
+                          value={value}
+                          onChangeText={onChange}
+                          onBlur={() => {
+                            onBlur();
+                            setIsFocused(false);
+                          }}
+                          onFocus={() => setIsFocused(true)}
+                          secureTextEntry
+                          textContentType="password"
+                          returnKeyType="next"
+                        />
+                      </View>
+                    );
+                  }}
+                />
+                {renderErrorMessage(errors.password?.message)}
+
+                <Text style={styles.label}>أكد كلمة السر</Text>
+                <Controller
+                  control={control}
+                  name="passwordConf"
+                  rules={{
+                    required: 'التأكيد الزامي',
+                    validate: value =>
+                      value === password || "كلمة السر غير متطابقة",
+                  }}
+                  render={({ field: { onChange, value, onBlur } }) => {
+                    const [isFocused, setIsFocused] = React.useState(false);
+                    return (
+                      <View
+                        style={[
+                          styles.inputContainer,
+                          errors.passwordConf && styles.inputError,
+                          isFocused && styles.inputFocused,
+                        ]}
+                      >
+                        <Fontisto
+                          name="locked"
+                          size={24}
+                          style={{ paddingRight: wp(2) }}
+                        />
+                        <TextInput
+                          style={styles.input}
+                          placeholder="تأكيد كلمة السر"
+                          value={value}
+                          onChangeText={onChange}
+                          onBlur={() => {
+                            onBlur();
+                            setIsFocused(false);
+                          }}
+                          onFocus={() => setIsFocused(true)}
+                          secureTextEntry
+                          returnKeyType="done"
+                        />
+                      </View>
+                    );
+                  }}
+                />
+                {renderErrorMessage(errors.passwordConf?.message)}
+
+                <Button
+                  style={styles.registerButton}
+                  variant="primary"
+                  onPress={handleSubmit(onSubmit)}
+                >
+                  <Text className="font-lalezar text-2xl text-white">تسجيل</Text>
+                </Button>
+              </View>
             </View>
-          </View>
-        </KeyboardAvoidingView>
-      </SafeAreaView>
-    </TouchableWithoutFeedback>
+          </KeyboardAvoidingView>
+        </View>
+      </TouchableWithoutFeedback>
+
+    </SafeAreaView>
   );
 };
 
@@ -278,16 +281,21 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingHorizontal: wp(5),
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "white",
+    paddingHorizontal: wp(4),
   },
   formContainer: {
-    flex: 1,
-    justifyContent: 'center',
+    width: '100%',
+    paddingHorizontal: wp(2),
+    marginTop: hp(3),
   },
   lottie: {
     width: wp(55),
     height: wp(50),
     alignSelf: 'center',
+    marginBottom: hp(2),
   },
   title: {
     color: '#38BDF8',
@@ -297,12 +305,11 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: hp(2.2),
-    marginLeft: wp(2),
-    marginBottom: hp(1),
+    marginTop: hp(1),
     color: '#333',
     fontFamily: 'Lalezar_400Regular',
     textAlign: 'right',
-  },  
+  },
   inputContainer: {
     flexDirection: "row-reverse",
 
@@ -349,6 +356,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderWidth: 1,
     marginTop: hp(2),
+    marginBottom: hp(4),
   },
 });
 

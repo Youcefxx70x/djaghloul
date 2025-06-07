@@ -20,6 +20,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MainContext } from '../context/Context';
 import ChallengeModal from '~/components/modals/challengeModal';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import CorrectLottie from '@/components/CorrectLootie'; 
+
 type Props = {
   initialLessonId: number;
   initialLessonChallenges: any[];
@@ -74,6 +76,8 @@ const Quiz: React.FC<Props> = ({
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const progressAnim = useRef(new Animated.Value(initialPercentage)).current;
+  const [showAnimation, setShowAnimation] = useState(false);
+
 
   const { play: playCorrectSound } = useSoundEffect(require('~/assets/sounds/correct.wav'));
   const { play: playIncorrectSound } = useSoundEffect(require('~/assets/sounds/incorrect.wav'));
@@ -152,6 +156,7 @@ const DATE_KEY = 'last_updated_date';
   };
 
   const handleLessonComplete = async () => {
+    setShowAnimation(true);
     // Check if lesson was completed perfectly (no hearts lost)
     if (hearts === startingHearts) {
       const today = new Date().toDateString();
@@ -168,7 +173,10 @@ const DATE_KEY = 'last_updated_date';
 
     await playCompleteSound();
     await refetch();
-    router.replace('/learn');
+    
+      setShowAnimation(false);
+      router.replace('/learn');
+    
   };
 
   const renderCurrent = () => {
@@ -274,6 +282,7 @@ const DATE_KEY = 'last_updated_date';
             speak={speak}
           />
         )}
+        {showAnimation && <CorrectLottie />}
       </View>
     </>
   );
