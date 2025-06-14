@@ -1,11 +1,7 @@
 import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View,Text,Image, FlatList, ImageSourcePropType } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming,Easing } from 'react-native-reanimated';
-import Book from './year_svg_png/book.png'
-import Girl from './year_svg_png/girl.png'
-import Teacher from './year_svg_png/teacher.png'
-import Female from './year_svg_png/female.png'
-import Rocket from './year_svg_png/rocket.png'
+
 import { Button } from '~/components/ui/button';
 import { ScrollView } from 'react-native-gesture-handler';
 import { supabase } from '~/lib/supabase';
@@ -19,8 +15,8 @@ const Step3 = ({years}:any) => {
     const [selectedYear, setSelectedYear] = useState<any>(1);
     const [loading ,setLoading]=useState(false)
     const {session,profile,setConf}=useContext(AuthContext)
-    console.log(session)
-    console.log(profile)
+    //console.log(session)
+    //console.log(profile)
     console.log("year",years)
 
     const finalizeProfileSetup= useCallback(async()=>{
@@ -30,7 +26,6 @@ const Step3 = ({years}:any) => {
         try{
             const updates={id:profile.id ,selected_year:selectedYear,onboarding_status:true, updated_at: new Date()}
             const {error} = await supabase.from('profiles').upsert(updates)
-            console.log(data)
             console.log(error)
             if (error) {
                 throw error
@@ -45,16 +40,14 @@ const Step3 = ({years}:any) => {
     },[session as Session])  
 
     function viewableChange({viewableItems}:any){
-        console.log("viewableItems",viewableItems.length)
+        //console.log("viewableItems",viewableItems.length)
         if (viewableItems.length > 0) {
             setActiveItem(viewableItems[0].key);
         }
     }
 
-    console.log(Book)
-    const data=[{id:1,year:1,text:'year1',available:true,icon:Book},{id:2,year:2,text:'year2',available:false,icon:Girl},{id:3,year:3,text:'year3',available:false,icon:Teacher},{id:4,year:4,text:'year4',available:false,icon:Rocket},{id:5,year:5,text:'year5',available:false,icon:Female}]
-    console.log(data[0].icon)
-    const [activeItem,setActiveItem]=useState(data[0])
+
+    const [activeItem,setActiveItem]=useState(years[0].id);
     
     return (
         <View className="flex-col-reverse justify-start h-full items-start overflow-hidden flex-1">
@@ -187,7 +180,8 @@ const Component=({item,activeItem,setSelectedYear,selectedYear}:any)=> {
             >
                 <View style={itemStyles.imageContainer}>
                     <Image 
-                        source={getIcon(item.icon)}  
+                        source={typeof item.icon === 'string' ? { uri: item.icon } : item.icon}
+                        className="rounded-lg"  
                         resizeMode='cover' 
                         style={itemStyles.image}  
                     />
@@ -266,15 +260,6 @@ const itemStyles = StyleSheet.create({
     },
 });
 
-const getIcon = (iconName:string) => {
-    switch(iconName) {
-        case 'book': return require('./year_svg_png/book.png');
-        case 'teacher': return require('./year_svg_png/teacher.png');
-        case 'female': return require('./year_svg_png/female.png');
-        case 'rocket': return require('./year_svg_png/rocket.png');
-        case 'girl': return require('./year_svg_png/girl.png');
-        default: return require('./year_svg_png/book.png');
-    }
-}
+
 
 export default Step3;

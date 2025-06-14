@@ -16,7 +16,7 @@ type Props = {
 const Header = ({ hearts, percentage, hasActiveSubscription,refetch }: Props) => {
     const {open}=useExitModal()
     return (
-        <View className="pt-[20px] lg:pt-[50px] px-[20px] w-full flex-row items-center justify-around max-w-[1140px] mx-auto gap-4 bg-[#fff]">
+        <View className=" px-[20px] w-full flex-row items-center justify-around  mx-auto gap-4 bg-[#fff] ">
                     <View className="flex-1 flex-row justify-center items-center mr-1 gap-2 px-4">
                     <TouchableOpacity onPress={()=>{
                         console.log("pressed")

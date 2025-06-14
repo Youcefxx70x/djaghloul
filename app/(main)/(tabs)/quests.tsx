@@ -9,6 +9,7 @@ import {
     Animated,
     Easing,
     ViewStyle,
+    SafeAreaView,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { hp, wp } from '~/helpers/common';
@@ -121,6 +122,7 @@ const ShimmerEffect = ({ progress = 1 }) => {
                     transform: [{ translateX }],
                     backgroundColor: 'rgba(255, 255, 255, 0.3)',
                     width: wp(20),
+                    height: hp(6),
                     left: 0,
                 }
             ]}
@@ -363,6 +365,7 @@ export default function DailyChallengesScreen() {
     };
 
     return (
+        <SafeAreaView style={{flex:1}}>
         <View style={styles.container}>
             <LinearGradient
                 colors={['#FFA500', '#FFA500']}
@@ -381,50 +384,84 @@ export default function DailyChallengesScreen() {
                     </View>
                 </View>
 
-                <LinearGradient
-                    colors={['purple', 'purple']}
-                    start={{ x: 1, y: 1 }}
-                    end={{ x: 1, y: 0 }}
-                    style={styles.statsCard}
-                >
-                    <View style={styles.statsCardContent}>
-                        <View style={styles.statsRow}>
+                {/* Redesigned 200 points challenge card to match other challenge cards */}
+                <PulseCard style={styles.challengeCard}>
+                    <LinearGradient
+                        colors={claimedPoints ? ['#90EE90', '#98FB98'] : ['#FFFFFF', '#F5F5F5']}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 1 }}
+                        style={styles.cardGradient}
+                    >
+                        <View style={styles.cardHeader}>
                             <Image 
                                 source={require('@/assets/icons/flash.png')} 
-                                style={styles.statsValue}
+                                style={[
+                                    styles.cardIcon,
+                                    claimedPoints && { tintColor: '#228B22' }
+                                ]}
                             />
-                            <Text style={styles.statsLabel}>احصل على 200 نقطة</Text>
+                            <Text style={[
+                                styles.cardTitle,
+                                claimedPoints && { color: '#228B22' }
+                            ]}>احصل على 200 نقطة</Text>
                         </View>
-                        <TouchableOpacity 
-                            style={styles.progressBarContainer}
-                            onPress={handlePointsClaim}
-                            disabled={dailyPoints < POINTS_TARGET || claimedPoints || pending}
-                        >
-                            <Progress.Bar
-                                progress={Math.min(dailyPoints / POINTS_TARGET, 1)}
-                                width={wp(80)}
-                                color={dailyPoints >= POINTS_TARGET ? "#58CC02" : "#FF8C00"}
-                                unfilledColor="#eee"
-                                height={hp(5)}
-                                borderRadius={6}
-                                style={styles.statsProgressBar}
-                            />
-                            <View style={[styles.progressBarOverlay, { width: wp(80) * Math.min(dailyPoints / POINTS_TARGET, 1) }]}>
-                                <ShimmerEffect progress={Math.min(dailyPoints / POINTS_TARGET, 1)} />
+
+                        <View style={styles.progressContainer}>
+                            <View style={styles.progressBarWrapper}>
+                                <Progress.Bar
+                                    progress={Math.min(dailyPoints / POINTS_TARGET, 1)}
+                                    width={wp(80)}
+                                    color={dailyPoints >= POINTS_TARGET ? "#58CC02" : "#FF8C00"}
+                                    unfilledColor={claimedPoints ? "#E8F5E9" : "#eee"}
+                                    height={hp(6)}
+                                    borderRadius={wp(3)}
+                                    borderWidth={0}
+                                    style={styles.progressBar}
+                                />
+                                <View style={[styles.progressBarOverlay, { width: wp(80) * Math.min(dailyPoints / POINTS_TARGET, 1) }]}> 
+                                    <ShimmerEffect progress={Math.min(dailyPoints / POINTS_TARGET, 1)} />
+                                </View>
+                                <View style={styles.progressTextOverlay}>
+                                    <Text style={[
+                                        styles.progressText,
+                                        dailyPoints >= POINTS_TARGET && styles.completedText,
+                                        { color: 'white' }
+                                    ]}>
+                                        {claimedPoints ? "مكتمل" : 
+                                            dailyPoints >= POINTS_TARGET ? "اضغط للمطالبة بالنقاط" : 
+                                            `${dailyPoints}/200`}
+                                    </Text>
+                                </View>
                             </View>
-                            <View style={styles.statsTextOverlay}>
+                        </View>
+
+                        <TouchableOpacity
+                            style={[
+                                styles.claimButton,
+                                (dailyPoints < POINTS_TARGET || claimedPoints || pending) && styles.buttonDisabled,
+                                claimedPoints && styles.claimedButton
+                            ]}
+                            disabled={dailyPoints < POINTS_TARGET || claimedPoints || pending}
+                            onPress={handlePointsClaim}
+                        >
+                            <View style={styles.claimButtonContent}>
+                                <Image 
+                                    source={require('@/assets/icons/flash.png')} 
+                                    style={[
+                                        styles.flashIcon,
+                                        claimedPoints && { tintColor: '#228B22' }
+                                    ]} 
+                                />
                                 <Text style={[
-                                    styles.statsValueInBar,
-                                    dailyPoints >= POINTS_TARGET && !claimedPoints && styles.claimText
+                                    styles.claimButtonText,
+                                    claimedPoints && { color: '#228B22' }
                                 ]}>
-                                    {claimedPoints ? "تم الاستلام" : 
-                                     dailyPoints >= POINTS_TARGET ? "اضغط للمطالبة بالنقاط" : 
-                                     `${dailyPoints}/200`}
+                                    {claimedPoints ? 'تم الاستلام اليوم' : `احصل على 50 نقطة`}
                                 </Text>
                             </View>
                         </TouchableOpacity>
-                    </View>
-                </LinearGradient>
+                    </LinearGradient>
+                </PulseCard>
             </LinearGradient>
 
             <View style={styles.challengesList}>
@@ -443,6 +480,7 @@ export default function DailyChallengesScreen() {
                 onClose={() => setShowAlert(false)}
             />
         </View>
+        </SafeAreaView>
     );
 }
 
@@ -452,8 +490,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#f5f5f5',
     },
     header: {
-        padding: 15,
-        paddingTop: hp(5),
+        paddingTop: hp(2),
         borderBottomLeftRadius: 40,
         borderBottomRightRadius: 40,
     },

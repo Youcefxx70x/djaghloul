@@ -30,7 +30,7 @@ const List = ({ item, Press, activeCourseId, disabled, hor }: Props) => {
       onPress={() => Press(Number(item.id))}
     >
       <ImageBackground
-        source={getImage(item.image_src)}
+        source={{ uri: item.image_src }}
         resizeMode="cover"
         className="flex-1 justify-end"
       >
@@ -52,17 +52,7 @@ const List = ({ item, Press, activeCourseId, disabled, hor }: Props) => {
 
 export default List;
 
-// Map image names to actual requires
-const getImage = (iconName: string) => {
-  switch (iconName) {
-    case '~/assets/imgs/books/math.jpg':
-      return require('~/assets/imgs/books/math.jpg');
-    case '~/assets/imgs/books/arabe.jpg':
-      return require('~/assets/imgs/books/arabe.jpg');
-    default:
-      return require('~/assets/imgs/books/math.jpg'); // Fallback
-  }
-};
+
 
 const styles = StyleSheet.create({
   base: {
@@ -70,12 +60,12 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     shadowColor: 'black',
     shadowOffset: {
-      width: 0,
-      height: 2,
+      width: 5,
+      height: 5,
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-    elevation: 5,
+    elevation: 10,
   },
   disabled: {
     opacity: 0.5,
@@ -83,8 +73,10 @@ const styles = StyleSheet.create({
   },
   vertical: {
     width: '100%',
-    height: 259,
+    height: hp(30),
     marginVertical: 16,
+    borderWidth: 1,
+    
   },
   horizontal: {
     width: wp(40),

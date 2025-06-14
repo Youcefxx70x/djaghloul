@@ -20,8 +20,8 @@ const MainContainer = ({children}:{children?:React.ReactNode}) => {
 }
 const styles = StyleSheet.create({
     container: {
-      paddingTop: hp(2),
-      paddingHorizontal: wp(1),
+      
+      
       //paddingBottom: hp(2),
     },});
 

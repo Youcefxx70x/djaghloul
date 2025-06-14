@@ -4,27 +4,25 @@ import {
   Text,
   PanResponder,
   Animated,
-  StyleSheet,
   LayoutRectangle,
   TouchableOpacity,
   Image,
   ImageSourcePropType,
 } from 'react-native';
 import { Button } from '~/components/ui/button';
-import { hp } from '~/helpers/common';
+import { hp, wp } from '~/helpers/common';
 
 // Shape assets
 const SHAPE_ICONS: Record<string, ImageSourcePropType> = {
   circle: require('@/assets/images/pinch.png'),
   square: require('@/assets/images/square.png'),
   triangle: require('@/assets/images/triangle.png'),
-
   woodn: require('@/assets/images/woodn.jpg'),
   eggs: require('@/assets/images/eggs.png'),
   wal: require('@/assets/images/wal.png'),
-   bullerdred: require('@/assets/images/bullered.png'),
-   bullerdblue: require('@/assets/images/bullerdblue.png'),
-   bullerdgreen: require('@/assets/images/bullerdgreen.png'),
+  bullerdred: require('@/assets/images/bullered.png'),
+  bullerdblue: require('@/assets/images/bullerdblue.png'),
+  bullerdgreen: require('@/assets/images/bullerdgreen.png'),
 };
 
 interface DragDropScreenProps {
@@ -48,9 +46,9 @@ type PlacedShape = {
   isInitial?: boolean;
 };
 
-const SHAPE_SIZE = hp(10);
-const DROP_ZONE_SHAPE_SIZE = hp(10.5);
-const MAX_USER_SHAPES = 8;
+const SHAPE_SIZE = wp(16);
+const DROP_ZONE_SHAPE_SIZE = wp(16);
+const MAX_USER_SHAPES = 16;
 
 
 const DragDropScreen: React.FC<DragDropScreenProps> = ({
@@ -61,6 +59,8 @@ const DragDropScreen: React.FC<DragDropScreenProps> = ({
 }) => {
   const [initialShapes, setInitialShapes] = useState<PlacedShape[]>([]);
   const [userShapes, setUserShapes] = useState<PlacedShape[]>([]);
+    const bounceAnim = useRef(new Animated.Value(0)).current;
+  
   const [dropZoneLayout, setDropZoneLayout] = useState<LayoutRectangle | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'correct' | 'wrong' | null; message: string }>({
     type: null,
@@ -72,6 +72,21 @@ const DragDropScreen: React.FC<DragDropScreenProps> = ({
 
   // Initialize shapes when challenge changes
   useEffect(() => {
+    Animated.loop(
+          Animated.sequence([
+            Animated.timing(bounceAnim, {
+              toValue: 1,
+              duration: 600,
+              useNativeDriver: true,
+              
+            }),
+            Animated.timing(bounceAnim, {
+              toValue: 0,
+              duration: 600,
+              useNativeDriver: true,
+            }),
+          ])
+        ).start();
     const newInitial: PlacedShape[] = [];
     Object.entries(initialConfig).forEach(([type, count]) => {
       for (let i = 0; i < count; i++) {
@@ -87,16 +102,16 @@ const DragDropScreen: React.FC<DragDropScreenProps> = ({
     setFeedback({ type: null, message: '' });
   }, [challenge.id]);
 
-const handleDrop = (type: string) => {
-  setUserShapes(prev => {
-    if (prev.length >= MAX_USER_SHAPES) return prev;
-    return [...prev, {
-      type,
-      id: `user-${type}-${Date.now()}`,
-    }];
-  });
-  setFeedback({ type: null, message: '' });
-};
+  const handleDrop = (type: string) => {
+    setUserShapes(prev => {
+      if (prev.length >= MAX_USER_SHAPES) return prev;
+      return [...prev, {
+        type,
+        id: `user-${type}-${Date.now()}`,
+      }];
+    });
+    setFeedback({ type: null, message: '' });
+  };
 
 
   const handleRemove = (id: string) => {
@@ -113,7 +128,7 @@ const handleDrop = (type: string) => {
     );
 
     const isCorrect = countsCorrect.every(Boolean);
-    
+
     await speak(isCorrect ? "صَحيحْ" : "خَطأ");
     setFeedback({
       type: isCorrect ? 'correct' : 'wrong',
@@ -135,8 +150,8 @@ const handleDrop = (type: string) => {
         const inZone = dropZoneLayout &&
           pageX >= dropZoneLayout.x &&
           pageX <= dropZoneLayout.x + dropZoneLayout.width &&
-          pageY >= dropZoneLayout.y+hp(15) &&
-          pageY <= dropZoneLayout.y + dropZoneLayout.height+hp(18);
+          pageY >= dropZoneLayout.y + hp(15) &&
+          pageY <= dropZoneLayout.y + dropZoneLayout.height + hp(18);
 
         if (inZone) handleDrop(type);
         Animated.spring(pan, { toValue: { x: 0, y: 0 }, useNativeDriver: false }).start();
@@ -150,137 +165,86 @@ const handleDrop = (type: string) => {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.questionText}>{challenge.question}</Text>
+    <View className="flex-1 justify-around">
+      <Text className="text-[26px] text-center text-[#2D2D2D] font-lalezar">
+        {challenge.question}
+      </Text>
 
-      <Text style={styles.countText}>
-        {Object.entries(requiredShapes)
-          .map(([type, req]) => `${type} × ${req}`)
-          .join(' ')}
+      <Text className="text-center text-2xl text-black font-bold
+       bg-yellow-400 p-1 rounded-2xl">
+        {challenge.explanation}
       </Text>
 
       <View
         ref={dropZoneRef}
-        style={styles.dropZone}
+        className="self-center h-[47%] w-[90%] bg-[#F0F4F3] rounded-2xl border-[3px] border-[#E5E5E5] p-4"
         onLayout={e => setDropZoneLayout(e.nativeEvent.layout)}
       >
-        <View style={styles.placedShapesContainer}>
+        <View className="flex-row flex-wrap items-center">
           {[...initialShapes, ...userShapes].map(shape => (
             <TouchableOpacity
               key={shape.id}
               onPress={() => !shape.isInitial && handleRemove(shape.id)}
-              style={styles.shapeWrapper}
+              className="m-1"
             >
               <Image
                 source={SHAPE_ICONS[shape.type]}
-                style={styles.dropZoneImage}
+                style={{ width: DROP_ZONE_SHAPE_SIZE, height: DROP_ZONE_SHAPE_SIZE }}
                 resizeMode="contain"
               />
             </TouchableOpacity>
           ))}
         </View>
       </View>
-
-      <View style={styles.shapesContainer}>
+       <Animated.View
+               style={{
+                 transform: [{
+                   translateY: bounceAnim.interpolate({
+                     inputRange: [0, 1],
+                     outputRange: [0, -10]
+                   })
+                 }]
+               }}
+             >
+      <View className="flex-row justify-around py-5 rounded-2xl bg-[#d8e7e3] border-[3px] border-green-600">
         {Object.keys(requiredShapes).map(type => {
           const { pan, panResponder } = createPanResponder(type);
           return (
             <Animated.View
               key={type}
               {...panResponder.panHandlers}
-              style={[pan.getLayout(), styles.draggableShape]}
+              style={[
+                pan.getLayout(),
+                {
+                  width: SHAPE_SIZE,
+                  height: SHAPE_SIZE,
+                  shadowColor: '#000',
+                  shadowOffset: { width: 0, height: 2 },
+                  shadowOpacity: 0.1,
+                  shadowRadius: 8,
+                  elevation: 5,
+                  
+                },
+              ]}
             >
-              <Image source={SHAPE_ICONS[type]} style={styles.draggableImage} />
+              <Image 
+                source={SHAPE_ICONS[type]} 
+                style={{ width: SHAPE_SIZE, height: SHAPE_SIZE }} 
+              />
             </Animated.View>
           );
         })}
       </View>
-
+        </Animated.View>
       {checkBtnDisplay && (
-      
-          <Button variant={'secondary'} className='h-[10%] pt-5 rounded-xl' onPress={checkAnswer}>
-            <Text className='font-lalezar text-2xl text-white'>
+        <Button variant={'secondary'} className='h-[10%] pt-5 rounded-xl ' onPress={checkAnswer}>
+          <Text className='font-lalezar text-2xl text-white'>
             {feedback.type === 'wrong' ? 'Try Again' : 'Check Answer'}
-            </Text>
-          </Button>
-      )}
-
-      {feedback.type && (
-        <Text style={[
-          styles.feedbackText,
-          feedback.type === 'correct' ? styles.correctFeedback : styles.wrongFeedback
-        ]}>
-          {feedback.message}
-        </Text>
+          </Text>
+        </Button>
       )}
     </View>
   );
 };
-
-// Styles remain the same as previous version
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'space-around'},
-  questionText: {
-    fontSize: 24,
-    fontWeight: '700',
-    textAlign: 'center',
-    color: '#2D2D2D',
-    marginVertical: 8,
-  },
-  countText: { textAlign: 'center', marginBottom: 12, fontSize: 16, color: '#555' },
-  dropZone: {
-    alignSelf: 'center',
-    height:'47%',
-    width: '90%',
-    backgroundColor: '#F0F4F3',
-    borderRadius: 16,
-    borderWidth: 3,
-    borderColor: '#E5E5E5',
-    padding: 10,
-    marginVertical: 10,
-    
-    
-  },
-  placedShapesContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-  },
-  shapeWrapper: { margin: 4 },
-  shapesContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    paddingVertical: 20,
-    borderRadius: 16,
-    backgroundColor: '#E2FFCD',
-    borderWidth: 3,
-    borderColor: 'green',
-  },
-  draggableShape: {
-    width: SHAPE_SIZE,
-    height: SHAPE_SIZE,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 5,
-  },
-  draggableImage: { width: SHAPE_SIZE, height: SHAPE_SIZE },
-  dropZoneImage: { width: DROP_ZONE_SHAPE_SIZE, height: DROP_ZONE_SHAPE_SIZE },
-  button: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 12,
-    elevation: 3,
-    height: hp(7),
-     paddingTop: 5 
-  },
-  check: { backgroundColor: '#58CC02' },
-
-  buttonText: { color: 'white', fontSize: 22, fontFamily: 'Lalezar_400Regular'},
-  feedbackText: { textAlign: 'center', marginTop: 12, fontSize: 18, padding: 8, borderRadius: 8 },
-  correctFeedback: { backgroundColor: '#E8F5E9', color: '#2E7D32' },
-  wrongFeedback: { backgroundColor: '#FFEBEE', color: '#C62828' },
-});
 
 export default DragDropScreen;

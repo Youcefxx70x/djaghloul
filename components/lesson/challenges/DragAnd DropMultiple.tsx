@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Text, Pressable, Animated, PanResponder, LayoutChangeEvent } from 'react-native';
+import { View, Text, Pressable, Animated, PanResponder, LayoutChangeEvent,Image } from 'react-native';
+import Loading from '~/components/anim/Loading';
 import { Button } from '~/components/ui/button';
 
 interface ChallengeData {
@@ -11,8 +12,10 @@ interface ChallengeData {
 interface Challenge {
   id: number;
   type: string;
+  image_src: string;
   question: string;
   completed: boolean;
+  explanation?: string;
   challenge_data: ChallengeData;
 }
 
@@ -30,6 +33,7 @@ type Draggable = {
 
 const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) => {
   const zones = [...challenge.challenge_data.dropZones];
+  const image = challenge.image_src ? { uri: challenge.image_src } : null;
   const quest_arr = challenge.question.split('_');
 
   const [dropValues, setDropValues] = useState<{ [key: number]: number | null }>({});
@@ -170,18 +174,31 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
     }
   });
 
+  
   return (
     <View className="flex-1 items-center justify-around p-4">
-      <Text className="text-3xl font-outfit_sb text-slate-600">Drag & Drop Challenge</Text>
+       {challenge.image_src ? (
+              
+              <Image
+                source={{uri:challenge.image_src}}
+                className="w-[220px] h-[220px] mb-2 rounded-lg shadow-2xl mx-auto "
+                resizeMode='contain'
+              />
+            ) : <Loading/>}
 
-      <View className="flex-row w-full justify-center flex-wrap mb-6 border-4 py-8 rounded-md border-slate-300 items-center">
+            {challenge.explanation && (
+              
+            <Text className='font-lalezar text-2xl text-slate-700 bg-gold-400'>{challenge.explanation}</Text>
+            ) }
+
+      <View className="flex-row-reverse w-full justify-center flex-wrap mb-3 border-4 py-3 px-4 rounded-xl border-slate-300 items-center bg-yellow-100 rtl">
         {display_arr.map((item, index) =>
           typeof item === 'object' ? (
             <View
               key={`zone-${item.position}`}
               ref={node => (viewRefs.current[item.position] = node)}
               onLayout={(event) => handleZoneLayout(item.position, event)}
-              className="w-32 h-14 border-2 border-dashed border-gray-400 rounded-md items-center justify-center mx-4 mb-12"
+              className="w-[20%] h-14 border-2 border-dashed border-gray-400 rounded-md items-center justify-center mb-5 bg-white"
             >
               {dropValues[item.position] && (
                 <Pressable
@@ -196,7 +213,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
                     ]);
                   }}
                 >
-                  <Text className="text-4xl font-outfit_sb text-green-500">
+                  <Text className="text-2xl font-outfit_sb text-green-500">
                     {dropValues[item.position]}
                   </Text>
                 </Pressable>
@@ -205,7 +222,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
           ) : (
             <Text
               key={`text-${index}`}
-              className="text-4xl mx-2 font-outfit_sb text-slate-600"
+              className="text-2xl mx-2 mb-2 font-outfit_sb text-slate-600 text-right whitespace-nowrap"
             >
               {item}
             </Text>
@@ -224,7 +241,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
             {...draggable.panResponder.panHandlers}
           >
             <Pressable
-              className="text-3xl border-4 border-slate-500 bg-yellow-400 px-6 py-3 rounded-md m-1"
+              className="text-3xl border-4 border-slate-500 bg-yellow-400 px-6 py-3 rounded-md m-1 animate-bounce"
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               onPress={() => {
                 const success = handleTap(draggable.value);
@@ -241,7 +258,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
         ))}
       </View>
 
-      <Button className="mt-6 w-full h-16 pt-4 items-center" variant="primary" onPress={checkAnswer}>
+      <Button className=" w-full h-16 pt-4 items-center" variant="primary" onPress={checkAnswer}>
         <Text className="text-white text-2xl">Check Answer</Text>
       </Button>
     </View>

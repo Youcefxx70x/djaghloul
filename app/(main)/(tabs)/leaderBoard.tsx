@@ -390,21 +390,60 @@ export default function LeaderBoard() {
                     </View>
 
                     <View style={styles.podiumContainer}>
-                        {top3.map((p: User, index: number) => (
-                            <View
-                                key={index}
-                                style={[
-                                    styles.podiumStep,
-                                    {
-                                        backgroundColor: index === 0 ? "#40C9FF" : index === 1 ? "#FF4D4F" : "#58CC02",
-                                        height: index === 0 ? hp(23) : index === 1 ? hp(17) : hp(11),
-                                    },
-                                ]}
-                            >
-                                <Image source={{ uri: p.profiles.avatar_url }} style={styles.avatar} />
-                                <Text style={styles.rankNumber}>{index + 1}</Text>
-                            </View>
-                        ))}
+                        {top3.map((p: User, index: number) => {
+                            const isCurrentUser = p.user_id === userId;
+                            return (
+                                <View
+                                    key={index}
+                                    style={[
+                                        styles.podiumStep,
+                                        {
+                                            backgroundColor: index === 0 ? "#40C9FF" : index === 1 ? "#FF4D4F" : "#58CC02",
+                                            height: index === 0 ? hp(23) : index === 1 ? hp(18) : hp(13),
+                                            alignItems: 'center',
+                                            justifyContent: 'flex-end',
+                                            paddingBottom: hp(1),
+                                        },
+                                    ]}
+                                >
+                                    {/* Avatar */}
+                                    <Image source={{ uri: p.profiles.avatar_url }} style={styles.avatar} />
+                                    {/* Username */}
+                                    {isCurrentUser && (
+                                        <View style={{
+                                            backgroundColor: '#FEC701',
+                                            paddingHorizontal: wp(2),
+                                            paddingVertical: hp(0.3),
+                                            borderRadius: wp(2),
+                                            
+                                        }}>
+                                            <Text style={{
+                                                fontFamily: 'Lalezar_400Regular',
+                                                fontSize: hp(1.5),
+                                                color: '#000',
+                                            }}>أنت</Text>
+                                        </View>
+                                    )}
+                                    <Text style={{
+                                        fontFamily: 'Lalezar_400Regular',
+                                        fontSize: hp(1.7),
+                                        color: 'white',
+                                        marginTop: hp(1),
+                                        textAlign: 'center',
+                                        maxWidth: wp(20),
+                                        lineHeight: hp(2),
+                                        textShadowColor: '#000',
+                                        textShadowOffset: { width: 0, height: 1 },
+                                        textShadowRadius: 2,
+                                        opacity: 0.95,
+                                    }} numberOfLines={1} ellipsizeMode="tail">
+                                        {p.profiles.username || p.user_name}
+                                    </Text>
+                                    {/* Badge for current user */}
+                                    
+                                </View>
+                            );
+                        })}
                     </View>
                 </LinearGradient>
 

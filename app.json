@@ -35,7 +35,8 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      "expo-asset"
+      "expo-asset",
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true
@@ -48,6 +49,6 @@
         "projectId": "85eef0a4-2638-4a2d-9246-4e9844aa2fa4"
       }
     },
-    "owner": "ucef70"
+    "owner": "djaghloul"
   }
 }

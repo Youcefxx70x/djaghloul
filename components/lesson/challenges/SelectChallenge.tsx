@@ -4,6 +4,7 @@ import { Grid, GridItem } from '~/components/ui/grid';
 import SnailComponent from './SnailComponent'
 import { cn } from '~/lib/utils';
 import { Button } from '~/components/ui/button';
+import Loading from '~/components/anim/Loading';
 
 
 
@@ -43,22 +44,20 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay,speak }: Props) =
 
   return (
   <View className="flex-1 px-6 bg-white ">
-    <View className="self-start items-center w-full">
-      <Text className="text-3xl font-lalezar text-[#626262] text-center">Select the correct answer!</Text>
-    </View>
-
-    <View className="flex-1 items-center justify-center gap-2">
-      <View>
     
+
+    <View className="flex-1 items-center justify-around ">
+      <View >
+        
       {challenge.image_src ? (
         
         <Image
           source={{uri:challenge.image_src}}
-          className="w-[250px] h-[240px] mb-8 rounded-lg shadow-2xl mx-auto mt-4"
-          resizeMode="contain"
+          className="w-[290px] h-[280px] mb-8 rounded-lg shadow-2xl mx-auto  border-4 border-[#D9D9D9]"
+          resizeMode='cover'
         />
-      ) : null}
-      <Text className="text-2xl font-lalezar text-[#626262] text-center mb-8 ">
+      ) : <Loading/>}
+      <Text className="text-2xl font-lalezar text-[#626262] text-center mb-8 bg-yellow-200 p-2 rounded-lg px-4 pt-3">
         {challenge.question}
       </Text>
       </View>

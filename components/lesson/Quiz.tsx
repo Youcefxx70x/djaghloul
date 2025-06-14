@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useContext } from 'react';
 import { View, Text, Animated, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import SelectChallenge from './challenges/SelectChallenge';
 import SelectFillChallenge from './challenges/SelectFillChallenge';
@@ -84,8 +85,7 @@ const Quiz: React.FC<Props> = ({
   const { play: playCompleteSound } = useSoundEffect(require('~/assets/sounds/correct.wav'));
   const { setDailyPoints, dailyPoints, updateDailyPoints } = useContext(MainContext);
   const DAILY_POINTS_KEY = 'daily_points';
-// const DATE_KEY = 'last_points_date';
-const DATE_KEY = 'last_updated_date';
+  const DATE_KEY = 'last_points_date';
   // Check and reset daily points counter
   useEffect(() => {
     const loadDailyPoints = async () => {
@@ -160,7 +160,7 @@ const DATE_KEY = 'last_updated_date';
     // Check if lesson was completed perfectly (no hearts lost)
     if (hearts === startingHearts) {
       const today = new Date().toDateString();
-      const lastDate = await AsyncStorage.getItem(LAST_POINTS_DATE_KEY);
+      const lastDate = await AsyncStorage.getItem(DATE_KEY);
 
       if (lastDate === today) {
         const perfectLessons = Number(await AsyncStorage.getItem(PERFECT_LESSONS_KEY) || '0');
@@ -247,9 +247,9 @@ const DATE_KEY = 'last_updated_date';
           <Ionicons name="bulb" size={34} color="yellow" />
         </TouchableOpacity>
       </Animated.View>
-      <ChallengeModal />
+      <ChallengeModal challengeType={challenge?.type}/>
       <View style={{ flex: 1, backgroundColor: 'white' }}>
-        <View style={{ flex: 1, padding: 16 }}>{renderCurrent()}</View>
+        <View style={{ flex: 1, paddingHorizontal: 16, paddingBottom:15 }}>{renderCurrent()}</View>
 
         {!!feedback && (
           <Animated.View
@@ -284,7 +284,7 @@ const DATE_KEY = 'last_updated_date';
         )}
         {showAnimation && <CorrectLottie />}
       </View>
-    </>
+      </>
   );
 };
 

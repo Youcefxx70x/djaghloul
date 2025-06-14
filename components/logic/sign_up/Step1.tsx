@@ -96,7 +96,7 @@ const Step1 = ({
           <StatusBar barStyle="dark-content" translucent={false} />
           <HeaderBar
             first={
-              <TouchableOpacity onPress={() => router.back()} style={{ padding: 18 }}>
+              <TouchableOpacity onPress={() => router.back()} style={{ padding: 5 }}>
                 <AntDesign name="arrowleft" size={24} color="black" />
               </TouchableOpacity>
             }

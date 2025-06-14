@@ -226,13 +226,14 @@ export const getLesson = async (lessonId?: number): Promise<Lesson | null> => {
       )
     `)
     .eq('id', targetLessonId)
+    .order('order', { ascending: true })
     .single()
 
   if (error || !lesson) {
     console.error('Error fetching lesson:', error)
     return null
   }
-
+   lesson?.challenges.sort((a, b) => a.order - b.order);
   // Process challenges to add completion status
   const normalizedChallenges = lesson.challenges.map(challenge => {
     // Filter to get only this user's progress

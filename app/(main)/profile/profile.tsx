@@ -153,7 +153,7 @@ const ProfileScreen: React.FC = () => {
                       source={require('@/assets/lotties/statistics.json')}
                       autoPlay
                       loop
-                      style={{ width: wp(60), height: hp(25), position: 'absolute', bottom: hp(0),alignSelf: 'center'
+                      style={{ width: wp(60), height: hp(25), position: 'absolute', bottom: -hp(5),alignSelf: 'center'
                         
                        }}
                       

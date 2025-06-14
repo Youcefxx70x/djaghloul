@@ -9,30 +9,66 @@ import {
 import { Button } from "@/components/ui/button"
 import { Text } from "@/components/ui/text"
 import { useRouter } from "expo-router"
-import React from "react"
+import React, { useRef, useEffect } from "react"
 import { View } from "react-native"
 import { useChallengeModal } from "~/store/store"
+import { VideoView, useVideoPlayer } from 'expo-video'
+import { hp } from "~/helpers/common"
 
-const ChallengeModal = () => {
+
+
+const getVideoSource = (type: string) => {
+    switch (type) {
+      case 'SELECT':
+        return require('@/assets/videos/Select.mp4');
+      case 'MATCH':
+        return require('@/assets/videos/Match.mp4');
+      case 'DRAG_DROP_MULTIPLE':
+        return require('@/assets/videos/Fill.mp4');
+      case 'DRAG_GAME':
+        return require('@/assets/videos/Drag.mp4');
+      default:
+        return null;
+    }
+  };
+
+
+const ChallengeModal = ({ challengeType }: { challengeType: string }) => {
     const { isOpen, close } = useChallengeModal()
     const router = useRouter()
+    const videoSource = getVideoSource(challengeType);
+    const player = useVideoPlayer(videoSource);
+    useEffect(() => {
+        if (player) {
+            player.loop = true;
+            if (isOpen) {
+                player.volume = 0;
+                player.currentTime = 0;
+                player.play();
+            } else {
+                player.pause();
+            }
+        }
+    }, [isOpen, player]);
+   
 
     return (
         <AlertDialog isOpen={isOpen} onClose={close}>
             <AlertDialogBackdrop />
             <AlertDialogContent>
-                <View className="bg-slate-100 my-auto overflow-hidden w-full p-4 rounded-lg">
-                    <AlertDialogHeader>
-                        <View className="w-full items-center gap-2">
-                            <View className="flex-row-reverse items-center justify-center bg-slate-200 rounded-full px-5">
-                                <Text className="text-[120px] tracking-wider text-red-600 font-lalezar">شرح</Text>
-                            </View>
-                            <Text className="text-3xl font-lalezar tracking-wider text-yellow-800 mt-1 line-clamp-4 capitalize py-2">التمرين</Text>
-                        </View>
-                    </AlertDialogHeader>
+                <View className="bg-white my-auto overflow-hidden w-full p-4 rounded-lg">
+
 
                     <AlertDialogBody className="mt-2 mb-4 border-2 border-slate-400 rounded-xl px-4 py-4">
-                        <Text className="font-outfit_sb text-center text-xl text-slate-600 capitalize" style={{ writingDirection: 'rtl' }}>فيديو</Text>
+                        {isOpen && (
+                            <VideoView
+                                player={player}
+                                style={{ width: '100%', height: hp(50), borderRadius: 12, backgroundColor: '#000' }}
+                                contentFit="cover"
+                                
+                                nativeControls={false}
+                            />
+                        )}
                     </AlertDialogBody>
 
                     <AlertDialogFooter className="w-full mt-auto">

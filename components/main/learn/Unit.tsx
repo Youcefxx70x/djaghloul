@@ -29,7 +29,7 @@ const Unit = ({ id, order, description, title, lessons, activeLesson, activeLess
 
   return (    <ImageBackground
       source={require('@/assets/images/tools.png')}
-      style={[styles.background, { backgroundColor: color + '10' , borderWidth:3, borderColor:color}]} // Adding 20 for 12% opacity
+      style={[styles.background, { backgroundColor: color + '10' , borderWidth:4, borderColor:color}]} // Adding 20 for 12% opacity
       imageStyle={[styles.imageStyle, { opacity: 0.1 }]} // Reducing tool image opacity
     >
       <UnitBanner title={title} description={description} color={color} />
@@ -40,7 +40,7 @@ const Unit = ({ id, order, description, title, lessons, activeLesson, activeLess
             require('@/assets/lotties/fox.json'),
             require('@/assets/lotties/c.json'),
             require('@/assets/lotties/bouma.json'),
-            require('@/assets/lotties/catball.json'),
+            require('@/assets/lotties/foxface.json'),
           ];
           
           // Select lottie based on unit order (cycling through 0-4)

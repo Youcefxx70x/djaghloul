@@ -160,7 +160,7 @@ await db.insert(schema.challenges).values({
       question: `Fill in the blank: ${lesson.id} + ${underscorePlaceholder} = ${lesson.id + 1}`,
       order: 3,
       challengeData: {
-        dropZones,
+        dropZones : [{ position: 1 }],
         options:   [{ value: lesson.id }, { value: lesson.id + 1 }],
         correct:   [{ zone: 1, value: lesson.id + 1 }],
       },

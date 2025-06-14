@@ -9,6 +9,7 @@ import { MainContext } from '~/components/context/Context';
 import Loading from '~/components/anim/Loading';
 import { useRouter } from 'expo-router';
 import LottieView from 'lottie-react-native';
+import { clearDailyChallengeStorage } from '~/utils/clearAsyncStorage';
 
 export default function ShopScreen() {
   const { data, isLoading, setRefresh } = useContext(MainContext);
@@ -67,16 +68,22 @@ export default function ShopScreen() {
         </View>
 
         <View style={styles.itemsContainer}>
-          {userProgress && (
-            <Items 
-              hearts={userProgress.hearts} 
-              points={userProgress.points} 
-              setRefresh={setRefresh} 
-            />
-          )}
+          <Items 
+            hearts={userProgress?.hearts || 0} 
+            points={userProgress?.points || 0} 
+            setRefresh={setRefresh} 
+          />
           {isLoading && <Loading />}
         </View>
       </View>
+      {/* Debug/Dev Button to clear AsyncStorage for daily challenges
+      <Button
+        variant="danger"
+        style={{ margin: 20, backgroundColor: '#FF3366' , marginBottom:hp(10)}}
+        onPress={clearDailyChallengeStorage}
+      >
+        <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 18 }}>Reset Daily Challenge Storage</Text>
+      </Button> */}
     </View>
   );
 }
@@ -84,7 +91,6 @@ export default function ShopScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    marginBottom: hp(2),
     backgroundColor:"#F0F3FF"
   },
   mainContent: {
@@ -192,8 +198,10 @@ const styles = StyleSheet.create({
   
   },
   itemsContainer: {
+    flex: 1,
     width: '100%',
     paddingHorizontal: wp(5),
     marginTop: hp(2),
+    paddingBottom: hp(9),
   },
 });

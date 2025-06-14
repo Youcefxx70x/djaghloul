@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import * as Animatable from 'react-native-animatable';
+import { hp } from '~/helpers/common';
 
 type RawMatchItem = {
   value?: string;
   id?: string;
-  image?: any;
+  image?: string;
 };
 
 type MatchItem = {
   value: string;
-  image?: any;
+  image?: string;
 };
 
 type MatchPair = {
@@ -37,7 +38,7 @@ const MatchChallenge: React.FC<Props> = ({ challenge, onAnswer }) => {
   const normalizeItems = (items: RawMatchItem[]): MatchItem[] => {
     return items.map(item => ({
       value: item.value ?? item.id ?? '',
-      image: item.image,
+      image: typeof item.image === 'string' ? item.image : undefined,
     }));
   };
 
@@ -66,7 +67,7 @@ const MatchChallenge: React.FC<Props> = ({ challenge, onAnswer }) => {
 
 
   const totalItems = Math.max(normalizedLeft.length, normalizedRight.length);
-  const itemSize = totalItems <= 3 ? 120 : totalItems <= 5 ? 85 : 80;
+  const itemSize = totalItems <= 3 ? hp(15) : totalItems <= 4 ? hp(12) : hp(10);
 
   const handlePress = (value: string, side: 'left' | 'right') => {
     if (!selectedItem) {
@@ -104,6 +105,7 @@ const MatchChallenge: React.FC<Props> = ({ challenge, onAnswer }) => {
     const selected = selectedItem?.value === val && selectedItem?.side === side;
     const disabled = matched || (selectedItem && selectedItem.side === side);
     const shouldShake = wrongShake && selectedItem?.value === val && selectedItem?.side !== side;
+    console.log("item",item)
 
     return (
       <TouchableOpacity
@@ -139,12 +141,10 @@ const MatchChallenge: React.FC<Props> = ({ challenge, onAnswer }) => {
         >
           {item.image ? (
             <Image
-              source={item.image}
-              style={{
-                width: '80%',
-                height: '80%',
-                resizeMode: 'contain',
-              }}
+              source={{ uri: item.image }}
+              style={{ width: itemSize - 2 , height: itemSize - 2, borderRadius: 16 }}
+              resizeMode="contain"
+              onError={(error) => console.error('Image failed to load:', error.nativeEvent.error)}
             />
           ) : (
             <Text style={{
@@ -163,13 +163,12 @@ const MatchChallenge: React.FC<Props> = ({ challenge, onAnswer }) => {
 
   return (
     <View className="flex-1 px-4 items-center justify-around">
-      <View>
-        <Text className="text-3xl font-bold text-gray-700 text-center mb-2">
+        <Text className="text-3xl text-gray-700 text-center bg-yellow-200 font-lalezar p-2 pt-4 rounded-lg">
           {challenge.question}
         </Text>
-      </View>
+      
 
-      <View className="flex-row justify-between px-2 w-full">
+      <View className="flex-row justify-arround px-2 w-full">
         <View className="w-[48%] items-center">
           {normalizedLeft.map(item => renderItem(item, true))}
         </View>
@@ -179,10 +178,11 @@ const MatchChallenge: React.FC<Props> = ({ challenge, onAnswer }) => {
       </View>
 
       {!(matchedPairs.length === pairs.length) && (
-        <Text className="text-center text-gray-400 text-xl font-semibold border px-10 py-6 rounded-xl border-dashed mt-6">
+        
+        <Text className="text-center text-gray-600 text-xl font-semibold border px-10 py-3 rounded-xl border-dashed">
           {selectedItem
-            ? `Select match on ${selectedItem.side === 'left' ? 'right' : 'left'} →`
-            : 'Tap any item to start matching ↔️'}
+            ? `اختر على ${selectedItem.side === 'left' ? 'اليمين' : 'اليسار'} `
+            : 'اختر خيارًا لمطابقته'}
         </Text>
       )}
     </View>

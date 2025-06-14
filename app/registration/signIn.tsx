@@ -77,7 +77,7 @@ const SignIn = () => {
                     <View style={{ flex: 1 }}>
                         <HeaderBar
                             first={
-                                <TouchableOpacity onPress={() => router.back()} style={{ padding: 18 }}>
+                                <TouchableOpacity onPress={() => router.back()} style={{ padding: 5 }}>
                                     <AntDesign name="arrowleft" size={24} color="black" />
                                 </TouchableOpacity>
                             }

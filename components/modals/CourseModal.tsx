@@ -18,25 +18,15 @@ import { Play } from 'lucide-react-native';
 import { cn } from "~/lib/utils"
 import LottieView from "lottie-react-native"
 import { hp, wp } from "~/helpers/common"
+import { TouchableOpacity, View } from "react-native"
+import { LinearGradient } from 'expo-linear-gradient';
 
 
  
 
   const CourseModal=()=> {
     const router=useRouter()
-    const [bgColor,setColor]=useState("bg-green-500")
-    useEffect(()=>{
-      const intervalId = setInterval(() => {
-          setColor((prev)=>prev==="bg-green-500"?"bg-yellow-500":"bg-green-500")
-      }, 1000);
-
-      return ()=>{
-        clearInterval(intervalId)
-      }
-    
-    },[])
-
-    const{isOpen,close,title,locked,href,setVis}=useCourseModal()
+    const {isOpen,close,title,locked,href,setVis}=useCourseModal()
     const handlePress = () => {
     console.log("CourseModal: Button pressed for title:", title);
 
@@ -59,27 +49,27 @@ import { hp, wp } from "~/helpers/common"
   
     return (
       <>
-        <AlertDialog isOpen={isOpen} onClose={()=>{setVis();close()}} size="lg">
+        <AlertDialog isOpen={isOpen} onClose={()=>{setVis();close()}} size="lg" >
           <AlertDialogBackdrop />
-          <AlertDialogContent className={cn(" border-green-300 border-2 rounded-xl items-center ",bgColor)}>
+          <View
+          >
+            <AlertDialogContent style={{ backgroundColor: '#fff', borderRadius: 18, borderWidth: 2, borderColor: 'orange', alignItems: 'center' }}>
             <AlertDialogHeader>
-                <Text className="text-white font-lalezar text-3xl">{title}</Text>
+                <Text className="text-orange-600 font-lalezar text-3xl">{title}</Text>
             </AlertDialogHeader>
             <AlertDialogBody >
-                 <LottieView
-                            source={require('@/assets/lotties/dog.json')}
+            <TouchableOpacity onPress={handlePress}>
+            <LottieView
+                            source={require('@/assets/lotties/play.json')}
                             autoPlay
                             loop
                             style={{ width: wp(30), height: hp(15),  }}
-                            
-                          />
+                            />
+              </TouchableOpacity>
+                 
             </AlertDialogBody>
-            <AlertDialogFooter className="w-full  justify-center">
-              
-                                <Button onPress={handlePress} variant={"super"} size="lg"><Play size={30} fill={'white'}/></Button>
-
-            </AlertDialogFooter>
-          </AlertDialogContent>
+            </AlertDialogContent>
+          </View>
         </AlertDialog>
       </>
     )
