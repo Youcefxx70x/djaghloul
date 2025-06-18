@@ -28,12 +28,12 @@ const Footer: React.FC<FooterProps> = ({ status, disabled, onCheck, lessonId ,he
   // button label
   const label =
     status === 'none'
-      ? 'Check'
+      ? 'تحقق'
       : status === 'correct'
-      ? 'Next'
+      ? 'التالي'
       : status === 'wrong'
-      ? 'Retry'
-      : 'Continue';
+      ? 'الاعادة'
+      : 'الاكمال';
 
       const variant=status==="correct"?"secondary":status==="wrong"?"danger":"primary"
   // handle main button tap
@@ -53,18 +53,18 @@ const Footer: React.FC<FooterProps> = ({ status, disabled, onCheck, lessonId ,he
         {status === 'correct' && (
           <View className="flex-row items-center">
             <CheckCircle size={34} color="#22c55e" />
-            <Text className="ml-2 text-green-500 font-bold text-2xl">Nicely Done!</Text>
+            <Text className="ml-2 text-green-500 font-bold text-2xl"> أحسنت عملا</Text>
           </View>
         )}
         {status === 'wrong' && (
           <View className="flex-row items-center">
             <XCircle size={32} color="#ef4444" />
-            <Text className="ml-2 text-red-500 font-bold text-2xl">Try Again ^^</Text>
+            <Text className="ml-2 text-red-500 font-bold text-2xl">أعد المحاولة</Text>
           </View>
         )}
         {status === 'completed' && (
           <TouchableOpacity disabled={ disabled || hearts===0} onPress={handlePress} className="mr-auto">
-            <Text className="text-blue-600 font-bold text-2xl">Practice Again</Text>
+            <Text className="text-blue-600 font-bold text-2xl">تمرن مرة أخرى </Text>
           </TouchableOpacity>
         )}
 

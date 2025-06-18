@@ -14,15 +14,15 @@ import { hp, wp } from '~/helpers/common';
 
 // Shape assets
 const SHAPE_ICONS: Record<string, ImageSourcePropType> = {
-  circle: require('@/assets/images/pinch.png'),
+  circle: require('@/assets/images/circle.png'),
   square: require('@/assets/images/square.png'),
   triangle: require('@/assets/images/triangle.png'),
-  woodn: require('@/assets/images/woodn.jpg'),
+  woodn: require('@/assets/images/woodn.png'),
   eggs: require('@/assets/images/eggs.png'),
   wal: require('@/assets/images/wal.png'),
-  bullerdred: require('@/assets/images/bullered.png'),
-  bullerdblue: require('@/assets/images/bullerdblue.png'),
-  bullerdgreen: require('@/assets/images/bullerdgreen.png'),
+  bullerdred: require('@/assets/images/rede.png'),
+  bullerdblue: require('@/assets/images/bluee.png'),
+  bullerdgreen: require('@/assets/images/green.png'),
 };
 
 interface DragDropScreenProps {
@@ -237,9 +237,9 @@ const DragDropScreen: React.FC<DragDropScreenProps> = ({
       </View>
         </Animated.View>
       {checkBtnDisplay && (
-        <Button variant={'secondary'} className='h-[10%] pt-5 rounded-xl ' onPress={checkAnswer}>
+        <Button variant={'secondary'} className='h-16 pt-5 rounded-xl ' onPress={checkAnswer}>
           <Text className='font-lalezar text-2xl text-white'>
-            {feedback.type === 'wrong' ? 'Try Again' : 'Check Answer'}
+            {feedback.type === 'wrong' ? 'أعد المحاولة' : 'تحقق'}
           </Text>
         </Button>
       )}

@@ -5,7 +5,6 @@ import { router } from 'expo-router';
 import SelectChallenge from './challenges/SelectChallenge';
 import SelectFillChallenge from './challenges/SelectFillChallenge';
 import MatchChallenge from './challenges/MatchChallenge';
-import DragDropChallenge from './challenges/DragAndDropChallenge';
 import OrderChallenge from './challenges/OrderChallenge';
 import DragAndDropMultiple from './challenges/DragAnd DropMultiple';
 import DragDropScreen from './challenges/DragGame'; // your new drag‐game screen
@@ -190,8 +189,7 @@ const Quiz: React.FC<Props> = ({
         return <SelectFillChallenge {...props} />;
       case 'MATCH':
         return <MatchChallenge {...props} />;
-      case 'DRAG_DROP':
-        return <DragDropChallenge {...props} />;
+
       case 'ORDER':
         return <OrderChallenge {...props} />;
       case 'DRAG_DROP_MULTIPLE':
@@ -264,9 +262,9 @@ const Quiz: React.FC<Props> = ({
             }}
           >
             <Text style={{ fontSize: 32, fontWeight: 'bold', color: 'white', marginBottom: 8 }}>
-              {feedback}
+               {feedback==="Correct!" ? "صحيح" : "خطأ"}
             </Text>
-            {feedback === 'Try again!' && hearts <= 1 && (
+            {feedback === 'Try again!' && hearts <= 0 && (
               <Text style={{ fontSize: 20, color: 'white' }}>Out of hearts!</Text>
             )}
           </Animated.View>

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { View, Text, Image, Pressable } from 'react-native';
 import { Grid, GridItem } from '~/components/ui/grid';
-import SnailComponent from './SnailComponent'
 import { cn } from '~/lib/utils';
 import { Button } from '~/components/ui/button';
 import Loading from '~/components/anim/Loading';
+import { hp } from '~/helpers/common';
 
 
 
@@ -45,19 +45,20 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay,speak }: Props) =
   return (
   <View className="flex-1 px-6 bg-white ">
     
-
     <View className="flex-1 items-center justify-around ">
-      <View >
+      <View className='flex items-center gap-3'>
         
       {challenge.image_src ? (
         
         <Image
           source={{uri:challenge.image_src}}
-          className="w-[290px] h-[280px] mb-8 rounded-lg shadow-2xl mx-auto  border-4 border-[#D9D9D9]"
-          resizeMode='cover'
+          style={{ width: hp(35), height: hp(35) , borderRadius: 16, borderWidth:3 , borderColor:"black" , shadowColor: '#FFFFFF', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.25, shadowRadius: 3.84 }}
+          resizeMode='contain'
+          
+          
         />
-      ) : <Loading/>}
-      <Text className="text-2xl font-lalezar text-[#626262] text-center mb-8 bg-yellow-200 p-2 rounded-lg px-4 pt-3">
+      ) : <View className='bg-red-800 h-30 w-30'/>}
+      <Text className="text-2xl font-lalezar text-[#626262] text-center  bg-yellow-200 p-2 rounded-lg px-4 pt-3">
         {challenge.question}
       </Text>
       </View>
@@ -84,7 +85,7 @@ const SelectChallenge = ({ challenge, onAnswer,checkBtnDisplay,speak }: Props) =
     </View>
     {checkBtnDisplay&&<Button variant="secondary" className="mt-6 w-full h-16 pt-4 items-center" disabled={!!!selected} onPress={()=>{
       const option=challenge.challenge_options.find((item,index)=>item.id===selected)
-      onAnswer(option?.correct||false,challenge.id)}} ><Text className=" py-4 text-2xl w-full h-full font-lalezar text-white">check</Text></Button>}
+      onAnswer(option?.correct||false,challenge.id)}} ><Text className=" py-4 text-2xl w-full h-full font-lalezar text-white">تحقق</Text></Button>}
   </View>
 )};
 

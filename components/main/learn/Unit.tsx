@@ -26,10 +26,13 @@ type props = {
 
 const Unit = ({ id, order, description, title, lessons, activeLesson, activeLessonPercentage }: props) => {
   const color = unitColors[order % unitColors.length];
+  console.warn("lessons", lessons)
+   console.warn("lesson active",activeLesson)
+   console.warn("lesson per", activeLessonPercentage);
 
   return (    <ImageBackground
       source={require('@/assets/images/tools.png')}
-      style={[styles.background, { backgroundColor: color + '10' , borderWidth:4, borderColor:color}]} // Adding 20 for 12% opacity
+      style={[styles.background, { backgroundColor: color + '10' , borderWidth:3, borderColor:color}]} // Adding 20 for 12% opacity
       imageStyle={[styles.imageStyle, { opacity: 0.1 }]} // Reducing tool image opacity
     >
       <UnitBanner title={title} description={description} color={color} />
@@ -40,7 +43,7 @@ const Unit = ({ id, order, description, title, lessons, activeLesson, activeLess
             require('@/assets/lotties/fox.json'),
             require('@/assets/lotties/c.json'),
             require('@/assets/lotties/bouma.json'),
-            require('@/assets/lotties/foxface.json'),
+            require('@/assets/lotties/catball.json'),
           ];
           
           // Select lottie based on unit order (cycling through 0-4)
@@ -59,7 +62,7 @@ const Unit = ({ id, order, description, title, lessons, activeLesson, activeLess
                 },
                 order % 2 === 0
                   ? { top: hp(1), left: wp(0) }  // top-left for even numbered units
-                  : { bottom: hp(1), right: wp(0) }  // bottom-right for odd numbered units
+                  : { top: hp(1), left: wp(0)}  // bottom-right for odd numbered units
               ]}
             />
           );

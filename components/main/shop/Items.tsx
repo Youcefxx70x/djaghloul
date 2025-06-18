@@ -76,59 +76,41 @@ const Items = ({ hearts, points, setRefresh }: Props) => {
       type: 'hearts',
       title: 'املئ خزلن قلوبك',
       icon: require('@/assets/icons/heart.png'),
-      colors: ['#FFDEE9', '#B5FFFC'] as const,
+      colors: ['#FFFFFF', '#FFF5F5'] as const,
       customContent: (
-        <LinearGradient
-          colors={["#FFDEE9", "#B5FFFC"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.heartCardGradient}
+        <Button
+          variant="ghost"
+          disabled={pending || hearts === 5 || points < cost}
+          onPress={() => onRefillHearts(cost)}
+          style={[styles.progressButton, pending && styles.progressButtonDisabled]}
         >
-          <View style={styles.heartCardContent}>
-            <View style={styles.heartIconWrapper}>
-              <Image
-                source={require('@/assets/icons/heart.png')}
-                style={styles.heartIcon}
-              />
+          <Progress
+            value={(hearts * 100) / 5}
+            size="2xl"
+            orientation="horizontal"
+            className="h-full w-full rounded-xl border-2 border-[#FF3366] bg-white"
+          >
+            <ProgressFilledTrack className="bg-red-500 absolute rounded-lg z-0 " />
+            <View style={styles.progressContent}>
+              {hearts === 5 ? (
+                <Text style={styles.fullText}>ممتلئ</Text>
+              ) : pending ? (
+                <View style={styles.loadingContainer}>
+                  <ActivityIndicator size="large" color="#FF3366" />
+                  <Text style={[styles.costText, { color: '#FF3366', marginLeft: wp(2) }]}>جاري التعبئة...</Text>
+                </View>
+              ) : (
+                <View style={styles.costContainer}>
+                  <Image
+                    source={require('@/assets/icons/flash.png')}
+                    style={styles.flashIcon}
+                  />
+                  <Text style={styles.costText}>{cost}</Text>
+                </View>
+              )}
             </View>
-            <Text style={styles.heartCardTitle}>املئ خزلن قلوبك</Text>
-            <Button
-              variant="primary"
-              disabled={pending || hearts === 5 || points < cost}
-              onPress={() => onRefillHearts(cost)}
-              style={[styles.heartRefillButton, pending && styles.progressButtonDisabled]}
-            >
-              <View style={styles.heartProgressBarWrapper}>
-                <Progress
-                  value={(hearts * 100) / 5}
-                  size="2xl"
-                  orientation="horizontal"
-                  className="h-full w-full rounded-xl  bg-white"
-                >
-                  <ProgressFilledTrack className="bg-red-500 absolute rounded-lg z-0 " />
-                  <View style={styles.progressContent}>
-                    {hearts === 5 ? (
-                      <Text style={styles.fullText}>ممتلئ</Text>
-                    ) : pending ? (
-                      <View style={styles.loadingContainer}>
-                        <ActivityIndicator size="large" color="#FF3366" />
-                        <Text style={[styles.costText, { color: '#FF3366', marginLeft: wp(2) }]}>جاري التعبئة...</Text>
-                      </View>
-                    ) : (
-                      <View style={styles.costContainer}>
-                        <Image
-                          source={require('@/assets/icons/flash.png')}
-                          style={styles.flashIcon}
-                        />
-                        <Text style={styles.costText}>{cost}</Text>
-                      </View>
-                    )}
-                  </View>
-                </Progress>
-              </View>
-            </Button>
-          </View>
-        </LinearGradient>
+          </Progress>
+        </Button>
       )
     },
     {
@@ -153,15 +135,13 @@ const Items = ({ hearts, points, setRefresh }: Props) => {
   const renderItem = ({ item }: { item: ShopItem }) => (
     <PulseCard style={styles.card}>
       <View>
-        {item.id === '2' && (
-          <View style={styles.cardHeader}>
-            <Image
-              source={item.icon}
-              style={styles.cardIcon}
-            />
-            <Text style={styles.cardTitle}>{item.title}</Text>
-          </View>
-        )}
+        <View style={styles.cardHeader}>
+          <Image
+            source={item.icon}
+            style={styles.cardIcon}
+          />
+          <Text style={styles.cardTitle}>{item.title}</Text>
+        </View>
         {item.customContent}
       </View>
     </PulseCard>
@@ -189,11 +169,10 @@ export default Items;
 const styles = StyleSheet.create({
   mainContainer: {
     width: '100%',
-    flex: 1,
   },
   flatList: {
     width: '100%',
-    flex: 1,
+    height: '100%',
   },
   container: {
     paddingHorizontal: wp(2),
@@ -313,61 +292,5 @@ const styles = StyleSheet.create({
     height: '100%',
     width: '100%',
   },
-  heartCardGradient: {
-    borderRadius: wp(4),
-    padding: wp(4),
-    shadowColor: '#FF3366',
-    shadowOffset: { width: 0, height: hp(0.5) },
-    shadowOpacity: 0.15,
-    shadowRadius: wp(2),
-    elevation: 6,
-    marginBottom: hp(1),
-  },
-  heartCardContent: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-  },
-  heartIconWrapper: {
-    backgroundColor: 'white',
-    borderRadius: wp(8),
-    padding: wp(3),
-    marginBottom: hp(1),
-    shadowColor: '#FF3366',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  heartIcon: {
-    width: wp(13),
-    height: hp(7),
-    tintColor: '#FF3366',
-  },
-  heartCardTitle: {
-    fontFamily: 'Lalezar_400Regular',
-    fontSize: hp(3),
-    color: '#FF3366',
-    marginBottom: hp(1),
-    textAlign: 'center',
-    textShadowColor: 'rgba(0, 0, 0, 0.08)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
-  },
-  heartRefillButton: {
-    width: '100%',
-    height: hp(7),
-    borderRadius: wp(3),
-    marginTop: hp(1),
-   
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 2,
-  },
-  heartProgressBarWrapper: {
-    width: '100%',
-    height: hp(6),
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
+
 });

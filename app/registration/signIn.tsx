@@ -23,6 +23,7 @@ import ScreenWrapper from '~/components/ScreenWrapper';
 import { useForm, Controller } from 'react-hook-form';
 import { Button } from '~/components/ui/button';
 import HeaderBar from '~/components/HeaderBar';
+import GoogleAuth from '~/components/logic/sign_up/GoogleAuth';
 
 type FormData = {
     email: string;
@@ -77,7 +78,7 @@ const SignIn = () => {
                     <View style={{ flex: 1 }}>
                         <HeaderBar
                             first={
-                                <TouchableOpacity onPress={() => router.back()} style={{ padding: 5 }}>
+                                <TouchableOpacity onPress={() => router.back()} style={{ padding: 18 }}>
                                     <AntDesign name="arrowleft" size={24} color="black" />
                                 </TouchableOpacity>
                             }
@@ -210,7 +211,9 @@ const SignIn = () => {
                                         </Pressable>
                                     </View>
                                 </View>
+                                <GoogleAuth/>
                             </View>
+                            
                         </KeyboardAvoidingView>
                     </View>
                 
@@ -225,7 +228,7 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
-        justifyContent: "center",
+        justifyContent: "space-evenly",
         alignItems: "center",
         backgroundColor: "white",
         paddingHorizontal: wp(4),
@@ -235,21 +238,19 @@ const styles = StyleSheet.create({
         paddingHorizontal: wp(2),
     },
     lottie: {
-        width: 300,
-        height: 200,
+        width: hp(25),
+        height: hp(25),
         alignSelf: 'center',
     },
     title: {
         color: "#38BDF8",
         fontSize: hp(3.2),
         fontFamily: "Lalezar_400Regular",
-        marginBottom: hp(4),
     },
     label: {
         fontSize: hp(2.2),
         alignSelf: "flex-end",
         marginRight: wp(2),
-        marginBottom: hp(1),
         textAlign: "right",
         color: "#333333",
         fontFamily: "Lalezar_400Regular",
@@ -293,7 +294,6 @@ const styles = StyleSheet.create({
     forgetPassword: {
         alignSelf: "flex-start",
         marginLeft: wp(2),
-        marginBottom: hp(2),
     },
     forgetPasswordText: {
         color: "#4285F4",
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
         paddingTop: hp(1.5),
         borderRadius: 10,
         borderWidth: 1,
-        marginTop: hp(2),
+        marginTop: hp(1),
     },
     registerText: {
         color: "white",
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         flexDirection: "row-reverse",
-        marginTop: hp(2),
+        marginTop: hp(1),
     },
     footerText: {
         fontSize: hp(2),

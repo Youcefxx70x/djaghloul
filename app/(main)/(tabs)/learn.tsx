@@ -16,7 +16,7 @@ import useGet from '~/db/useGet';
 import LearnHeaderBar from '~/components/main/learn/LearnHeaderBar';
 import { MainContext } from '~/components/context/Context';
 import { AuthContext } from '~/components/guard/SessionProvider';
-import { hp } from '~/helpers/common';
+import { hp, wp } from '~/helpers/common';
 
 
 
@@ -52,6 +52,8 @@ const Learn = () => {
   
   const avatarUrl = profile?.avatar_url;
 
+  console.warn("units", units);
+
 
 
   return (
@@ -59,7 +61,7 @@ const Learn = () => {
       <LearnHeaderBar userProgress={userProgress} setShowDrawer={setShowDrawer} refetch={refetch} avatar_url={avatarUrl}/>
       <CoursesDrawer showDrawer={showDrawer} setShowDrawer={setShowDrawer} courses={courses} refetch={refetch} userProgress={userProgress} />
       <CourseHeader title={userProgress?.active_course.title} />
-      <View style={{ flex: 1, paddingBottom: hp(5) }} >
+      <View style={{ flex: 1, paddingBottom: hp(5),paddingHorizontal:wp(1) }} >
         <FlatList
           data={units}
           keyExtractor={(item: any) => item.id}

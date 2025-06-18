@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "djaghloul",
+    "name": "matchy",
     "slug": "djaghloul",
+   
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icons/matchy.png",
@@ -30,7 +31,7 @@
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/imgs/icon.png"
+      "favicon": "./assets/icons/matchy.png"
     },
     "plugins": [
       "expo-router",

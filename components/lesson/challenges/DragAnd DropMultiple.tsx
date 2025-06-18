@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Text, Pressable, Animated, PanResponder, LayoutChangeEvent,Image } from 'react-native';
+import { View, Text, Pressable, Animated, PanResponder, LayoutChangeEvent, Image } from 'react-native';
 import Loading from '~/components/anim/Loading';
 import { Button } from '~/components/ui/button';
+import { hp } from '~/helpers/common';
 
 interface ChallengeData {
   dropZones: { position: number }[];
@@ -125,7 +126,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
       setDraggables(createDraggables());
     }
   }, [options, isReady]);
-  console.log("draggables",draggables)
+  console.log("draggables", draggables)
 
   useEffect(() => {
     const initial: { [key: number]: null } = {};
@@ -146,8 +147,8 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
     const correct = challenge.challenge_data.correct;
     const isCorrect = Array.isArray(correct[0])
       ? correct.some((corr: any[]) =>
-          corr.every(entry => dropValues[entry.zone] === entry.value)
-        )
+        corr.every(entry => dropValues[entry.zone] === entry.value)
+      )
       : correct.every((entry: any) => dropValues[entry.zone] === entry.value);
     onAnswer(isCorrect, challenge.id);
   };
@@ -174,31 +175,31 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
     }
   });
 
-  
+
   return (
-    <View className="flex-1 items-center justify-around p-4">
-       {challenge.image_src ? (
-              
-              <Image
-                source={{uri:challenge.image_src}}
-                className="w-[220px] h-[220px] mb-2 rounded-lg shadow-2xl mx-auto "
-                resizeMode='contain'
-              />
-            ) : <Loading/>}
+    <View className="flex-1 items-center justify-around ">
+      {challenge.image_src ? (
 
-            {challenge.explanation && (
-              
-            <Text className='font-lalezar text-2xl text-slate-700 bg-gold-400'>{challenge.explanation}</Text>
-            ) }
+        <Image
+          source={{ uri: challenge.image_src }}
+          style={{ width: hp(30), height: hp(30), borderRadius: 16, borderWidth: 3, borderColor: "black", shadowColor: '#FFFFFF', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.25, shadowRadius: 3.84 }}
+          resizeMode='contain'
+        />
+      ) : <Loading />}
 
-      <View className="flex-row-reverse w-full justify-center flex-wrap mb-3 border-4 py-3 px-4 rounded-xl border-slate-300 items-center bg-yellow-100 rtl">
+      {challenge.explanation && (
+
+        <Text className='font-lalezar text-2xl text-slate-700 bg-gold-400'>{challenge.explanation}</Text>
+      )}
+
+      <View className="flex-row-reverse w-full justify-center flex-wrap  border-4 rounded-xl border-slate-300 items-center bg-yellow-100 rtl">
         {display_arr.map((item, index) =>
           typeof item === 'object' ? (
             <View
               key={`zone-${item.position}`}
               ref={node => (viewRefs.current[item.position] = node)}
               onLayout={(event) => handleZoneLayout(item.position, event)}
-              className="w-[20%] h-14 border-2 border-dashed border-gray-400 rounded-md items-center justify-center mb-5 bg-white"
+              className="w-[25%] h-14 border-2 border-dashed border-gray-400 rounded-md items-center justify-center mb-5 bg-white"
             >
               {dropValues[item.position] && (
                 <Pressable
@@ -213,7 +214,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
                     ]);
                   }}
                 >
-                  <Text className="text-2xl font-outfit_sb text-green-500">
+                  <Text className="text-md font-outfit_sb text-green-500 text-center  ">
                     {dropValues[item.position]}
                   </Text>
                 </Pressable>
@@ -222,7 +223,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
           ) : (
             <Text
               key={`text-${index}`}
-              className="text-2xl mx-2 mb-2 font-outfit_sb text-slate-600 text-right whitespace-nowrap"
+              className="text-xl mx-2 mb-2 font-outfit_sb text-slate-600 text-right "
             >
               {item}
             </Text>
@@ -230,7 +231,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
         )}
       </View>
 
-      <View className="flex-row flex-wrap justify-around">
+      <View className="flex-row flex-wrap justify-around w-full">
         {draggables.map(draggable => (
           <Animated.View
             key={`draggable-${draggable.id}`}
@@ -241,7 +242,7 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
             {...draggable.panResponder.panHandlers}
           >
             <Pressable
-              className="text-3xl border-4 border-slate-500 bg-yellow-400 px-6 py-3 rounded-md m-1 animate-bounce"
+              className="text-3xl border-4 border-slate-500 bg-yellow-400  p-3  rounded-md m-1 animate-bounce"
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               onPress={() => {
                 const success = handleTap(draggable.value);
@@ -250,16 +251,18 @@ const DragAndDropMultiple = ({ challenge, onAnswer }: DragAndDropMultipleProps) 
                 }
               }}
             >
-              <Text className="font-outfit_sb text-white text-3xl">
+
+              <Text className="font-outfit_sb text-white text-3xl px-2">
                 {draggable.value}
               </Text>
+
             </Pressable>
           </Animated.View>
         ))}
       </View>
 
       <Button className=" w-full h-16 pt-4 items-center" variant="primary" onPress={checkAnswer}>
-        <Text className="text-white text-2xl">Check Answer</Text>
+        <Text className="text-white text-2xl">تحقق</Text>
       </Button>
     </View>
   );

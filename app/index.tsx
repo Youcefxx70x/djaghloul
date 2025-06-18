@@ -43,11 +43,8 @@ export default function Index() {
 
 
   useEffect(() => {
-    console.log("ayy")
-    console.log(isLoading)
     if (data && session && !isLoading) {
       const [userProgress] = data;
-      console.log("we here?")
       if (finalizedOnboarding && userProgress?.active_course_id) {
         if (!isBack)
           router.replace("/learn")

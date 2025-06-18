@@ -24,6 +24,7 @@ import { router } from 'expo-router';
 import { Session } from '@supabase/supabase-js';
 import React from 'react';
 import { useForm, Controller } from 'react-hook-form';
+import GoogleAuth from './GoogleAuth';
 
 type FormData = {
   email: string;
@@ -63,6 +64,7 @@ const Step1 = ({
       const { data: { session }, error } = await supabase.auth.signUp({
         email: data.email,
         password: data.password,
+        
       });
 
       if (error) {
@@ -96,7 +98,7 @@ const Step1 = ({
           <StatusBar barStyle="dark-content" translucent={false} />
           <HeaderBar
             first={
-              <TouchableOpacity onPress={() => router.back()} style={{ padding: 5 }}>
+              <TouchableOpacity onPress={() => router.back()} style={{ padding: 18 }}>
                 <AntDesign name="arrowleft" size={24} color="black" />
               </TouchableOpacity>
             }
@@ -254,17 +256,22 @@ const Step1 = ({
                 />
                 {renderErrorMessage(errors.passwordConf?.message)}
 
-                <Button
+                
+              </View>
+              <Button
                   style={styles.registerButton}
                   variant="primary"
                   onPress={handleSubmit(onSubmit)}
                 >
+                 
                   <Text className="font-lalezar text-2xl text-white">تسجيل</Text>
                 </Button>
-              </View>
+              <GoogleAuth setStep={setStep}/>
             </View>
+              
           </KeyboardAvoidingView>
         </View>
+       
       </TouchableWithoutFeedback>
 
     </SafeAreaView>
@@ -281,7 +288,7 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    justifyContent: "center",
+    justifyContent: "space-evenly",
     alignItems: "center",
     backgroundColor: "white",
     paddingHorizontal: wp(4),
@@ -289,13 +296,12 @@ const styles = StyleSheet.create({
   formContainer: {
     width: '100%',
     paddingHorizontal: wp(2),
-    marginTop: hp(3),
   },
+
   lottie: {
-    width: wp(55),
-    height: wp(50),
+    width: hp(22),
+    height: hp(22),
     alignSelf: 'center',
-    marginBottom: hp(2),
   },
   title: {
     color: '#38BDF8',
@@ -305,7 +311,6 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: hp(2.2),
-    marginTop: hp(1),
     color: '#333',
     fontFamily: 'Lalezar_400Regular',
     textAlign: 'right',
@@ -356,7 +361,6 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderWidth: 1,
     marginTop: hp(2),
-    marginBottom: hp(4),
   },
 });
 

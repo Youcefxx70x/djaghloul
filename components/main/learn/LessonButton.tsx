@@ -41,7 +41,7 @@ export default function LessonButton({
     return 8 - cycleIndex;
   }, [cycleIndex]);
 
-  const rightOffset = indentationLevel * 60;
+  const rightOffset = indentationLevel * 40;
   const isCompleted = !locked && !current;
   const isFirst = index === 0;
   const isLast = index === totalCount;

@@ -20,6 +20,21 @@ import { router } from 'expo-router';
 const queryClient = new QueryClient();
 SplashScreen.preventAutoHideAsync();
 
+const linking = {
+  prefixes: ['com.ucef70.djaghloul://'],
+  config: {
+    screens: {
+      registration: {
+        path: 'registration',
+        screens: {
+          'reset-password': 'reset-password',
+        },
+      },
+    },
+  },
+};
+
+
 export default function RootLayout() {
 
   const [fontsLoaded] = useFonts({
@@ -46,37 +61,35 @@ export default function RootLayout() {
 
   }, [fontsLoaded]);
 
-  useEffect(() => {
-    // Handle deep linking
-    const handleDeepLink = (event: { url: string }) => {
-      console.log('Received deep link:', event.url);
-      try {
-        const { path, queryParams } = Linking.parse(event.url);
-        console.log('Parsed path:', path);
-        
-        // Handle password reset deep link
-        if (path?.includes('reset-password')) {
-          router.replace('/registration/reset-password');
-        }
-      } catch (error) {
-        console.error('Error handling deep link:', error);
+   useEffect(() => {
+  const handleDeepLink = ({ url }: { url: string }) => {
+    console.log('Received deep link:', url);
+    try {
+      const { path, queryParams } = Linking.parse(url);
+      console.log('Parsed path:', path, 'Query params:', queryParams);
+
+      if (path === 'reset-password') {
+        router.replace({
+          pathname: '/registration/reset-password',
+          params: queryParams ?? {},
+        });
+      } else if (path === 'shop') {
+        router.replace('/(main)/(tabs)/shop');
       }
-    };
 
-    // Handle deep link if app was opened with it
-    Linking.getInitialURL().then((url) => {
-      if (url) {
-        handleDeepLink({ url });
-      }
-    });
+    } catch (error) {
+      console.error('Error handling deep link:', error);
+    }
+  };
 
-    // Handle deep link while app is running
-    const subscription = Linking.addEventListener('url', handleDeepLink);
+  Linking.getInitialURL().then((url) => {
+    if (url) handleDeepLink({ url });
+  });
 
-    return () => {
-      subscription.remove();
-    };
-  }, []);
+  const subscription = Linking.addEventListener('url', handleDeepLink);
+
+  return () => subscription.remove();
+}, []);
 
   if (!fontsLoaded) {
     // Render nothing until fonts are loaded

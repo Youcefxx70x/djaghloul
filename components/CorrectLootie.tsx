@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         top: -hp(15), // Adjusted to cover the entire screen
         width: wp(100),
-        height: hp(100), 
+        height: hp(120), 
         backgroundColor: 'rgba(170, 200, 160, 0.95)', // light blue with 0.9 opacity
         justifyContent: 'center',
         alignItems: 'center',

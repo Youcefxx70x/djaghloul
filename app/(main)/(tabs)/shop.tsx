@@ -9,12 +9,20 @@ import { MainContext } from '~/components/context/Context';
 import Loading from '~/components/anim/Loading';
 import { useRouter } from 'expo-router';
 import LottieView from 'lottie-react-native';
-import { clearDailyChallengeStorage } from '~/utils/clearAsyncStorage';
+import { AuthContext } from '~/components/guard/SessionProvider';
+import { buyPremium } from '~/actions/buyPremium';
 
 export default function ShopScreen() {
   const { data, isLoading, setRefresh } = useContext(MainContext);
   const [userProgress] = data;
   const router = useRouter();
+  const { profile} = useContext(AuthContext);
+ 
+  const full_name=profile.username
+
+  console.log("name",full_name)
+
+ 
 
   return (
     <View
@@ -58,7 +66,7 @@ export default function ShopScreen() {
               <Button 
                 variant="secondary" 
                 style={styles.upgradeButton}
-                onPress={() => router.push('/premium-features')}
+                onPress={async() => {await buyPremium(full_name)}}
               >
       
                 <Text className='text-[#FF3366] font-lalezar text-3xl pt-5' >تطوير الحساب</Text>
@@ -68,22 +76,16 @@ export default function ShopScreen() {
         </View>
 
         <View style={styles.itemsContainer}>
-          <Items 
-            hearts={userProgress?.hearts || 0} 
-            points={userProgress?.points || 0} 
-            setRefresh={setRefresh} 
-          />
+          {userProgress && (
+            <Items 
+              hearts={userProgress.hearts} 
+              points={userProgress.points} 
+              setRefresh={setRefresh} 
+            />
+          )}
           {isLoading && <Loading />}
         </View>
       </View>
-      {/* Debug/Dev Button to clear AsyncStorage for daily challenges
-      <Button
-        variant="danger"
-        style={{ margin: 20, backgroundColor: '#FF3366' , marginBottom:hp(10)}}
-        onPress={clearDailyChallengeStorage}
-      >
-        <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 18 }}>Reset Daily Challenge Storage</Text>
-      </Button> */}
     </View>
   );
 }
@@ -91,6 +93,7 @@ export default function ShopScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    marginBottom: hp(2),
     backgroundColor:"#F0F3FF"
   },
   mainContent: {
@@ -198,10 +201,8 @@ const styles = StyleSheet.create({
   
   },
   itemsContainer: {
-    flex: 1,
     width: '100%',
     paddingHorizontal: wp(5),
     marginTop: hp(2),
-    paddingBottom: hp(9),
   },
 });

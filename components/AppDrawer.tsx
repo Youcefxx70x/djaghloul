@@ -13,7 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 const MENU_ITEMS = [
   { key: 'edit', label: 'تعديل الحساب', icon: <Feather name="edit" size={20} />, route: '/profile/editprofile' },
   { key: 'الدروس', label: 'الدروس', icon: <MaterialIcons name="menu-book" size={20} />, route: '/learn' },
-  { key: 'الخصوصية', label: 'الخصوصية', icon: <Feather name="award" size={20} /> },
+  { key: 'الخصوصية', label: 'الخصوصية', icon: <Feather name="award" size={20} />,route:'/learn' },
 ];
 
 type AppDrawerProps = {
