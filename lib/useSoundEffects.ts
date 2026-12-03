@@ -14,8 +14,8 @@ export function useSoundEffect(source: any) {
           playsInSilentModeIOS: true,
           staysActiveInBackground: false,
         });
-      } catch (err) {
-        console.log('Error setting audio mode:', err);
+      } catch (error) {
+        console.error('Error setting audio mode:', error);
       }
     };
     

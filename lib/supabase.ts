@@ -1,10 +1,18 @@
 import 'react-native-get-random-values'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { createClient } from '@supabase/supabase-js'
-import * as Linking from 'expo-linking'
 
-export const supabaseUrl = "https://bklxckabkospcnssoaix.supabase.co"
-const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJrbHhja2Fia29zcGNuc3NvYWl4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDI5NTA2MTcsImV4cCI6MjA1ODUyNjYxN30.ECczUKe4m8wA4yrThn8MbrIPWWIUjh8sIsHRI_rq4QA"
+const envSupabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL
+const envSupabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY
+
+if (!envSupabaseUrl || !envSupabaseAnonKey) {
+  throw new Error(
+    'Missing EXPO_PUBLIC_SUPABASE_URL or EXPO_PUBLIC_SUPABASE_ANON_KEY in environment variables.'
+  )
+}
+
+export const supabaseUrl = envSupabaseUrl
+const supabaseAnonKey = envSupabaseAnonKey
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {

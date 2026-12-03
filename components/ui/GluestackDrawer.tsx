@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal, View, StyleSheet, TouchableWithoutFeedback } from 'react-native';
-import { hp } from '~/helpers/common';
+import { hp } from '~/lib/helpers/common';
 
 export function GluestackDrawer({ visible, onClose, children }: {
   visible: boolean;

@@ -8,7 +8,6 @@ type challengeType={
     lesson_id:number
 }
 export const upsertChallengeProgress=async(challengeId:number,refetch:()=>void,isLast:boolean)=>{
-        console.warn("running...the upsert",isLast)
        const { data: { user }, error: userError }=await supabase.auth.getUser()
         if (userError || !user) {
             Alert.alert('Error', 'Unauthorized user');
@@ -33,7 +32,6 @@ export const upsertChallengeProgress=async(challengeId:number,refetch:()=>void,i
         const { data:existingChallengeProgress, error:cpError }=await supabase.from("challenge_progress").select('*').eq("user_id",userId).eq("challenge_id",challenge.id).single()
 
         const isPractice=!!existingChallengeProgress
-        console.log("my practice value",isPractice)
 
         if(currentUserProgress.hearts===0){
           return {error:"hearts"}

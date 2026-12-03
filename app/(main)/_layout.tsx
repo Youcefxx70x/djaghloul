@@ -1,7 +1,7 @@
 import { Slot } from 'expo-router';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { MainContextProvider } from '~/components/context/Context';
+import { MainContextProvider } from '~/providers/MainContextProvider';
 
 const Layout = () => {
     return (

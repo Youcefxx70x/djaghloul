@@ -12,27 +12,12 @@ import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect } from 'react';
 
 import { OverlayProvider } from '@gluestack-ui/overlay';
-import SessionProvider from "~/components/guard/SessionProvider";
+import SessionProvider from "~/providers/SessionProvider";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useSoundStore } from "~/store/sound";
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 const queryClient = new QueryClient();
 SplashScreen.preventAutoHideAsync();
-
-const linking = {
-  prefixes: ['com.ucef70.djaghloul://'],
-  config: {
-    screens: {
-      registration: {
-        path: 'registration',
-        screens: {
-          'reset-password': 'reset-password',
-        },
-      },
-    },
-  },
-};
 
 
 export default function RootLayout() {
@@ -46,7 +31,6 @@ export default function RootLayout() {
     outfit_sb: Outfit_600SemiBold
 
   });
-  //const { initializeSound, isLoaded } = useSoundStore();
 
 
   useEffect(() => {
@@ -63,10 +47,8 @@ export default function RootLayout() {
 
    useEffect(() => {
   const handleDeepLink = ({ url }: { url: string }) => {
-    console.log('Received deep link:', url);
     try {
       const { path, queryParams } = Linking.parse(url);
-      console.log('Parsed path:', path, 'Query params:', queryParams);
 
       if (path === 'reset-password') {
         router.replace({
@@ -109,20 +91,12 @@ export default function RootLayout() {
             <SessionProvider>
               <Stack>
                 <Stack.Screen name="index" options={{ headerShown: false }} />
-                <Stack.Screen name="test/page" options={{ headerShown: false }} />
                 <Stack.Screen name="registration/signIn" options={{ headerShown: false }} />
                 <Stack.Screen name="registration/signUp" options={{ headerShown: false }} />
                 <Stack.Screen name="registration/reset-password" options={{ headerShown: false }} />
                 <Stack.Screen name="registration/forgotPassword" options={{ headerShown: false }} />
                 <Stack.Screen name="(main)" options={{ headerShown: false }} />
                 <Stack.Screen name="(main)/(tabs)" options={{ headerShown: false }} />
-
-                <Stack.Screen name="lesson" options={{ headerShown: false }} />
-                <Stack.Screen name="profile/profile" options={{ headerShown: false }} />
-                <Stack.Screen name="profile/editprofile" options={{ headerShown: false }} />
-                <Stack.Screen name="profile/forgotPassword" options={{ headerShown: false }} />
-
-                <Stack.Screen name="courses/index" options={{ headerShown: false }} />
 
               </Stack>
             </SessionProvider>

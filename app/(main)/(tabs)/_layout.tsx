@@ -1,7 +1,7 @@
-import Tabs from "@/components/navigation/Tabs"
+import Tabs from "@/components/common/NavigationTabs"
 import React from "react"
 import { StatusBar } from "expo-status-bar";
-import  CourseModal  from '~/components/modals/CourseModal';
+import CourseModal from '@/features/learn/dialogs/CourseModal';
 
 const TabsNavigation = () => {
    

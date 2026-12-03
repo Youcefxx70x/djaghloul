@@ -1,5 +1,5 @@
 import * as WebBrowser from 'expo-web-browser';
-import { supabase } from '~/lib/supabase';
+import { supabase, supabaseUrl } from '~/lib/supabase';
 // Import your Supabase client
 
 export const buyPremium = async (fullname: string) => {
@@ -14,7 +14,7 @@ export const buyPremium = async (fullname: string) => {
       throw new Error("User not authenticated");
     }
 
-    const res = await fetch("https://bklxckabkospcnssoaix.supabase.co/functions/v1/create-chargily-invoice", {
+    const res = await fetch(`${supabaseUrl}/functions/v1/create-chargily-invoice`, {
       method: "POST",
       headers: { 
         "Content-Type": "application/json",

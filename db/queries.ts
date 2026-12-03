@@ -1,32 +1,34 @@
 import { supabase } from '~/lib/supabase'
 import { challenges, units, lessons } from './schema'
 
-interface Year {
+export interface Year {
   id: number
   name: string
   courses?: Course[]
 }
 
-interface Course {
+export interface Course {
   id: number
   title: string
 }
 
-interface UserProgress {
+export interface UserProgress {
   user_id: string
   points: number
+  hearts: number
+  user_name?: string
   active_course_id: number | null
   active_course?: Course
 }
 
-interface ChallengeOption {
+export interface ChallengeOption {
   id: number
   challenge_id: number
   text: string
   correct: boolean
 }
 
-interface Challenge {
+export interface Challenge {
   id: number
   lesson_id: number
   type: string
@@ -37,7 +39,7 @@ interface Challenge {
   completed?: boolean
 }
 
-interface Lesson {
+export interface Lesson {
   id: number
   unit_id: number
   title: string
@@ -47,7 +49,7 @@ interface Lesson {
   completed?: boolean
 }
 
-interface Unit {
+export interface Unit {
   id: number
   course_id: number
   title: string
@@ -177,8 +179,6 @@ export const getUnits = async (): Promise<Unit[]> => {
   })
 
 
-  console.warn("Normalized Units Data:", normalizedData)
-
   return normalizedData
 }
 
@@ -231,8 +231,6 @@ export const getCourseProgress = async () => {
     })
 
     if (hasUncompletedChallenge) {
-
-      console.log("here",lesson,lesson.id)
       return {
         activeLesson: lesson,
         activeLessonId: lesson.id
